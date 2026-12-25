@@ -51,7 +51,6 @@ const ru = {
   common: {
     viewLive: "Открыть работающую версию",
     pictureNote: "Реклама, письма и схемы на картинках нарисованы для примера: чайная лавка вымышленная. Снимки Nexium и Anoosh настоящие.",
-    pictureSample: "Иллюстрация с вымышленной чайной лавкой, а не макет заказчика.",
     pictureReal: "Снимок экрана настоящий.",
     pictureLogin: "Экран входа настоящий, список разделов нарисован для наглядности.",
   },
@@ -192,7 +191,6 @@ const en: Dict = {
   common: {
     viewLive: "Open the live version",
     pictureNote: "The ads, emails and diagrams in the pictures are drawn as examples, and the tea shop is made up. The Nexium and Anoosh screenshots are real.",
-    pictureSample: "An illustration with a made-up tea shop, not a client's design.",
     pictureReal: "This screenshot is real.",
     pictureLogin: "The sign-in screen is real. The list of sections is drawn to explain the system.",
   },

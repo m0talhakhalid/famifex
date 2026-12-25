@@ -31,7 +31,7 @@ type CaseMeta = {
   art?: string;
   shot?: string;
   position?: string;
-  /** What the line under a drawn picture says. Leave out for the made-up tea shop. */
+  /** What the line under a drawn picture says. Leave out for no line. */
   note?: "real" | "login";
   live?: string;
   services: ServiceSlug[];

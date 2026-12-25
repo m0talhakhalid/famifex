@@ -9,6 +9,7 @@ import { ChannelButtons } from "@/components/ui/Channels";
 import { InquiryForm } from "@/components/sections/InquiryForm";
 import { getTrust } from "@/content/trust";
 import { site } from "@/content/site";
+import { art } from "@/content/nav";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/inquiry">): Promise<Metadata> {
   const { lang } = await params;
@@ -29,6 +30,8 @@ export default async function InquiryPage({ params }: PageProps<"/[lang]/inquiry
   return (
     <>
       <PageHero
+        image={art(lang, "inquiry")}
+        slim
         crumbLabel={t.nav.breadcrumb}
         crumbs={[{ href: lp(lang, "/"), label: t.nav.home }, { label: t.nav.inquiry }]}
         title={i.title}
@@ -106,11 +109,14 @@ export default async function InquiryPage({ params }: PageProps<"/[lang]/inquiry
               </ul>
             </div>
             <h3 className="mt-10 font-semibold text-text">{t.contactPage.next}</h3>
-            <ol className="mt-4 space-y-4">
+            <ol className="mt-5">
               {c.process.map((p, n) => (
-                <li key={p.name} className="grid grid-cols-[1.5rem_1fr] gap-2 text-[1rem]">
-                  <span className="font-semibold text-accent-text">{n + 1}</span>
-                  <span>
+                <li key={p.name} className="group relative grid grid-cols-[2rem_1fr] gap-4 pb-6 text-[1rem] last:pb-0">
+                  {/* The line that leads to the next step. */}
+                  <span aria-hidden="true" className="absolute top-10 bottom-2 left-4 w-px bg-border-strong group-last:hidden" />
+                  {/* The number sits on the coral block of the logo. */}
+                  <span className="flex h-8 w-8 items-center justify-center rounded-br-[0.875rem] bg-accent font-semibold text-text">{n + 1}</span>
+                  <span className="pt-0.5">
                     <span className="block font-semibold text-text">{p.name}</span>
                     <span className="text-text-2">{p.body}</span>
                   </span>

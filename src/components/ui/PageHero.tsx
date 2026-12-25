@@ -11,6 +11,7 @@ export function PageHero({
   children,
   position,
   note,
+  slim = false,
   crumbLabel = "Breadcrumb",
 }: {
   crumbLabel?: string;
@@ -23,6 +24,8 @@ export function PageHero({
   position?: string;
   /** One line under the picture saying what it is. */
   note?: string;
+  /** A lower picture, and only a strip on phones and tablets, so what follows stays close to the top. */
+  slim?: boolean;
 }) {
   return (
     <section className="on-dark bg-brand text-band-text">
@@ -57,7 +60,7 @@ export function PageHero({
           </div>
           {image ? (
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-brand-deep">
+              <div className={`relative overflow-hidden rounded-xl bg-brand-deep ${slim ? "aspect-[5/2] lg:aspect-[16/9]" : "aspect-[4/3]"}`}>
               <Image src={image} alt={alt} fill preload loading="eager" sizes="(min-width:1024px) 500px, 100vw" className="object-cover" style={{ objectPosition: position }} />
               </div>
               {note ? <p className="mt-3 text-[0.875rem] text-band-text-2">{note}</p> : null}

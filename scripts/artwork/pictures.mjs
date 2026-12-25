@@ -38,6 +38,13 @@ export const pictures = {
         <p class="b in" style="width:220px">${t.q}</p><p class="b out" style="width:226px;justify-self:end">${t.a}</p></div>`)}
     ${box(248, 520, 352, 76, `background:${C.coral};border-radius:16px;display:flex;align-items:center;gap:16px;padding:0 22px;color:${C.ink}`, `${icon("bell", "i26")}<span style="line-height:1.25"><b style="display:block;font-size:19px">${t.lead}</b><span style="font-size:16px">${t.leadBody}</span></span>`)}` },
 
+  /* Tea for two on a woven cloth, for the inquiry page. No words, and the middle still works as a low strip on phones. */
+  inquiry: { w: 800, h: 600, bg: C.saffron, draw: () => `
+    ${box(0, 372, 800, 228, "overflow:hidden", ikat(800, 228, shop.colors, shop.ground, 100, 190))}
+    ${box(196, 146, 392, 290, "", teapot())}
+    ${box(38, 322, 178, 112, "", bowl(C.turq, "#0e6a64"))}
+    ${box(590, 322, 178, 112, "", bowl())}` },
+
   smm: { w: 800, h: 600, bg: "#dfeae7", draw: (t) => {
     const W = 132, G = 14, X = (i) => 42 + i * (W + G);
     const cell = (i, y, h, kind, inner) => box(X(i), y, W, h, "", `<div class="tile" style="height:${h - 27}px">${inner}</div><span class="kind">${t.kinds[kind]}</span>`);

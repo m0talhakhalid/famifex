@@ -43,7 +43,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
   return (
     <>
       <JsonLd data={[breadcrumbJsonLd(crumbs, lp(lang, `/work/${cs.slug}`))]} />
-      <PageHero image={pic.src} position={pic.position} note={t.common[pic.note]} crumbLabel={t.nav.breadcrumb} crumbs={crumbs} title={cs.title} lead={cs.summary}>
+      <PageHero image={pic.src} position={pic.position} note={pic.note ? t.common[pic.note] : undefined} crumbLabel={t.nav.breadcrumb} crumbs={crumbs} title={cs.title} lead={cs.summary}>
         <div className="mt-9 flex flex-wrap gap-3">
           <Button href={lp(lang, "/inquiry")} variant="light" size="lg">
             {t.service.discuss}

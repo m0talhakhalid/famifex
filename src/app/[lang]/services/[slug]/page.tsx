@@ -42,7 +42,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
   return (
     <>
       <JsonLd data={[serviceJsonLd(lang, s), breadcrumbJsonLd(crumbs, lp(lang, `/services/${s.slug}`))]} />
-      <PageHero image={art(lang, meta.art)} note={t.common.pictureSample} crumbLabel={t.nav.breadcrumb} crumbs={crumbs} title={s.title} lead={s.summary}>
+      <PageHero image={art(lang, meta.art)} crumbLabel={t.nav.breadcrumb} crumbs={crumbs} title={s.title} lead={s.summary}>
         <div className="mt-9">
           <Button href={lp(lang, "/inquiry")} variant="light" size="lg">
             {t.service.discuss}

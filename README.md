@@ -29,7 +29,7 @@ Russian (`/ru`) and English (`/en`). The RU and EN switch stays in the header on
 ## Changing the pictures
 
 - To change a drawing or its words: `scripts/artwork/`, then `node scripts/build-artwork.mjs`.
-- To use a real banner or screenshot in a case study: put it in `public/images/work` and set `shot` instead of `art` for that case in `src/content/site.ts`. The caption under it changes by itself.
+- To use a real banner or screenshot in a case study: put it in `public/images/work` and set `shot` instead of `art` for that case in `src/content/site.ts`. The caption saying the screenshot is real appears by itself.
 
 ## Settings to fill in before launch
 
