@@ -1,0 +1,53 @@
+# Business-Capabilities
+
+Website of Famifex, a marketing, automation and AI agency for companies in Central Asia. It presents six services, the work and the team. Russian is the main language, English is one click away.
+
+## Stack
+
+- Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4
+- No animation library. The only scroll-triggered motion is the logo in "How we work", which assembles once (`src/components/motion/AssembleMark.tsx`)
+- Font: Onest, for both languages
+- Pictures: drawn for this site by `scripts/build-artwork.mjs`, once per language. The tea shop in them is made up. The two files in `public/images/work` are real screenshots, which the script places in a browser window
+- Palette: pine green, white, a light green tint and coral, tokens in `src/app/globals.css`. Text on coral is always dark; coral itself is not used as text on light backgrounds
+
+## Develop
+
+```bash
+npm install
+npm run dev
+```
+
+## Languages
+
+Russian (`/ru`) and English (`/en`). The RU and EN switch stays in the header on every page and screen size.
+
+- `src/proxy.ts` sends every new visitor to Russian. Choosing English is remembered in a cookie. Addresses in the five languages the site used to have lead to the English page.
+- Page text: `src/content/data.ru.ts` and `src/content/data.en.ts`, same structure (`src/content/types.ts`), so a missing piece fails the build.
+- Facts shared by both languages (pictures, order of work, live links, phone): `src/content/site.ts`.
+- Menus, buttons and form labels: `src/i18n/ui.ts`. Questions, working hours, NDA and pricing: `src/content/trust.ts`. Privacy and legal: `src/i18n/legal.ts`.
+
+## Changing the pictures
+
+- To change a drawing or its words: `scripts/artwork/`, then `node scripts/build-artwork.mjs`.
+- To use a real banner or screenshot in a case study: put it in `public/images/work` and set `shot` instead of `art` for that case in `src/content/site.ts`. The caption under it changes by itself.
+
+## Settings to fill in before launch
+
+- `src/content/brand.ts`: the business name, Famifex.
+- `src/content/contact.ts`: the professional email (the current address contains a person's name, so replace it with an @famifex.com one), WhatsApp number and Telegram username. Until a value is set, its button opens the inquiry page instead of the app.
+- `src/content/site.ts`: `site.phone` and `site.phoneHref` (shared business number) and `site.url` (production domain).
+- Project links: only the two live applications are linked (`live` in `src/content/site.ts`). Repositories under personal accounts are left out because the address names a team member.
+
+## Writing rules
+
+Team members are never named on the site, in the brochures or in the page metadata. The team is described by what it does.
+
+No em dashes, en dashes, arrows or decorative symbols in any copy, in any language. Every claim must be something the team has really done. Work is never attributed to a person, and each case says whether it was a client project, team experience, our own development or internal automation.
+
+## Deploy
+
+The repo is ready for Vercel: import it, keep the framework preset at Next.js and the defaults, and deploy. Every page is prerendered at build time in both languages.
+
+## Brochure
+
+`node scripts/build-brochure.mjs` rebuilds the Russian and English PDFs in `public/downloads` from the same text and pictures.
