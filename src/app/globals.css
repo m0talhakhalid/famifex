@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Colour values live only here, as tokens.
+   Pine carries the brand. Coral marks actions and small details, and always has dark text on it.
+   ------------------------------------------------------------------ */
+
+@theme {
+  --color-bg: #ffffff;
+  --color-bg-alt: #eef4f2;
+  --color-surface: #ffffff;
+  --color-brand: #0b4a45;
+  --color-brand-hover: #0f5e57;
+  --color-brand-deep: #07302d;
+  --color-text: #12262a;
+  --color-text-2: #40555a;
+  --color-muted: #5a6e72;
+  --color-border: #d9e4e1;
+  --color-border-strong: #b4c8c3;
+  --color-accent: #ff7d52;
+  --color-accent-hover: #ff9370;
+  --color-accent-text: #b23a12;
+  --color-link: #0b625b;
+  --color-band-text: #ffffff;
+  --color-band-text-2: #cfe0dc;
+  --color-band-muted: #9bb8b2;
+  --color-band-border: #245f59;
+
+  --font-display: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --default-transition-duration: 160ms;
+  --default-transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  --pad: clamp(18px, 4.5vw, 64px);
+  --maxw: 1240px;
+  color-scheme: light;
+}
+
+html {
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+
+/* Layered as components, so a utility class on an element always wins over these. */
+@layer components {
+  /* ---------- Type ---------- */
+
+  .h1, .h2, .h3, .h4, .font-display { font-family: var(--font-display); text-wrap: balance; }
+  .h1 { font-weight: 600; font-size: clamp(2.25rem, 1.65rem + 2.5vw, 3.75rem); line-height: 1.08; letter-spacing: -0.025em; }
+  .h2 { font-weight: 600; font-size: clamp(1.75rem, 1.45rem + 1.35vw, 2.625rem); line-height: 1.14; letter-spacing: -0.02em; }
+  .h3 { font-weight: 600; font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem); line-height: 1.25; letter-spacing: -0.012em; }
+  .h4 { font-weight: 600; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.006em; }
+  p { text-wrap: pretty; }
+  .lead { font-size: clamp(1.0625rem, 1.02rem + 0.25vw, 1.1875rem); line-height: 1.6; }
+  .eyebrow { font-weight: 600; font-size: 1rem; line-height: 1.4; color: var(--color-brand); }
+  .on-dark .eyebrow { color: var(--color-accent); }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* Long Russian words hyphenate instead of running off a narrow screen. */
+  .h1, .h2, .h3, .h4 { overflow-wrap: anywhere; }
+  @media (max-width: 1100px) {
+    :lang(ru) :is(.h1, .h2, .h3, .h4) { hyphens: auto; hyphenate-limit-chars: 14 6 5; }
+  }
+  @media (max-width: 640px) {
+    :lang(ru) .h1 { font-size: 2rem; }
+    :lang(ru) .h2 { font-size: 1.625rem; }
+  }
+
+  /* ---------- Layout ---------- */
+
+  .container-x { width: 100%; max-width: calc(var(--maxw) + var(--pad) * 2); margin-inline: auto; padding-inline: var(--pad); }
+  .section { padding-block: clamp(56px, 2.75rem + 3.6vw, 108px); }
+  .on-dark :focus-visible { outline-color: #fff; }
+
+  /* A list that is swiped sideways on phones. From tablets up the page sets its own grid. */
+  @media (max-width: 767px) {
+    .swipe { display: flex; gap: 1rem; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-padding-inline: var(--pad); scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .swipe > li { flex: 0 0 min(80%, 20rem); scroll-snap-align: start; }
+  }
+
+  /* ---------- Buttons and links ---------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms, color 160ms, box-shadow 160ms;
+  }
+  .btn-accent { background: var(--color-accent); color: var(--color-text); }
+  .btn-brand { background: var(--color-brand); color: #fff; }
+  .btn-line { color: var(--color-brand); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+  .btn-line-light { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.42); }
+  .btn-white { background: #fff; color: var(--color-brand); }
+  .btn[aria-pressed="true"] { background: var(--color-brand); color: #fff; box-shadow: none; }
+  @media (hover: hover) {
+    .btn-accent:hover { background: var(--color-accent-hover); }
+    .btn-brand:hover { background: var(--color-brand-hover); }
+    .btn-line:not([aria-pressed="true"]):hover { background: var(--color-bg-alt); box-shadow: inset 0 0 0 1px var(--color-brand); }
+    .btn-line-light:hover { background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px #fff; }
+    .btn-white:hover { background: var(--color-bg-alt); }
+  }
+
+  .arrow { flex-shrink: 0; transition: transform 200ms var(--ease-out-quart); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(a, button):hover > .arrow, .group:hover .arrow { transform: translateX(3px); }
+  }
+
+  .link-arrow { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--color-link); }
+  .link-arrow > span:first-child { text-decoration: underline; text-decoration-color: var(--color-border-strong); text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+  .on-dark .link-arrow { color: #fff; }
+  .on-dark .link-arrow > span:first-child { text-decoration-color: rgb(255 255 255 / 0.4); }
+  @media (hover: hover) {
+    .link-arrow:hover > span:first-child, .group:hover .link-arrow > span:first-child { text-decoration-color: currentColor; }
+    .sweep:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+  }
+
+  /* ---------- Surfaces ---------- */
+
+  .card { border-radius: 0.875rem; border: 1px solid var(--color-border); background: #fff; }
+  a.card, .card-link { transition: border-color 160ms, background-color 160ms; }
+  @media (hover: hover) { a.card:hover, .card-link:hover { border-color: var(--color-brand); } }
+
+  /* Bullets are the coral block of the logo. */
+  .dot { flex-shrink: 0; width: 0.5rem; height: 0.4375rem; margin-top: 0.6rem; border-radius: 0 0 0.3rem 0; background: var(--color-accent); }
+
+  .field { border-radius: 0.5rem; border: 1px solid var(--color-border-strong); background: #fff; transition: border-color 160ms, box-shadow 160ms; }
+  .field:focus { border-color: var(--color-brand); box-shadow: 0 0 0 3px rgb(11 74 69 / 0.16); }
+
+  /* ---------- Folding panels ---------- */
+
+  .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms var(--ease-out-quart); }
+  .fold > div { overflow: hidden; visibility: hidden; transition: visibility 260ms; }
+  .fold[data-open="true"] { grid-template-rows: 1fr; }
+  .fold[data-open="true"] > div { visibility: visible; }
+  details { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: hidden; transition: height 240ms var(--ease-out-quart), content-visibility 240ms allow-discrete; }
+  details[open]::details-content { height: auto; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-in { animation: menu-in 160ms var(--ease-out-quart) both; }
+  }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } }
+
+  /* ---------- The mark puts itself together once, the first time it is seen ---------- */
+
+  .assemble path { transition: transform 720ms var(--ease-out-strong), opacity 320ms ease-out; }
+  .assemble path:nth-child(2) { transition-delay: 220ms; }
+  .assemble path:nth-child(3) { transition-delay: 440ms; }
+  .assemble[data-apart="true"] path { opacity: 0; transition: none; }
+  .assemble[data-apart="true"] path:nth-child(1) { transform: translateY(14px); }
+  .assemble[data-apart="true"] path:nth-child(2) { transform: translateX(16px); }
+  .assemble[data-apart="true"] path:nth-child(3) { transform: translate(12px, 10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation-duration: 0.01ms !important; }
+  html:focus-within { scroll-behavior: auto; }
+}
