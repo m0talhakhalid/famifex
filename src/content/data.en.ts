@@ -271,7 +271,7 @@ export const en: Content = {
     heading: "A marketing, automation and AI agency",
     body: [
       "Famifex helps companies find customers and serve them faster. One team runs the ads, looks after social media, sets up automation and adds AI.",
-      "This keeps things simple: the person who launches the ad knows where the request will go, and the person who sets up the automation understands why sales need it. The team works remotely, in Russian and English.",
+      "This keeps things simple: the person who launches the ad knows where the request will go, and the person who sets up the automation understands why sales need it. We work in Russian and English.",
     ],
   },
   facts: [

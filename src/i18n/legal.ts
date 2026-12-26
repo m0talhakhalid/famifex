@@ -135,7 +135,7 @@ const en: LegalDict = {
         id: "transfers",
         title: "Where information is handled",
         body: [
-          "Messages you send us are read and handled by our team, which works remotely and may be outside your country. The website itself is served by Vercel, which may deliver it from servers in several countries.",
+          "Messages you send us are read and handled by our team. The website itself is served by Vercel, which may deliver it from servers in several countries.",
         ],
       },
       {
@@ -287,7 +287,7 @@ const ru: LegalDict = {
         id: "transfers",
         title: "Где обрабатывается информация",
         body: [
-          "Сообщения, которые вы нам отправляете, читает и обрабатывает наша команда. Она работает дистанционно и может находиться за пределами вашей страны. Сам сайт предоставляет Vercel, который может отдавать его с серверов в разных странах.",
+          "Сообщения, которые вы нам отправляете, читает и обрабатывает наша команда. Сам сайт предоставляет Vercel, который может отдавать его с серверов в разных странах.",
         ],
       },
       {
