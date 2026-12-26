@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { site } from "@/content/site";
 import { brand } from "@/content/brand";
 import { hasLocale, lp } from "@/i18n/config";
-import { getContent } from "@/i18n/content";
 import { getDict } from "@/i18n/ui";
 import { getLegalDict } from "@/i18n/legal";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
@@ -29,7 +28,6 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/legal">) 
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getDict(lang);
-  const c = getContent(lang);
   const d = getLegalDict(lang);
   const l = d.legal;
   const crumbs = [{ href: lp(lang, "/"), label: t.nav.home }, { label: l.nav }];
@@ -37,7 +35,6 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/legal">) 
   const facts: { label: string; value: React.ReactNode }[] = [
     { label: l.labels.name, value: brand.name },
     { label: l.labels.type, value: l.type },
-    { label: l.labels.location, value: c.location },
     ...(REGISTRATION_NUMBER ? [{ label: l.labels.registration, value: REGISTRATION_NUMBER }] : []),
     ...(REGISTERED_ADDRESS ? [{ label: l.labels.address, value: REGISTERED_ADDRESS }] : []),
     {

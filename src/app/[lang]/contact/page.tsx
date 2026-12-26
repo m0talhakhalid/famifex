@@ -62,16 +62,11 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                 </div>
               ) : null}
               <div>
-                <dt className="text-[0.9375rem] text-text-2">{trust.contact.hoursLabel}</dt>
-                <dd className="mt-1 font-medium text-text">{trust.contact.hoursValue}</dd>
-              </div>
-              <div>
                 <dt className="text-[0.9375rem] text-text-2">{trust.contact.replyLabel}</dt>
                 <dd className="mt-1 font-medium text-text">{trust.contact.replyValue}</dd>
               </div>
             </dl>
-            <p className="mt-8 border-t border-border pt-6 text-[0.9375rem] text-text-2">{c.contact.note}</p>
-            <p className="mt-4 text-[0.9375rem] text-text-2">{trust.contact.nda}</p>
+            <p className="mt-8 border-t border-border pt-6 text-[0.9375rem] text-text-2">{trust.contact.nda}</p>
             <TextLink href={`${lp(lang, "/how-we-work")}#faq`} className="mt-5 text-[0.9375rem]">
               {trust.contact.faqLink}
             </TextLink>

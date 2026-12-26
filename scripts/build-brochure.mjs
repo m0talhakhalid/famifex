@@ -88,7 +88,7 @@ async function ensureFonts() {
 function preparePictures(M) {
   const dir = path.join(CACHE, "pictures");
   fs.mkdirSync(dir, { recursive: true });
-  const names = new Set(["art/hero", "art/time", ...Object.values(M.serviceMeta).map((s) => `art/${s.art}`)]);
+  const names = new Set(["art/hero", "art/inquiry", ...Object.values(M.serviceMeta).map((s) => `art/${s.art}`)]);
   for (const m of Object.values(M.caseMeta)) names.add(m.shot ? `work/${m.shot}` : `art/${m.art}`);
   const files = [...names].flatMap((n) => (n.startsWith("art/") ? langs.map((l) => `${n}-${l}`) : [n]));
   const key = (n) => n.replace("/", "-");
@@ -193,14 +193,13 @@ function build(lang, M, fonts, pic) {
     [t.channels.whatsapp, contact.whatsapp ? `+${contact.whatsapp}` : ""],
     [t.channels.telegram, contact.telegram ? (contact.telegram.startsWith("+") ? contact.telegram : `@${contact.telegram}`) : ""],
     [t.channels.email, ownEmail],
-    [T.contact.hoursLabel, T.contact.hoursValue],
     [T.contact.replyLabel, T.contact.replyValue],
   ].filter(([, v]) => v);
 
   const pages = [
     `<section class="page cover"><img class="logo" src="${logo}" alt="Famifex"><div class="cover-text"><h1>${esc(c.hero.headline)}</h1><p>${esc(c.hero.sub)}</p></div><img class="cover-art" src="${art("hero")}" alt=""></section>`,
     page(c.about.heading, `<div class="intro">${c.about.body.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-      <div class="two"><div><h3>${esc(t.about.facts)}</h3>${list(c.facts)}</div><img class="round" src="${art("time")}" alt=""></div>
+      <div class="two"><div><h3>${esc(t.about.facts)}</h3>${list(c.facts)}</div><img class="round" src="${art("inquiry")}" alt=""></div>
       <h3 class="gap">${esc(t.home.industriesTitle)}</h3><div class="inds">${c.industries.map((x) => `<div><h4>${esc(x.name)}</h4><p>${esc(x.body)}</p></div>`).join("")}</div>`),
     ...M.groups.map((g) => page(t.groups[g.id], g.slugs.map((s) => service(services[s])).join(""))),
     page(t.work.title, `<div class="cases">${c.cases.map(work).join("")}</div><p class="note">${esc(t.common.pictureNote)}</p>`),
@@ -209,9 +208,8 @@ function build(lang, M, fonts, pic) {
     page(t.home.howTitle, `<p class="lead">${esc(c.engagement.body)}</p>${steps(c.process)}
       <h3 class="gap">${esc(t.services.startersTitle)}</h3><div class="cards">${c.starters.map((s) => `<div class="card"><h4>${esc(s.title)}</h4><p>${esc(s.body)}</p>${list(s.includes)}</div>`).join("")}</div>
       <h3 class="gap">${esc(t.how.modelsTitle)}</h3><div class="models">${c.engagement.models.map((m) => `<div><h4>${esc(m.name)}</h4><p>${esc(m.body)}</p></div>`).join("")}</div>`),
-    page(t.about.team, `<p class="lead">${esc(c.teamIntro)}</p>${c.team.map((d) => `<div class="area-row"><div><h3>${esc(d.name)}</h3><p>${esc(d.intro)}</p></div>${d.groups.map((g) => `<div><h4>${esc(g.title)}</h4>${list(g.items)}</div>`).join("")}</div>`).join("")}
-      <h3 class="gap">${esc(t.about.credentialsTitle)}</h3><div class="creds">${c.credentials.map((x) => `<div><b>${esc(x.label)}</b><span>${esc(x.detail)}</span></div>`).join("")}</div>`),
-    `<section class="page back"><img class="logo" src="${logo}" alt="Famifex"><div class="back-text"><h1>${esc(t.home.ctaTitle)}</h1><p>${esc(c.contact.body)}</p><dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div><p class="rights">${esc(c.contact.note)}<br>© ${site.year} Famifex. ${esc(t.footer.rights)}</p></section>`,
+    page(t.about.team, `<p class="lead">${esc(c.teamIntro)}</p>${c.team.map((d) => `<div class="area-row"><div><h3>${esc(d.name)}</h3><p>${esc(d.intro)}</p></div>${d.groups.map((g) => `<div><h4>${esc(g.title)}</h4>${list(g.items)}</div>`).join("")}</div>`).join("")}`),
+    `<section class="page back"><img class="logo" src="${logo}" alt="Famifex"><div class="back-text"><h1>${esc(t.home.ctaTitle)}</h1><p>${esc(c.contact.body)}</p><dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div><p class="rights">© ${site.year} Famifex. ${esc(t.footer.rights)}</p></section>`,
   ];
   const faces = fonts.faces.map((f) => `@font-face{font-family:"${f.family}";font-weight:${f.weight};src:url("${pathToFileURL(path.join(fonts.dir, f.file)).href}")}`).join("");
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>Famifex. ${esc(c.tagline)}</title><style>${faces}${CSS}</style></head><body>${pages.join("")}</body></html>`;
@@ -256,7 +254,6 @@ th, td { text-align: left; vertical-align: top; padding: 1.6mm 3mm 1.6mm 0; bord
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; } .card { background: var(--tint); border-radius: 3mm; padding: 4.4mm 5mm; } .card h4, .models h4 { font-size: 10.4pt; color: var(--pine); } .card .list { margin-top: 1.6mm; font-size: 8.8pt; }
 .models { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; } .models p { margin-top: .8mm; font-size: 8.8pt; }
 .area-row { display: grid; grid-template-columns: 48mm 1fr 1fr; gap: 7mm; border-top: .5pt solid var(--line); padding: 5.5mm 0; font-size: 9pt; } .lead + .area-row { margin-top: 5mm; } .area-row p { margin-top: 1mm; }
-.creds { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 9mm; font-size: 9pt; line-height: 1.35; } .creds b { display: block; font-weight: 600; } .creds span { color: var(--grey); }
 .back-text { margin-top: 55mm; } .back-text p { font-size: 12.4pt; margin-top: 5mm; max-width: 140mm; }
 dl { margin-top: 12mm; } dl div { display: grid; grid-template-columns: 50mm 1fr; border-top: .5pt solid rgba(255,255,255,.28); padding: 3.4mm 0; font-size: 11pt; } dt { color: #d3e4e0; } dd { font-weight: 500; }
 .rights { position: absolute; left: 17mm; right: 17mm; bottom: 17mm; font-size: 8.6pt; }

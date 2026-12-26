@@ -33,7 +33,6 @@ export type LegalDict = {
     labels: {
       name: string;
       type: string;
-      location: string;
       languages: string;
       website: string;
       registration: string;
@@ -54,13 +53,13 @@ const en: LegalDict = {
     eyebrow: "Legal",
     title: "Privacy policy",
     lead: "How this website handles information about its visitors. In short: the site does not collect your personal data on a server, and it does not track you.",
-    updated: "Last updated: 25 December 2026",
+    updated: "Last updated: 26 December 2026",
     sections: [
       {
         id: "who",
         title: "Who we are",
         body: [
-          "This website is operated by Famifex, a marketing, automation and AI agency whose partners are based in Islamabad, Pakistan. This policy explains what information the website handles, why, and what choices you have.",
+          "This website is operated by Famifex, a marketing, automation and AI agency. This policy explains what information the website handles, why, and what choices you have.",
         ],
       },
       {
@@ -119,7 +118,7 @@ const en: LegalDict = {
         id: "third-parties",
         title: "Third-party services",
         body: [
-          "If you choose to contact us through Gmail, WhatsApp or Telegram, or follow a link to another website such as a project page on GitHub, Hugging Face or Zenodo, that service handles your information under its own privacy policy. We do not control how those services process data.",
+          "If you choose to contact us through Gmail, WhatsApp or Telegram, or follow a link to another website such as a project page on GitHub, that service handles your information under its own privacy policy. We do not control how those services process data.",
         ],
       },
       // TODO(owner): confirm you can honour access, correction and deletion requests; 152-FZ and GDPR wording intentionally avoids claims of registration with Roskomnadzor or an EU representative.
@@ -136,7 +135,7 @@ const en: LegalDict = {
         id: "transfers",
         title: "Where information is handled",
         body: [
-          "Messages you send us are read and handled by the partners in Pakistan. The website itself is served by Vercel, which may deliver it from servers in several countries.",
+          "Messages you send us are read and handled by our team, which works remotely and may be outside your country. The website itself is served by Vercel, which may deliver it from servers in several countries.",
         ],
       },
       {
@@ -164,7 +163,6 @@ const en: LegalDict = {
     labels: {
       name: "Business name",
       type: "Type of business",
-      location: "Partners based in",
       languages: "Working languages",
       website: "Website",
       registration: "Registration number",
@@ -207,13 +205,13 @@ const ru: LegalDict = {
     eyebrow: "Правовая информация",
     title: "Политика конфиденциальности",
     lead: "Как этот сайт обращается с информацией о посетителях. Коротко: сайт не собирает ваши персональные данные на сервере и не отслеживает вас.",
-    updated: "Последнее обновление: 25 декабря 2026 г.",
+    updated: "Последнее обновление: 26 декабря 2026 г.",
     sections: [
       {
         id: "who",
         title: "Кто мы",
         body: [
-          "Этот сайт принадлежит Famifex, агентству маркетинга, автоматизации и ИИ, партнёры которого находятся в Исламабаде (Пакистан). Настоящая политика объясняет, какую информацию обрабатывает сайт, с какой целью и какие у вас есть возможности выбора.",
+          "Этот сайт принадлежит Famifex, агентству маркетинга, автоматизации и ИИ. Настоящая политика объясняет, какую информацию обрабатывает сайт, с какой целью и какие у вас есть возможности выбора.",
         ],
       },
       {
@@ -272,7 +270,7 @@ const ru: LegalDict = {
         id: "third-parties",
         title: "Сторонние сервисы",
         body: [
-          "Если вы решите связаться с нами через Gmail, WhatsApp или Telegram либо перейдёте по ссылке на другой сайт, например на страницу проекта в GitHub, Hugging Face или Zenodo, ваши данные обрабатывает этот сервис в соответствии со своей политикой конфиденциальности. Мы не контролируем обработку данных этими сервисами.",
+          "Если вы решите связаться с нами через Gmail, WhatsApp или Telegram либо перейдёте по ссылке на другой сайт, например на страницу проекта в GitHub, ваши данные обрабатывает этот сервис в соответствии со своей политикой конфиденциальности. Мы не контролируем обработку данных этими сервисами.",
         ],
       },
       // TODO(owner): confirm you can honour access, correction and deletion requests; 152-FZ and GDPR wording intentionally avoids claims of registration with Roskomnadzor or an EU representative.
@@ -289,7 +287,7 @@ const ru: LegalDict = {
         id: "transfers",
         title: "Где обрабатывается информация",
         body: [
-          "Сообщения, которые вы нам отправляете, читают и обрабатывают партнёры в Пакистане. Сам сайт предоставляет Vercel, который может отдавать его с серверов в разных странах.",
+          "Сообщения, которые вы нам отправляете, читает и обрабатывает наша команда. Она работает дистанционно и может находиться за пределами вашей страны. Сам сайт предоставляет Vercel, который может отдавать его с серверов в разных странах.",
         ],
       },
       {
@@ -317,7 +315,6 @@ const ru: LegalDict = {
     labels: {
       name: "Название",
       type: "Вид деятельности",
-      location: "Местонахождение партнёров",
       languages: "Рабочие языки",
       website: "Сайт",
       registration: "Регистрационный номер",

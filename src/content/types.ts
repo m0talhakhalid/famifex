@@ -37,7 +37,6 @@ export type Discipline = { slug: string; name: string; intro: string; strengths:
 
 export type Content = {
   tagline: string;
-  location: string;
   languages: string[];
   services: Service[];
   cases: CaseStudy[];
@@ -46,8 +45,6 @@ export type Content = {
   starters: { service: string; title: string; body: string; includes: string[] }[];
   team: Discipline[];
   tools: { area: string; tools: string[] }[];
-  credentials: { label: string; detail: string }[];
-  certifications: { name: string; issuer: string }[];
   hero: { headline: string; sub: string; primaryCta: string; secondaryCta: string };
   about: { heading: string; body: string[] };
   servicesIntro: string;
@@ -57,6 +54,6 @@ export type Content = {
   facts: string[];
   workIntro: string;
   teamIntro: string;
-  contact: { heading: string; body: string; note: string };
+  contact: { heading: string; body: string };
   footerBlurb: string;
 };

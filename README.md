@@ -24,7 +24,7 @@ Russian (`/ru`) and English (`/en`). The RU and EN switch stays in the header on
 - `src/proxy.ts` sends every new visitor to Russian. Choosing English is remembered in a cookie. Addresses in the five languages the site used to have lead to the English page.
 - Page text: `src/content/data.ru.ts` and `src/content/data.en.ts`, same structure (`src/content/types.ts`), so a missing piece fails the build.
 - Facts shared by both languages (pictures, order of work, live links, phone): `src/content/site.ts`.
-- Menus, buttons and form labels: `src/i18n/ui.ts`. Questions, working hours, NDA and pricing: `src/content/trust.ts`. Privacy and legal: `src/i18n/legal.ts`.
+- Menus, buttons and form labels: `src/i18n/ui.ts`. Questions, NDA and pricing: `src/content/trust.ts`. Privacy and legal: `src/i18n/legal.ts`.
 
 ## Changing the pictures
 
@@ -40,7 +40,7 @@ Russian (`/ru`) and English (`/en`). The RU and EN switch stays in the header on
 
 ## Writing rules
 
-Team members are never named on the site, in the brochures or in the page metadata. The team is described by what it does.
+Team members are never named on the site, in the brochures or in the page metadata. Their education, employers, certificates and other personal background, where the team is located and working hours are left out too: the team is available at any time. The team is described by what it does.
 
 No em dashes, en dashes, arrows or decorative symbols in any copy, in any language. Every claim must be something the team has really done. Work is never attributed to a person, and each case says whether it was a client project, team experience, our own development or internal automation.
 

@@ -59,7 +59,6 @@ export function Footer({ lang, t, c }: { lang: Locale; t: Dict; c: Content }) {
                   {contact.email}
                 </a>
               ) : null}
-              <span className="mt-1 block text-band-text-2">{c.location}</span>
             </p>
             <Profiles lang={lang} dark className="mt-5" />
           </div>

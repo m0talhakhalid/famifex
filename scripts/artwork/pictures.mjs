@@ -38,7 +38,7 @@ export const pictures = {
         <p class="b in" style="width:220px">${t.q}</p><p class="b out" style="width:226px;justify-self:end">${t.a}</p></div>`)}
     ${box(248, 520, 352, 76, `background:${C.coral};border-radius:16px;display:flex;align-items:center;gap:16px;padding:0 22px;color:${C.ink}`, `${icon("bell", "i26")}<span style="line-height:1.25"><b style="display:block;font-size:19px">${t.lead}</b><span style="font-size:16px">${t.leadBody}</span></span>`)}` },
 
-  /* Tea for two on a woven cloth, for the inquiry page. No words, and the middle still works as a low strip on phones. */
+  /* Tea for two on a woven cloth, for the inquiry and about pages. No words, and the middle still works as a low strip on phones. */
   inquiry: { w: 800, h: 600, bg: C.saffron, draw: () => `
     ${box(0, 372, 800, 228, "overflow:hidden", ikat(800, 228, shop.colors, shop.ground, 100, 190))}
     ${box(196, 146, 392, 290, "", teapot())}
@@ -153,10 +153,6 @@ export const pictures = {
       <svg style="position:absolute;left:360px;top:${y + 50}px" width="80" height="22"><path d="M8 11H62M54 3L64 11L54 19" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       ${box(440, y, 312, 122, `background:${tone[i]};color:${i === 2 ? "#fff" : C.ink};border-radius:14px;display:flex;align-items:center;gap:18px;padding:0 24px`, `${icon(i === 2 ? "phone" : "mail", "i40")}<b style="font-size:21px;line-height:1.2">${r.letters[i]}</b>`)}`; }).join("")}`; } },
 
-  time: { w: 800, h: 600, bg: C.cobalt, draw: (t) => { const clock = (h) => { const a = (v, of) => (v / of) * Math.PI * 2 - Math.PI / 2, p = (ang, r) => `${(110 + r * Math.cos(ang)).toFixed(1)} ${(110 + r * Math.sin(ang)).toFixed(1)}`; return `<svg viewBox="0 0 220 220" width="212"><circle cx="110" cy="110" r="108" fill="#fff"/>${Array.from({ length: 12 }, (_, i) => `<path d="M${p(a(i, 12), 94)}L${p(a(i, 12), i % 3 ? 86 : 78)}" stroke="${C.night}" stroke-width="${i % 3 ? 4 : 7}" stroke-linecap="round"/>`).join("")}<path d="M110 110L${p(a(h, 12), 50)}" stroke="${C.night}" stroke-width="11" stroke-linecap="round"/><path d="M110 110L${p(a(0, 60), 72)}" stroke="${C.crimson}" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="110" r="9" fill="${C.crimson}"/></svg>`; };
-    return `${box(0, 456, 800, 144, "overflow:hidden", ikat(800, 144, [C.white, C.crimson, C.saffron, C.white], C.crimson, 100, 144))}
-    ${box(48, 48, 704, 44, "color:#fff;font-size:29px;font-weight:700;letter-spacing:-.02em", t.time.t)}
-    ${t.time.cities.map(([c, f, u], i) => box(48 + i * 246, 124, 212, 300, "color:#fff", `${clock(i === 2 ? 13 : 15)}<b style="display:block;font-size:23px;margin-top:14px">${c}</b><span style="font-size:18px;color:#cfd9f7">${t.time.from} ${f} ${t.time.to} ${u}</span>`)).join("")}`; } },
 };
 
 /** Social sharing card, 1200 by 630. */

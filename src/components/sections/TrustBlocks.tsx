@@ -59,13 +59,13 @@ export function PricingBlock({ trust, inquiryHref, id = "pricing" }: { trust: Tr
   );
 }
 
-/** NDA commitments as a compact card. */
+/** NDA commitments as a card. */
 export function NdaBlock({ trust, className = "" }: { trust: Trust; className?: string }) {
   const n = trust.nda;
   return (
     <div className={`card p-7 md:p-10 ${className}`}>
       <h3 className="h3 text-brand">{n.title}</h3>
-      <ul className="mt-6 space-y-4">
+      <ul className="mt-6 grid gap-x-10 gap-y-4 lg:grid-cols-3">
         {n.points.map((pt) => (
           <li key={pt} className="flex gap-3 text-text-2">
             <span aria-hidden="true" className="dot" />
@@ -77,32 +77,12 @@ export function NdaBlock({ trust, className = "" }: { trust: Trust; className?: 
   );
 }
 
-/** Working hours and time zones as a compact card. */
-export function HoursBlock({ trust, className = "" }: { trust: Trust; className?: string }) {
-  const h = trust.workingHours;
-  return (
-    <div className={`card p-7 md:p-10 ${className}`}>
-      <h3 className="h3 text-brand">{h.title}</h3>
-      <dl className="mt-6 border-t border-border">
-        {h.rows.map((r) => (
-          <div key={r.label} className="grid gap-1 border-b border-border py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
-            <dt className="text-[1rem] font-semibold text-text">{r.label}</dt>
-            <dd className="text-[1rem] text-text-2">{r.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-5 text-[1rem] text-text-2">{h.note}</p>
-    </div>
-  );
-}
-
-/** NDA and working hours side by side on a tinted band. */
+/** NDA commitments on a tinted band. */
 export function TrustBand({ trust, id = "trust" }: { trust: Trust; id?: string }) {
   return (
-    <section id={id} className="section scroll-mt-24 bg-bg-alt" aria-label={`${trust.nda.title}. ${trust.workingHours.title}`}>
-      <div className="container-x grid gap-6 lg:grid-cols-2">
+    <section id={id} className="section scroll-mt-24 bg-bg-alt" aria-label={trust.nda.title}>
+      <div className="container-x">
         <NdaBlock trust={trust} />
-        <HoursBlock trust={trust} />
       </div>
     </section>
   );

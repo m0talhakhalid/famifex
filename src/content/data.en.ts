@@ -1,10 +1,9 @@
 // English site text. Russian (data.ru.ts) is the main language; keep the two saying the same thing.
-// Rules: only facts about the team, no names, no invented figures, no long dashes or ellipsis characters.
+// Rules: only facts about the team, no names, no education or other personal background, no team location, no invented figures, no long dashes or ellipsis characters.
 import type { Content } from "./types";
 
 export const en: Content = {
   tagline: "Marketing, social media, automation and AI for business",
-  location: "Islamabad, Pakistan",
   languages: ["Russian", "English"],
 
   hero: {
@@ -272,7 +271,7 @@ export const en: Content = {
     heading: "A marketing, automation and AI agency",
     body: [
       "Famifex helps companies find customers and serve them faster. One team runs the ads, looks after social media, sets up automation and adds AI.",
-      "This keeps things simple: the person who launches the ad knows where the request will go, and the person who sets up the automation understands why sales need it. The team is based in Islamabad and works remotely, in Russian and English.",
+      "This keeps things simple: the person who launches the ad knows where the request will go, and the person who sets up the automation understands why sales need it. The team works remotely, in Russian and English.",
     ],
   },
   facts: [
@@ -280,7 +279,6 @@ export const en: Content = {
     "Banners and text for different countries",
     "Contract renewals for US and Canadian clients",
     "A business system that a client uses today",
-    "Degrees from Bishkek and Islamabad, and university teaching in Moscow",
   ],
   teamIntro: "The team covers three areas. Your task is handled by people who have done this work before.",
   team: [
@@ -322,28 +320,12 @@ export const en: Content = {
     { area: "Websites and apps", tools: ["Next.js", "React", "TypeScript", "Node.js", "FastAPI", "Flutter", "PostgreSQL", "Supabase"] },
     { area: "Cloud", tools: ["Docker", "Kubernetes", "AWS", "Terraform", "GitHub Actions"] },
   ],
-  credentials: [
-    { label: "Master's in Business, Management and Marketing", detail: "Mupi University" },
-    { label: "University teaching", detail: "International University of Professional Innovation, Moscow, 2021 to 2025" },
-    { label: "Master's, Kyrgyz State Technical University", detail: "Mining and Petroleum Technologies, 2012 to 2017" },
-    { label: "BSc Computer Science", detail: "FAST-NUCES, Pakistan, 2022 to 2026" },
-    { label: "B.E. Mechanical Engineering", detail: "NUST, Pakistan, 2024" },
-    { label: "Research papers", detail: "Machine learning preprints on Zenodo" },
-  ],
-  certifications: [
-    { name: "Machine Learning Specialization", issuer: "Stanford University, Coursera" },
-    { name: "Associate Python Developer", issuer: "DataCamp" },
-    { name: "AI Fundamentals", issuer: "DataCamp" },
-    { name: "Data Literacy", issuer: "DataCamp" },
-    { name: "Introduction to AWS", issuer: "DataCamp" },
-    { name: "Build a Free Website with WordPress", issuer: "Coursera Project Network" },
-  ],
 
   industries: [
     { name: "Shops and online retail", body: "Ads with a clear offer, active social media and requests that do not get lost in chats. We have experience with a marketplace with chat and with banners for different countries.", services: ["social-media-marketing", "digital-marketing", "marketing-automation"] },
     { name: "Companies that sell to businesses", body: "Paid B2B advertising, personal emails to decision makers and a funnel where every contact is visible. We have run such campaigns for Moscow-based companies.", services: ["digital-marketing", "sales-operations", "marketing-automation"] },
     { name: "Small and mid-sized businesses", body: "We start with what takes the most time: requests, invoices or reports. Ads and social media can follow.", services: ["marketing-automation", "social-media-marketing", "web-app-software"] },
-    { name: "Schools, courses and universities", body: "Enrolment, answers to common questions, reminders and attendance records. The team has taught at a university and worked with schools.", services: ["social-media-marketing", "ai-machine-learning", "marketing-automation"] },
+    { name: "Schools, courses and universities", body: "Enrolment, answers to common questions, reminders and attendance records. The team has worked with schools.", services: ["social-media-marketing", "ai-machine-learning", "marketing-automation"] },
     { name: "Companies entering a new country", body: "Ad versions for the new market, a website in several languages and first contacts with local partners.", services: ["digital-marketing", "sales-operations", "web-app-software"] },
     { name: "Startups and IT companies", body: "A first version of the product, an AI feature and a page to test demand.", services: ["web-app-software", "ai-machine-learning", "digital-marketing"] },
   ],
@@ -367,7 +349,6 @@ export const en: Content = {
   contact: {
     heading: "Let's discuss your task",
     body: "Send a few words about your business and what you would like to improve, by WhatsApp, Telegram or email. We will suggest where to start.",
-    note: "The team is based in Islamabad and works remotely. Islamabad keeps the same time as Tashkent and Dushanbe.",
   },
   footerBlurb: "Marketing, social media, automation and AI for companies in Central Asia.",
 };

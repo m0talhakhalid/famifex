@@ -23,7 +23,7 @@ const LOGO_PATH = "/brand/famifex-mark.svg";
 const PHONE_PLACEHOLDER = "[BUSINESS NUMBER]";
 
 /** Where the agency offers its services: Central Asia first, then the countries the team has worked with. */
-const AREA_SERVED = ["Uzbekistan", "Kazakhstan", "Kyrgyzstan", "Tajikistan", "Turkmenistan", "Russia", "Pakistan", "United States", "Canada"].map((name) => ({
+const AREA_SERVED = ["Uzbekistan", "Kazakhstan", "Kyrgyzstan", "Tajikistan", "Turkmenistan", "Russia", "United States", "Canada"].map((name) => ({
   "@type": "Country",
   name,
 }));
@@ -108,7 +108,6 @@ export function organizationJsonLd(lang: Locale): JsonLdObject {
     slogan: c.tagline,
     knowsLanguage: ["ru", "en"],
     areaServed: AREA_SERVED,
-    address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
     ...(points.length ? { contactPoint: points } : {}),
     ...(site.phone && site.phone !== PHONE_PLACEHOLDER ? { telephone: site.phone } : {}),
     ...(sameAs.length ? { sameAs } : {}),

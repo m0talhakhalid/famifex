@@ -75,7 +75,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             <Facts items={c.facts} className="mt-5 space-y-3 text-text" />
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-6">
-            <Image src={art(lang, "time")} alt={t.about.timeAlt} fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover" />
+            <Image src={art(lang, "inquiry")} alt={t.about.pictureAlt} fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
@@ -92,38 +92,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       </section>
 
       <ToolsTable c={c} t={t} />
-
-      <section className="section bg-bg-alt" aria-labelledby="cred-title">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h2 id="cred-title" className="h2 text-brand">
-              {t.about.credentialsTitle}
-            </h2>
-            <p className="mt-4 max-w-[52ch] text-text-2">{t.about.credentialsLead}</p>
-            <ul className="mt-8 border-t border-border-strong">
-              {c.credentials.map((x) => (
-                <li key={x.label} className="border-b border-border-strong/60 py-4">
-                  <p className="font-semibold text-text">{x.label}</p>
-                  <p className="mt-0.5 text-[1rem] text-text-2">{x.detail}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="card self-start p-7 lg:col-span-4 lg:col-start-9">
-            <h2 className="h4 text-brand">{t.about.certsTitle}</h2>
-            <ul className="mt-4 space-y-4">
-              {c.certifications.map((x) => (
-                <li key={x.name} className="text-[1rem]">
-                  <span lang="en" className="block font-medium text-text">
-                    {x.name}
-                  </span>
-                  <span className="text-text-2">{x.issuer}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
 
       <ContactBand lang={lang} t={t} c={c} />
     </>

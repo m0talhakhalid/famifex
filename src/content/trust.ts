@@ -1,7 +1,7 @@
-// Trust and buyer content: NDA, working hours, pricing, FAQ and the extra inquiry labels.
+// Trust and buyer content: NDA, pricing, FAQ and the extra inquiry labels.
 // Every statement here is either an owner-approved commitment or a fact from Business_Capabilities.pdf.
 // Not approved, so never add: currency or payment route, legal entity details, GOST/ESKD compliance,
-// "main markets" wording, client testimonials, guaranteed turnaround times for estimates.
+// working hours, time zones or a team location (the team is available at any time), "main markets" wording, client testimonials, guaranteed turnaround times for estimates.
 
 import type { Locale } from "@/i18n/config";
 
@@ -11,12 +11,6 @@ export type Trust = {
   cta: {
     proposal: string;
     sendSpec: string;
-  };
-  workingHours: {
-    eyebrow: string;
-    title: string;
-    rows: { label: string; value: string }[];
-    note: string;
   };
   nda: {
     eyebrow: string;
@@ -41,8 +35,6 @@ export type Trust = {
     items: FaqItem[];
   };
   contact: {
-    hoursLabel: string;
-    hoursValue: string;
     replyLabel: string;
     replyValue: string;
     nda: string;
@@ -90,18 +82,6 @@ const en: Trust = {
     proposal: "Request a proposal",
     sendSpec: "Send your brief",
   },
-  workingHours: {
-    eyebrow: "Working hours",
-    title: "When you can reach us",
-    rows: [
-      { label: "Tashkent, Dushanbe, Islamabad", value: "Weekdays, 12:00 to 20:00" },
-      { label: "Bishkek", value: "Weekdays, 13:00 to 21:00" },
-      { label: "Moscow", value: "Weekdays, 10:00 to 18:00" },
-      { label: "Other cities", value: "We agree a time for calls at the start" },
-      { label: "Replies", value: "Within one working day" },
-    ],
-    note: "Decisions and changes are confirmed in writing after each call.",
-  },
   nda: {
     eyebrow: "Confidentiality",
     title: "NDA before any files",
@@ -137,7 +117,7 @@ const en: Trust = {
     items: [
       {
         q: "Do you work with companies in Central Asia?",
-        a: "Yes, the site and the services are meant for them first of all. We work in Russian, Islamabad keeps the same time as Tashkent and Dushanbe, and the team includes a graduate of a university in Bishkek.",
+        a: "Yes, the site and the services are meant for them first of all. We work in Russian and English.",
       },
       {
         q: "How do you price a project?",
@@ -169,7 +149,7 @@ const en: Trust = {
       },
       {
         q: "When can we reach you, and how fast do you reply?",
-        a: "On weekdays from 12:00 to 20:00 Tashkent time, which is 10:00 to 18:00 in Moscow. We reply within one working day and confirm decisions in writing after each call.",
+        a: "At any time. We reply within one working day and confirm decisions in writing after each call.",
       },
       {
         q: "Can we hire you through Upwork or Fiverr?",
@@ -178,8 +158,6 @@ const en: Trust = {
     ],
   },
   contact: {
-    hoursLabel: "Working hours",
-    hoursValue: "Weekdays, 12:00 to 20:00 Tashkent time",
     replyLabel: "Reply time",
     replyValue: "Within one working day",
     nda: "We sign an NDA before you share access, data or other business information.",
@@ -206,7 +184,7 @@ const en: Trust = {
     consentAfter: ".",
     consentLine: "Consent to personal data processing: given",
     sideTitle: "Before you send",
-    replyNote: "We reply within one working day, on weekdays from 12:00 to 20:00 Tashkent time.",
+    replyNote: "We reply within one working day. You can write at any time.",
     ndaNote: "We sign a non-disclosure agreement before you share access, data or other business information.",
     submitEmail: "Send by email",
     notConfigured: "This channel is not connected yet. You can copy your message and send it another way, call us, or use the contact page.",
@@ -221,18 +199,6 @@ const ru: Trust = {
   cta: {
     proposal: "Получить коммерческое предложение",
     sendSpec: "Отправить ТЗ или описание задачи",
-  },
-  workingHours: {
-    eyebrow: "Часы работы",
-    title: "Когда мы на связи",
-    rows: [
-      { label: "Ташкент, Душанбе, Исламабад", value: "По будням с 12:00 до 20:00" },
-      { label: "Бишкек", value: "По будням с 13:00 до 21:00" },
-      { label: "Москва", value: "По будням с 10:00 до 18:00" },
-      { label: "Другие города", value: "Время созвонов согласуем в начале работы" },
-      { label: "Ответ", value: "В течение одного рабочего дня" },
-    ],
-    note: "После каждого созвона решения и изменения подтверждаются письменно.",
   },
   nda: {
     eyebrow: "Конфиденциальность",
@@ -269,7 +235,7 @@ const ru: Trust = {
     items: [
       {
         q: "Вы работаете с компаниями из Центральной Азии?",
-        a: "Да, сайт и услуги рассчитаны прежде всего на них. Мы работаем на русском языке, Исламабад живёт по тому же времени, что Ташкент и Душанбе, а в команде есть выпускник бишкекского вуза.",
+        a: "Да, сайт и услуги рассчитаны прежде всего на них. Мы работаем на русском и английском языках.",
       },
       {
         q: "Как рассчитывается стоимость?",
@@ -301,7 +267,7 @@ const ru: Trust = {
       },
       {
         q: "Когда вы на связи и как быстро отвечаете?",
-        a: "По будням с 12:00 до 20:00 по времени Ташкента, это с 10:00 до 18:00 по Москве. Мы отвечаем в течение одного рабочего дня, а после каждого созвона подтверждаем решения письменно.",
+        a: "В любое время. Мы отвечаем в течение одного рабочего дня, а после каждого созвона подтверждаем решения письменно.",
       },
       {
         q: "Можно ли заказать работу через Upwork или Fiverr?",
@@ -310,8 +276,6 @@ const ru: Trust = {
     ],
   },
   contact: {
-    hoursLabel: "Часы работы",
-    hoursValue: "По будням с 12:00 до 20:00 по времени Ташкента",
     replyLabel: "Срок ответа",
     replyValue: "В течение одного рабочего дня",
     nda: "Мы подписываем NDA до того, как вы передадите доступы, данные или другую деловую информацию.",
@@ -338,7 +302,7 @@ const ru: Trust = {
     consentAfter: ".",
     consentLine: "Согласие на обработку персональных данных: дано",
     sideTitle: "Перед отправкой",
-    replyNote: "Мы отвечаем в течение одного рабочего дня, по будням с 12:00 до 20:00 по времени Ташкента.",
+    replyNote: "Мы отвечаем в течение одного рабочего дня. Писать можно в любое время.",
     ndaNote: "Мы подписываем соглашение о неразглашении до того, как вы передадите доступы, данные или другую деловую информацию.",
     submitEmail: "Отправить по почте",
     notConfigured: "Этот канал пока не подключён. Вы можете скопировать сообщение и отправить его другим способом, позвонить нам или перейти на страницу контактов.",

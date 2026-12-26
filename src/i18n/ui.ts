@@ -88,11 +88,8 @@ const ru = {
   about: {
     facts: "Опыт команды",
     team: "Команда",
-    credentialsTitle: "Образование и преподавание",
-    credentialsLead: "Дипломы, преподавание и публикации участников команды.",
-    certsTitle: "Сертификаты",
     toolsTitle: "С чем мы работаем",
-    timeAlt: "Часы: когда мы на связи по времени Ташкента, Исламабада и Москвы",
+    pictureAlt: "Чайник и две пиалы на скатерти с узором икат",
   },
   contactPage: {
     getInTouch: "Связаться с нами",
@@ -228,11 +225,8 @@ const en: Dict = {
   about: {
     facts: "Team experience",
     team: "The team",
-    credentialsTitle: "Education and teaching",
-    credentialsLead: "Degrees, teaching and publications held by the team.",
-    certsTitle: "Certificates",
     toolsTitle: "What we work with",
-    timeAlt: "Clocks: when you can reach us in Tashkent, Islamabad and Moscow time",
+    pictureAlt: "A teapot and two bowls on a cloth with an ikat pattern",
   },
   contactPage: {
     getInTouch: "Get in touch",
