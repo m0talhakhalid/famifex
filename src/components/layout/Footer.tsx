@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { contact } from "@/content/contact";
 import { site } from "@/content/site";
 import type { Content } from "@/content/types";
 import { serviceGroups } from "@/content/nav";
@@ -53,6 +54,11 @@ export function Footer({ lang, t, c }: { lang: Locale; t: Dict; c: Content }) {
             <p className="mt-6 max-w-[40ch] text-band-text-2">{c.footerBlurb}</p>
             <p className="mt-6">
               <span className="block">{site.phoneHref ? <a href={site.phoneHref}>{site.phone}</a> : site.phone}</span>
+              {contact.email ? (
+                <a href={`mailto:${contact.email}`} className="mt-1 block w-fit">
+                  {contact.email}
+                </a>
+              ) : null}
               <span className="mt-1 block text-band-text-2">{c.location}</span>
             </p>
             <Profiles lang={lang} dark className="mt-5" />

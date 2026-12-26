@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
+import { contact } from "@/content/contact";
 import { site } from "@/content/site";
 import { hasLocale, lp } from "@/i18n/config";
 import { getContent } from "@/i18n/content";
@@ -52,6 +53,14 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
                 <dt className="text-[0.9375rem] text-text-2">{t.contactPage.telephone}</dt>
                 <dd className="h3 mt-1 text-brand">{site.phoneHref ? <a href={site.phoneHref}>{site.phone}</a> : site.phone}</dd>
               </div>
+              {contact.email ? (
+                <div>
+                  <dt className="text-[0.9375rem] text-text-2">{t.channels.email}</dt>
+                  <dd className="h3 mt-1 text-brand">
+                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  </dd>
+                </div>
+              ) : null}
               <div>
                 <dt className="text-[0.9375rem] text-text-2">{trust.contact.hoursLabel}</dt>
                 <dd className="mt-1 font-medium text-text">{trust.contact.hoursValue}</dd>

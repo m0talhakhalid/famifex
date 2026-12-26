@@ -34,7 +34,7 @@ Russian (`/ru`) and English (`/en`). The RU and EN switch stays in the header on
 ## Settings to fill in before launch
 
 - `src/content/brand.ts`: the business name, Famifex.
-- `src/content/contact.ts`: the professional email (the current address contains a person's name, so replace it with an @famifex.com one), WhatsApp number and Telegram username. Until a value is set, its button opens the inquiry page instead of the app.
+- `src/content/contact.ts`: the shared email, WhatsApp number and Telegram username. Until a value is set, its button opens the inquiry page instead of the app.
 - `src/content/site.ts`: `site.phone` and `site.phoneHref` (shared business number) and `site.url` (production domain).
 - Project links: only the two live applications are linked (`live` in `src/content/site.ts`). Repositories under personal accounts are left out because the address names a team member.
 
