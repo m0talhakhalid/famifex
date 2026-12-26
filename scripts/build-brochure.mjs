@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Agency brochure (A4 PDF), once in Russian and once in English.
+ * Company brochure (A4 PDF), once in Russian and once in English.
  *
  *     node scripts/build-brochure.mjs            (both languages)
  *     node scripts/build-brochure.mjs ru         (one language)
@@ -208,7 +208,7 @@ function build(lang, M, fonts, pic) {
     page(t.home.howTitle, `<p class="lead">${esc(c.engagement.body)}</p>${steps(c.process)}
       <h3 class="gap">${esc(t.services.startersTitle)}</h3><div class="cards">${c.starters.map((s) => `<div class="card"><h4>${esc(s.title)}</h4><p>${esc(s.body)}</p>${list(s.includes)}</div>`).join("")}</div>
       <h3 class="gap">${esc(t.how.modelsTitle)}</h3><div class="models">${c.engagement.models.map((m) => `<div><h4>${esc(m.name)}</h4><p>${esc(m.body)}</p></div>`).join("")}</div>`),
-    page(t.about.team, `<p class="lead">${esc(c.teamIntro)}</p>${c.team.map((d) => `<div class="area-row"><div><h3>${esc(d.name)}</h3><p>${esc(d.intro)}</p></div>${d.groups.map((g) => `<div><h4>${esc(g.title)}</h4>${list(g.items)}</div>`).join("")}</div>`).join("")}`),
+    page(t.about.expertise, `<p class="lead">${esc(c.expertiseIntro)}</p>${c.expertise.map((d) => `<div class="area-row"><div><h3>${esc(d.name)}</h3><p>${esc(d.intro)}</p></div>${d.groups.map((g) => `<div><h4>${esc(g.title)}</h4>${list(g.items)}</div>`).join("")}</div>`).join("")}`),
     `<section class="page back"><img class="logo" src="${logo}" alt="Famifex"><div class="back-text"><h1>${esc(t.home.ctaTitle)}</h1><p>${esc(c.contact.body)}</p><dl>${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div><p class="rights">© ${site.year} Famifex. ${esc(t.footer.rights)}</p></section>`,
   ];
   const faces = fonts.faces.map((f) => `@font-face{font-family:"${f.family}";font-weight:${f.weight};src:url("${pathToFileURL(path.join(fonts.dir, f.file)).href}")}`).join("");

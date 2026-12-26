@@ -2,7 +2,7 @@
 
 > These texts were written for the earlier version of the site and list the older services. The current services are in `src/content/data.en.ts` and `data.ru.ts`; check a text against them before sending it.
 
-Copy-ready text for winning work on Upwork, on Fiverr and through direct outreach. Every fact about the team and its work comes from Business_Capabilities.pdf and src/content/data.ts. Nothing here claims clients, reviews, ratings, earnings, job counts or years in business.
+Copy-ready text for winning work on Upwork, on Fiverr and through direct outreach. Every fact about the company and its work comes from Business_Capabilities.pdf and src/content/data.ts. Nothing here claims clients, reviews, ratings, earnings, job counts or years in business.
 
 ## Files
 
@@ -26,7 +26,7 @@ Copy-ready text for winning work on Upwork, on Fiverr and through direct outreac
 
 | Placeholder | Where | What to put |
 | --- | --- | --- |
-| [PRICE] | Catalog tiers, Fiverr packages, after-call summary | Price per tier or milestone, set by the partners |
+| [PRICE] | Catalog tiers, Fiverr packages, after-call summary | Price per tier or milestone, set by the company |
 | [DAYS] | Catalog tiers, Fiverr packages, after-call summary | Delivery time in days |
 | [REVISIONS] | Catalog tiers, Fiverr packages | Number of revision rounds |
 | [NUMBER] | Catalog tiers, Fiverr packages | Quantities: pages, documents, services, leads, workflows |
@@ -35,13 +35,14 @@ Copy-ready text for winning work on Upwork, on Fiverr and through direct outreac
 | [LINK: add after checking] | Portfolio items 5.2, 5.5, 5.7 | Agentic OSINT Platform, Financial RAG System and Online Boutique on AWS EKS have no verified link in data.ts. Add one only after checking it works and shows no contact details |
 | [WEBSITE] | Outreach | The live Famifex site. data.ts currently lists https://business-capabilities.vercel.app |
 | [POSTAL ADDRESS] | Outreach signature | A valid postal address (required for US cold email) |
-| [SIGNATURE], [NAME], [Partner] | Outreach, follow-ups | Sender's name and role |
+| [SIGNATURE] | Outreach | The company signature at the end of outreach-templates.md |
+| [NAME], [FIRST NAME] | Outreach, follow-ups | The client's name |
 | Profile links | Upwork and Fiverr | Once the agency profile and gigs are live, add their URLs to the website contact page and to your email signature for direct outreach only, never inside Upwork or Fiverr |
 
 Also check before publishing:
 
-- In upwork-agency-profile.md section 6.4, replace the "Facebook Ads Manager" skill with the ad platforms the team actually used (the PDF says only "paid social ads platforms").
-- The four profile variants in section 6 of upwork-agency-profile.md: Upwork retired specialised profiles on 28 May 2026. Use the variants as the main profile of the team member who bids for that kind of work, as an alternative agency overview, or as source text for proposals.
+- In upwork-agency-profile.md section 6.4, replace the "Facebook Ads Manager" skill with the ad platforms the company actually used (the PDF says only "paid social ads platforms").
+- The four profile variants in section 6 of upwork-agency-profile.md: Upwork retired specialised profiles on 28 May 2026. Use the variants as the main profile of the account that bids for that kind of work, as an alternative agency overview, or as source text for proposals.
 
 ## Owner-approved commitments
 
@@ -88,7 +89,7 @@ Use these and no others when you promise something:
 
 - Plain professional English, no buzzwords or filler lines.
 - No em or en dashes, arrows, middle dots, bullet characters or ellipsis characters. Markdown "-" list markers are used for lists.
-- Only facts from the source documents; describe work as delivered by the team and do not name team members.
+- Only facts from the source documents; describe work as delivered by Famifex, a company that provides services, never by a team or partners, and do not name anyone or give their education.
 
 These were checked by code point with Node before the kit was handed over. If you edit the text, keep to the same rules.
 

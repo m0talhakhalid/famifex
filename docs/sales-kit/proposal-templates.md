@@ -8,7 +8,7 @@ Upwork shows the client the opening lines of each proposal in the list before th
 
 1. **Opening (first two sentences):** restate the client's problem in their own terms, with one or two specifics from the job post. No greeting paragraph, no "I read your post carefully", no claims of being the best fit.
 2. **Approach (2 to 3 sentences):** how you would solve it, in concrete steps.
-3. **Proof (1 sentence):** one relevant project with its real figure from Business_Capabilities.pdf. Name who delivered it.
+3. **Proof (1 sentence):** one relevant project with its real figure from Business_Capabilities.pdf. Say it was delivered by Famifex, the company.
 4. **Questions (2 to 3):** questions that change the scope, price or approach. They show you understood the job and give the client a reason to reply.
 5. **Next step (1 to 2 sentences):** a short call on Upwork, or a fixed-price milestone plan once they answer.
 
@@ -32,7 +32,7 @@ You need a first version of [PRODUCT] that [USERS] can use to [MAIN TASK], with 
 
 We would build it in Next.js, TypeScript and [PostgreSQL / Supabase]: data model and login first, then [KEY FEATURE], with a preview deployment you can review at each milestone. If the scope is still open, the first milestone is a written specification we prepare together.
 
-Relevant work: our team built Anoosh International QMS, a client ERP covering quotations, procurement, inventory, accounting and import-export that is running live.
+Relevant work: Famifex built Anoosh International QMS, a client ERP covering quotations, procurement, inventory, accounting and import-export that is running live.
 
 Questions:
 1. Which features must be in version one, and which can wait?
@@ -49,7 +49,7 @@ You want a chatbot that answers [customer / staff] questions from your [PDFs / h
 
 We would index your documents in a vector database, add reranking so the right passage is found, and make every answer cite its source. Before handover we test it on real questions from your team and fix the misses.
 
-Relevant work: our team built a Multimodal RAG System that chats with PDFs using text and image embeddings and a local LLaMA 3.2 model, and a Financial RAG System that supports five LLM providers.
+Relevant work: Famifex built a Multimodal RAG System that chats with PDFs using text and image embeddings and a local LLaMA 3.2 model, and a Financial RAG System that supports five LLM providers.
 
 Questions:
 1. Roughly how many documents, and in which formats?
@@ -66,7 +66,7 @@ You need [an agent / LLM feature] that [TASK, for example reads incoming request
 
 We would build it in LangGraph with a shared state, explicit steps, and retry and fallback paths, then measure it on a test set of your real cases before it goes live.
 
-Relevant work: our team built Code-Morph, a five-agent engine that migrates whole codebases from TensorFlow to PyTorch and verifies behaviour, and a multi-agent OSINT platform that processes 1000+ articles an hour through Kafka, with a Neo4j knowledge graph.
+Relevant work: Famifex built Code-Morph, a five-agent engine that migrates whole codebases from TensorFlow to PyTorch and verifies behaviour, and a multi-agent OSINT platform that processes 1000+ articles an hour through Kafka, with a Neo4j knowledge graph.
 
 Questions:
 1. Which systems or APIs must the agent read from or act on?
@@ -83,7 +83,7 @@ Your team spends time every [day / week] on [MANUAL TASK, for example copying or
 
 We would map the current steps with you, build the workflow in [n8n / Apps Script / Python], test it on your real data, including empty and error cases, and add an alert for when something fails.
 
-Relevant work: one of our partners built a Google Apps Script that sends overdue-invoice emails from an AR aging report, and an n8n workflow that sorts customer accounts into journey stages.
+Relevant work: Famifex built a Google Apps Script that sends overdue-invoice emails from an AR aging report, and an n8n workflow that sorts customer accounts into journey stages.
 
 Questions:
 1. Which apps are involved, and do they all have API access on your current plans?
@@ -100,7 +100,7 @@ You want [APPLICATION] moved from [CURRENT HOSTING] to [AWS / Kubernetes], with 
 
 We would containerise the services with Docker, define the infrastructure in Terraform, deploy to [EKS / your cluster] and set up CI/CD from GitHub Actions or ArgoCD, with Prometheus and Grafana monitoring. Everything stays in your account and repository.
 
-Relevant work: our team deployed Online Boutique, 11 microservices on AWS EKS using Terraform, ArgoCD and monitoring.
+Relevant work: Famifex deployed Online Boutique, 11 microservices on AWS EKS using Terraform, ArgoCD and monitoring.
 
 Questions:
 1. How many services and databases are there, and is the database moving too?
@@ -117,7 +117,7 @@ You are launching [OFFER] to [AUDIENCE] in [COUNTRIES] and need the campaign set
 
 We would agree the audience and the one action that counts as a result, prepare creatives for each market, set up the campaigns and tracking, and report weekly on cost per result.
 
-Relevant work: one of our partners ran paid B2B campaigns for Moscow-based companies from 2023 to 2025 and has made banners for different countries and for social media.
+Relevant work: Famifex ran paid B2B campaigns for Moscow-based companies from 2023 to 2025 and has made banners for different countries and for social media.
 
 Questions:
 1. Which platforms do you want to use, and do you have ad accounts already?
@@ -134,7 +134,7 @@ Your deals are spread across [spreadsheets / inboxes / a half-used CRM], so you 
 
 We would set up one pipeline in [CRM / Google Sheets] with clear stages, move the current records in, add reminders for follow-ups and renewals, and automate the steps your team repeats.
 
-Relevant work: one of our partners managed renewals for US and Canadian accounts, designed a Customer Success Journey with Activate, Adopt and Advocate stages for three segments, and built tracking for outreach covering 150+ contacts.
+Relevant work: Famifex managed renewals for US and Canadian accounts, designed a Customer Success Journey with Activate, Adopt and Advocate stages for three segments, and built tracking for outreach covering 150+ contacts.
 
 Questions:
 1. Which CRM or tools do you use today, and should we keep them?
@@ -151,7 +151,7 @@ You have [DATA, for example two years of sales and marketing data] and need clea
 
 We would clean and check the data, run the analysis in Python with statistical tests behind each finding, and deliver a plain-language report with charts plus the notebook, so it can be rerun on new data.
 
-Relevant work: our team does data analysis with statistical testing and time-series forecasting. We compared TimeGAN with diffusion models across 11 financial assets and have published ML research preprints on Zenodo.
+Relevant work: Famifex provides data analysis with statistical testing and time-series forecasting. We compared TimeGAN with diffusion models across 11 financial assets.
 
 Questions:
 1. Which decisions will this analysis support?
@@ -176,7 +176,7 @@ Hi [NAME], a quick follow-up on [PROJECT]. If it helps, we can start with a shor
 **No reply, one week later (last message):**
 
 ```
-Hi [NAME], I will not follow up again after this. If [PROJECT] comes back on the table, we are glad to pick it up from here, and the questions above still apply.
+Hi [NAME], we will not follow up again after this. If [PROJECT] comes back on the table, we are glad to pick it up from here, and the questions above still apply.
 ```
 
 **Client asked for a price before giving details:**

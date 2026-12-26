@@ -2,12 +2,7 @@
 
 LinkedIn messages and a three-step cold email sequence for B2B prospects. Every claim matches Business_Capabilities.pdf. Fill the [BRACKETS] before sending, and write the personal line from something real you found about the prospect (a recent hire, product launch, job post or article), not from guesses.
 
-Send from the partner whose work fits the prospect:
-
-- Software, AI, cloud or automation prospects: the operations partner.
-- Marketing and sales prospects: the marketing partner.
-
-Sign with your own name. Do not name other team members in the message.
+Write in the name of the company: Famifex is a company that provides these services. Say "we" or "Famifex", never "our team" or "our partners", and do not name anyone who works on the projects.
 
 ---
 
@@ -20,7 +15,7 @@ Each is under 200 characters.
 **Software and AI:**
 
 ```
-Hi [NAME], I saw [COMPANY] is [SPECIFIC FACT, for example hiring for a support team]. We build RAG chatbots and AI agents for B2B teams. Would be glad to connect.
+Hi [NAME], we saw [COMPANY] is [SPECIFIC FACT, for example hiring for a support team]. We build RAG chatbots and AI agents for B2B teams. Would be glad to connect.
 ```
 
 **Automation and operations:**
@@ -32,7 +27,7 @@ Hi [NAME], your post on [TOPIC] matched what we see in ops teams: a lot of manua
 **Marketing and sales:**
 
 ```
-Hi [NAME], I noticed [COMPANY] is expanding into [MARKET]. We run B2B campaigns and outreach for companies selling abroad. Would be glad to connect.
+Hi [NAME], we noticed [COMPANY] is expanding into [MARKET]. We run B2B campaigns and outreach for companies selling abroad. Would be glad to connect.
 ```
 
 ### After they accept (first message)
@@ -44,7 +39,7 @@ Thanks for connecting, [NAME].
 
 [PERSONAL LINE: one sentence on what you noticed about COMPANY.]
 
-We are Famifex, a small software and business services partnership. One example of our work: [PROOF POINT, pick one below].
+Famifex is a company that provides software, AI, automation and marketing services. One example of our work: [PROOF POINT, pick one below].
 
 Is [PROBLEM, for example answering repeat customer questions] something your team is working on this quarter, or is it handled?
 ```
@@ -62,13 +57,13 @@ Proof points to choose from:
 ### Follow-up (no reply after 5 to 7 days)
 
 ```
-Hi [NAME], one practical idea for [COMPANY]: [ONE SPECIFIC SUGGESTION, for example routing the questions in your help centre through a chatbot that cites the article it used]. If it is useful, I can outline how it would work for you in a short call. If not, no problem.
+Hi [NAME], one practical idea for [COMPANY]: [ONE SPECIFIC SUGGESTION, for example routing the questions in your help centre through a chatbot that cites the article it used]. If it is useful, we can outline how it would work for you in a short call. If not, no problem.
 ```
 
 ### Last message (7 days later)
 
 ```
-Hi [NAME], I will leave it here. If [PROBLEM] comes up later, I am happy to help. Good luck with [SPECIFIC THING THEY ARE WORKING ON].
+Hi [NAME], we will leave it here. If [PROBLEM] comes up later, we are happy to help. Good luck with [SPECIFIC THING THEY ARE WORKING ON].
 ```
 
 ---
@@ -94,9 +89,9 @@ Hi [FIRST NAME],
 
 [PERSONAL LINE: a fact about their company and why it matters, for example "Your support page lists 40+ help articles, and the job post for a second support agent suggests the questions keep growing."]
 
-We build tools for that kind of problem. One example: a chatbot that answers from a company's own documents and cites the passage it used, so the team can check every answer. Our team also built a multi-agent system that processes 1000+ articles an hour.
+We build tools for that kind of problem. One example: a chatbot that answers from a company's own documents and cites the passage it used, so the team can check every answer. Famifex also built a multi-agent system that processes 1000+ articles an hour.
 
-Would it be useful if I sent a one-page outline of how this would work with [COMPANY]'s [DOCUMENTS / PROCESS]?
+Would it be useful if we sent a one-page outline of how this would work with [COMPANY]'s [DOCUMENTS / PROCESS]?
 
 [SIGNATURE]
 ```
@@ -106,9 +101,9 @@ Would it be useful if I sent a one-page outline of how this would work with [COM
 ```
 Hi [FIRST NAME],
 
-[PERSONAL LINE: for example "I saw [COMPANY] opened a sales office in [COUNTRY] last month."]
+[PERSONAL LINE: for example "We saw [COMPANY] opened a sales office in [COUNTRY] last month."]
 
-Entering a new market usually means new campaigns, creatives for that country and a pipeline to track who has been contacted. Our team has run paid B2B campaigns for Moscow-based companies and managed renewals for US and Canadian accounts.
+Entering a new market usually means new campaigns, creatives for that country and a pipeline to track who has been contacted. Famifex has run paid B2B campaigns for Moscow-based companies and managed renewals for US and Canadian accounts.
 
 Is building pipeline in [COUNTRY] something you are handling in-house, or would outside help be useful?
 
@@ -134,7 +129,7 @@ If useful, we can start with a short paid pilot on one process so you can judge 
 ```
 Hi [FIRST NAME],
 
-I will close the loop here. If [PROBLEM] becomes a priority, reply to this email and we will pick it up. We reply within one working day and can sign an NDA before you share anything.
+We will close the loop here. If [PROBLEM] becomes a priority, reply to this email and we will pick it up. We reply within one working day and can sign an NDA before you share anything.
 
 Thanks for reading.
 
@@ -144,8 +139,7 @@ Thanks for reading.
 ### Signature
 
 ```
-[NAME]
-[Partner], Famifex
+Famifex
 [WEBSITE]
 
 [POSTAL ADDRESS]

@@ -22,7 +22,7 @@ const LOGO_PATH = "/brand/famifex-mark.svg";
 
 const PHONE_PLACEHOLDER = "[BUSINESS NUMBER]";
 
-/** Where the agency offers its services: Central Asia first, then the countries the team has worked with. */
+/** Where the company offers its services: Central Asia first, then the countries it has worked with. */
 const AREA_SERVED = ["Uzbekistan", "Kazakhstan", "Kyrgyzstan", "Tajikistan", "Turkmenistan", "Russia", "United States", "Canada"].map((name) => ({
   "@type": "Country",
   name,
@@ -81,7 +81,7 @@ function contactPoints(): JsonLdObject[] {
   const availableLanguage = ["Russian", "English"];
   const points: JsonLdObject[] = [];
   const base = { "@type": "ContactPoint", contactType: "customer service", availableLanguage };
-  // Published only once the address is on the company domain: a personal one names a team member.
+  // Published only once the address is on the company domain: a personal one names a person.
   if (contact.email.endsWith(`@${new URL(site.url).hostname.replace(/^www\./, "")}`)) points.push({ ...base, email: contact.email });
   if (site.phone && site.phone !== PHONE_PLACEHOLDER) points.push({ ...base, telephone: site.phone });
   if (contact.whatsapp) points.push({ ...base, url: `https://wa.me/${contact.whatsapp}` });

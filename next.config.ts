@@ -9,8 +9,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/team", destination: "/ru/about#team", permanent: true },
-      { source: "/:lang(en|ru)/team", destination: "/:lang/about#team", permanent: true },
+      { source: "/team", destination: "/ru/about#what-we-do", permanent: true },
+      { source: "/:lang(en|ru)/team", destination: "/:lang/about#what-we-do", permanent: true },
     ];
   },
   turbopack: {

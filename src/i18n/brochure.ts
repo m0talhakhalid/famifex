@@ -1,9 +1,9 @@
 import type { Locale } from "./config";
 
-/** The agency brochure, one PDF per language. */
+/** The company brochure, one PDF per language. */
 const labels: Record<Locale, string> = {
-  ru: "Презентация агентства (PDF)",
-  en: "Agency brochure (PDF)",
+  ru: "Презентация компании (PDF)",
+  en: "Company brochure (PDF)",
 };
 
 export const brochure = (lang: Locale) => ({

@@ -135,7 +135,7 @@ export function Steps({ items, className = "" }: { items: { name: string; body: 
   );
 }
 
-/* ---------------- Who we help, and what the team has done ---------------- */
+/* ---------------- Who we help, and what the company has done ---------------- */
 
 export function IndustriesTeaser({ lang, t, c }: P) {
   const bySlug = Object.fromEntries(c.services.map((s) => [s.slug, s]));

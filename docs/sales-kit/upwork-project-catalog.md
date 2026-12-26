@@ -105,7 +105,7 @@ We sign an NDA before you share documents. Source code belongs to you after full
 ```
 An n8n workflow that takes a task your team repeats by hand and runs it automatically: moving data between apps and sheets, sending reminders, sorting records, or adding an AI step such as classification or summarising.
 
-Our team has built an n8n workflow that sorts customer accounts into Customer Success Journey stages, an AI resume tailor built with n8n and Gemini, overdue-invoice emails sent from an AR aging report, and a pipeline that pulls training sessions from Google Calendar into Google Sheets.
+Famifex has built an n8n workflow that sorts customer accounts into Customer Success Journey stages, an AI resume tailor built with n8n and Gemini, overdue-invoice emails sent from an AR aging report, and a pipeline that pulls training sessions from Google Calendar into Google Sheets.
 
 We map the current steps with you first, then build, test with real data and hand over a workflow your team can run. Fixed price per tier; larger automation projects can be split into milestones.
 
@@ -315,7 +315,7 @@ A researched list of companies and decision-makers that match your ideal custome
 
 Each list is built for your order from public business sources, with the source recorded for every contact. We do not sell pre-made lists.
 
-Our team has run personalised cold email and LinkedIn campaigns as a measurable funnel, with tracking for outreach covering 150+ contacts, built lifecycle email sequences with segmentation, managed renewals for US and Canadian accounts and run paid B2B campaigns for Moscow-based companies.
+Famifex has run personalised cold email and LinkedIn campaigns as a measurable funnel, with tracking for outreach covering 150+ contacts, built lifecycle email sequences with segmentation, managed renewals for US and Canadian accounts and run paid B2B campaigns for Moscow-based companies.
 
 You send the emails from your own domain and accounts, so replies and relationships stay with you. All files belong to you after full payment.
 ```
@@ -381,7 +381,7 @@ An analysis of your data in Python (pandas) with a written report that answers y
 
 We clean the data, check its quality, run the analysis and write the findings in plain language. Where you need it, we add time-series forecasting.
 
-Our team's work includes data analysis with statistical testing and time-series forecasting, ML research preprints published on Zenodo, a comparison of TimeGAN with diffusion models across 11 financial assets, and a six-model text classifier ensemble reaching 99.59% F1.
+Famifex's work includes data analysis with statistical testing and time-series forecasting, a comparison of TimeGAN with diffusion models across 11 financial assets, and a six-model text classifier ensemble reaching 99.59% F1.
 
 You receive the report and the code (Jupyter notebook), so the analysis can be run again on new data. We sign an NDA before you share data.
 ```

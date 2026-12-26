@@ -1,6 +1,6 @@
 # Business-Capabilities
 
-Website of Famifex, a marketing, automation and AI agency for companies in Central Asia. It presents six services, the work and the team. Russian is the main language, English is one click away.
+Website of Famifex, a company that provides marketing, automation and AI services to businesses in Central Asia. It presents six services and the work. Russian is the main language, English is one click away.
 
 ## Stack
 
@@ -36,13 +36,13 @@ Russian (`/ru`) and English (`/en`). The RU and EN switch stays in the header on
 - `src/content/brand.ts`: the business name, Famifex.
 - `src/content/contact.ts`: the shared email, WhatsApp number and Telegram username. Until a value is set, its button opens the inquiry page instead of the app.
 - `src/content/site.ts`: `site.phone` and `site.phoneHref` (shared business number) and `site.url` (production domain).
-- Project links: only the two live applications are linked (`live` in `src/content/site.ts`). Repositories under personal accounts are left out because the address names a team member.
+- Project links: only the two live applications are linked (`live` in `src/content/site.ts`). Repositories under personal accounts are left out because the address names a person.
 
 ## Writing rules
 
-Team members are never named on the site, in the brochures or in the page metadata. Their education, employers, certificates and other personal background, where the team is located and working hours are left out too: the team is available at any time. The team is described by what it does.
+Famifex is always described as a company that provides services, never as a team, an agency, partners or people. No person is named on the site, in the brochures or in the page metadata. Education, employers, certificates and other personal background, location and working hours are left out too: the company is available at any time.
 
-No em dashes, en dashes, arrows or decorative symbols in any copy, in any language. Every claim must be something the team has really done. Work is never attributed to a person, and each case says whether it was a client project, team experience, our own development or internal automation.
+No em dashes, en dashes, arrows or decorative symbols in any copy, in any language. Every claim must be something the company has really done. Work is never attributed to a person, and each case says whether it was a client project, company experience, our own development or internal automation.
 
 ## Deploy
 

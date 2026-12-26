@@ -57,9 +57,9 @@ const en: LegalDict = {
     sections: [
       {
         id: "who",
-        title: "Who we are",
+        title: "About the company",
         body: [
-          "This website is operated by Famifex, a marketing, automation and AI agency. This policy explains what information the website handles, why, and what choices you have.",
+          "This website is operated by Famifex, a company that provides marketing, automation and AI services. This policy explains what information the website handles, why, and what choices you have.",
         ],
       },
       {
@@ -130,12 +130,12 @@ const en: LegalDict = {
           "For visitors in Russia, we respect the rights of personal data subjects under Federal Law No. 152-FZ \"On Personal Data\" to the extent that it applies to us. For visitors in the European Union and the European Economic Area, we respect the rights given by the General Data Protection Regulation (GDPR) to the extent that it applies to us, including the rights of access, correction, deletion, restriction and objection, and the right to complain to your data protection authority.",
         ],
       },
-      // TODO(owner): confirm that only the partners read incoming messages.
+      // TODO(owner): confirm who reads incoming messages.
       {
         id: "transfers",
         title: "Where information is handled",
         body: [
-          "Messages you send us are read and handled by our team. The website itself is served by Vercel, which may deliver it from servers in several countries.",
+          "Messages you send us are read and handled by Famifex. The website itself is served by Vercel, which may deliver it from servers in several countries.",
         ],
       },
       {
@@ -169,14 +169,14 @@ const en: LegalDict = {
       address: "Address",
       contact: "Contact",
     },
-    type: "Marketing, automation and AI agency",
+    type: "Marketing, automation and AI services",
     contactLink: "Contact channels",
     sections: [
       {
         id: "content",
         title: "About the content of this site",
         body: [
-          "The information on this website describes the services, skills and past work of the partners and the team. It is provided for general information and is not a binding offer. The scope, price and terms of any work are agreed separately with each client.",
+          "The information on this website describes the services, skills and past work of Famifex. It is provided for general information and is not a binding offer. The scope, price and terms of any work are agreed separately with each client.",
         ],
       },
       {
@@ -209,9 +209,9 @@ const ru: LegalDict = {
     sections: [
       {
         id: "who",
-        title: "Кто мы",
+        title: "О компании",
         body: [
-          "Этот сайт принадлежит Famifex, агентству маркетинга, автоматизации и ИИ. Настоящая политика объясняет, какую информацию обрабатывает сайт, с какой целью и какие у вас есть возможности выбора.",
+          "Этот сайт принадлежит компании Famifex, которая оказывает услуги в области маркетинга, автоматизации и ИИ. Настоящая политика объясняет, какую информацию обрабатывает сайт, с какой целью и какие у вас есть возможности выбора.",
         ],
       },
       {
@@ -282,12 +282,12 @@ const ru: LegalDict = {
           "В отношении посетителей из России мы соблюдаем права субъектов персональных данных, предусмотренные Федеральным законом № 152-ФЗ «О персональных данных», в той мере, в какой он к нам применим. В отношении посетителей из Европейского союза и Европейской экономической зоны мы соблюдаем права, предусмотренные Общим регламентом по защите данных (GDPR), в той мере, в какой он к нам применим, включая право на доступ, исправление, удаление, ограничение обработки и возражение, а также право подать жалобу в надзорный орган по защите данных.",
         ],
       },
-      // TODO(owner): confirm that only the partners read incoming messages.
+      // TODO(owner): confirm who reads incoming messages.
       {
         id: "transfers",
         title: "Где обрабатывается информация",
         body: [
-          "Сообщения, которые вы нам отправляете, читает и обрабатывает наша команда. Сам сайт предоставляет Vercel, который может отдавать его с серверов в разных странах.",
+          "Сообщения, которые вы нам отправляете, читает и обрабатывает компания Famifex. Сам сайт предоставляет Vercel, который может отдавать его с серверов в разных странах.",
         ],
       },
       {
@@ -321,14 +321,14 @@ const ru: LegalDict = {
       address: "Адрес",
       contact: "Связь",
     },
-    type: "Агентство маркетинга, автоматизации и ИИ",
+    type: "Услуги в области маркетинга, автоматизации и ИИ",
     contactLink: "Каналы связи",
     sections: [
       {
         id: "content",
         title: "О содержании сайта",
         body: [
-          "Информация на этом сайте описывает услуги, навыки и выполненные работы партнёров и команды. Она носит общий информационный характер и не является публичной офертой. Объём, стоимость и условия работы согласуются с каждым клиентом отдельно.",
+          "Информация на этом сайте описывает услуги, навыки и выполненные работы компании Famifex. Она носит общий информационный характер и не является публичной офертой. Объём, стоимость и условия работы согласуются с каждым клиентом отдельно.",
         ],
       },
       {

@@ -39,15 +39,15 @@ type CaseMeta = {
 
 /** Case studies in the order they are shown. The home page takes the first six. */
 export const caseMeta: Record<string, CaseMeta> = {
-  "b2b-campaigns": { area: "marketing", kind: "team", art: "b2b", services: ["digital-marketing", "social-media-marketing"] },
+  "b2b-campaigns": { area: "marketing", kind: "company", art: "b2b", services: ["digital-marketing", "social-media-marketing"] },
   "customer-segmentation": { area: "automation", kind: "internal", art: "journey", services: ["marketing-automation", "sales-operations"] },
   "nexium-resume-tailor": { area: "ai", kind: "own", art: "nexium", note: "real", live: "https://resume-tailor-nine.vercel.app", services: ["ai-machine-learning", "marketing-automation", "web-app-software"] },
-  "creatives-by-country": { area: "marketing", kind: "team", art: "countries", services: ["social-media-marketing", "digital-marketing"] },
+  "creatives-by-country": { area: "marketing", kind: "company", art: "countries", services: ["social-media-marketing", "digital-marketing"] },
   "outreach-funnel": { area: "marketing", kind: "internal", art: "funnel", services: ["sales-operations", "marketing-automation"] },
   "anoosh-qms": { area: "web", kind: "client", art: "anoosh", note: "login", live: "https://anoosh.vercel.app/", services: ["web-app-software"] },
   "document-assistant": { area: "ai", kind: "own", art: "ai", services: ["ai-machine-learning"] },
   "payment-reminders": { area: "automation", kind: "internal", art: "reminders", services: ["marketing-automation", "sales-operations"] },
-  "website-design": { area: "web", kind: "team", art: "web", services: ["web-app-software", "digital-marketing"] },
+  "website-design": { area: "web", kind: "company", art: "web", services: ["web-app-software", "digital-marketing"] },
 };
 export const caseSlugs = Object.keys(caseMeta);
 export const serviceSlugs = Object.keys(serviceMeta) as ServiceSlug[];

@@ -1,5 +1,5 @@
 // English site text. Russian (data.ru.ts) is the main language; keep the two saying the same thing.
-// Rules: only facts about the team, no names, no education or other personal background, no team location, no invented figures, no long dashes or ellipsis characters.
+// Rules: Famifex is always described as a company that provides services, never as a team, an agency or people. Only true facts, no names, no education or other personal background, no location, no invented figures, no long dashes or ellipsis characters.
 import type { Content } from "./types";
 
 export const en: Content = {
@@ -8,7 +8,7 @@ export const en: Content = {
 
   hero: {
     headline: "We help you win customers and take routine work off your hands",
-    sub: "Marketing, social media, automation and AI from one team. For companies in Central Asia, in Russian and English.",
+    sub: "Famifex is a company that provides marketing, social media, automation and AI services to businesses in Central Asia, in Russian and English.",
     primaryCta: "Discuss your task",
     secondaryCta: "See our work",
   },
@@ -31,12 +31,12 @@ export const en: Content = {
         { name: "Posting", body: "We prepare and publish to the plan. You see every post before it goes out." },
         { name: "Results", body: "We show which topics and formats worked and build the next plan on that." },
       ],
-      inputs: ["Links to your pages", "Photos of your products, team or premises", "Your logo and brand colours, if you have them", "Someone on your side who approves posts"],
+      inputs: ["Links to your pages", "Photos of your products, staff or premises", "Your logo and brand colours, if you have them", "Someone on your side who approves posts"],
       tools: ["Social media ad accounts", "Google blogs", "Google Sheets"],
       faq: [
         { q: "Which social networks do you work with?", a: "We choose them on the first call: we look at where your customers already are and what you can keep up. Two pages run well are better than five updated now and then." },
         { q: "Which languages do you write in?", a: "Russian and English. Text in Kazakh, Uzbek and Kyrgyz is prepared together with you or with a native speaker, so that it sounds natural." },
-        { q: "Do you need photos from us?", a: "Pictures of your products, team and premises help a lot. If you have few, we start with graphics and text and suggest what is worth photographing." },
+        { q: "Do you need photos from us?", a: "Pictures of your products, staff and premises help a lot. If you have few, we start with graphics and text and suggest what is worth photographing." },
       ],
     },
     {
@@ -45,7 +45,7 @@ export const en: Content = {
       short: "Ads and creatives",
       summary: "Paid campaigns on social media, banners in every format you need and versions for different countries.",
       intro:
-        "We launch and run paid advertising: define the audience, write the text, design the banners and change them as results come in. The team has run B2B campaigns for Moscow-based companies from 2023 to 2025 and made banners for different countries.",
+        "We launch and run paid advertising: define the audience, write the text, design the banners and change them as results come in. We ran B2B campaigns for Moscow-based companies from 2023 to 2025 and have made banners for different countries.",
       deliverables: ["A campaign plan: audience, goal, platforms", "Banners and text in the formats you need", "Launch and day-to-day management", "The page the ad leads to", "A report for each channel"],
       capabilities: ["Paid social media advertising", "B2B advertising", "Banners for social media and websites", "Text and scripts for banners", "Ad versions for different countries", "Landing page design"],
       steps: [
@@ -137,7 +137,7 @@ export const en: Content = {
       short: "Websites and apps",
       summary: "Landing pages, company websites, online stores and internal systems such as CRM and ERP.",
       intro:
-        "We build websites that explain clearly what you sell and systems that are comfortable to work in. We take care of structure, design, text, development and launch. The team's work includes a business system for a client that is in use today.",
+        "We build websites that explain clearly what you sell and systems that are comfortable to work in. We take care of structure, design, text, development and launch. Our work includes a business system for a client that is in use today.",
       deliverables: ["Page structure and design", "Website text", "A website or app on your domain", "A version for phones", "Source code and access"],
       capabilities: ["Landing pages and company websites", "Online stores and marketplaces with chat", "Accounting, stock, purchasing and quotations", "Mobile apps", "Connections to other services through an API", "Cloud hosting and support"],
       steps: [
@@ -164,7 +164,7 @@ export const en: Content = {
   ],
 
   areas: { marketing: "Marketing", automation: "Automation", ai: "AI", web: "Websites and systems" },
-  workIntro: "Advertising, automation, AI and websites. Each piece of work says what it was: a client project, team experience or our own development.",
+  workIntro: "Advertising, automation, AI and websites. Each piece of work says what it was: a client project, company experience or our own development.",
 
   cases: [
     {
@@ -182,7 +182,7 @@ export const en: Content = {
       summary: "The workflow works out which stage a customer has reached and what they need next.",
       task: "There are many customers, and each stage calls for different attention. Sorting them by hand is slow, and someone is always forgotten.",
       done: ["Described the customer journey for three segments.", "Divided it into three stages: activate, adopt, advocate.", "Built an n8n workflow that places customers in the right stage."],
-      result: ["The workflow places customers in stages without manual sorting.", "The team can see who to write to and about what."],
+      result: ["The workflow places customers in stages without manual sorting.", "Your staff can see who to write to and about what."],
       tools: ["n8n", "Google Sheets"],
     },
     {
@@ -268,10 +268,10 @@ export const en: Content = {
   ],
 
   about: {
-    heading: "A marketing, automation and AI agency",
+    heading: "A marketing, automation and AI company",
     body: [
-      "Famifex helps companies find customers and serve them faster. One team runs the ads, looks after social media, sets up automation and adds AI.",
-      "This keeps things simple: the person who launches the ad knows where the request will go, and the person who sets up the automation understands why sales need it. We work in Russian and English.",
+      "Famifex is a company that provides marketing, social media, automation and AI services. We help businesses find customers and serve them faster.",
+      "All the services come from one company, so they work together: an ad brings in a request, and the request goes straight to your sales department. We work in Russian and English.",
     ],
   },
   facts: [
@@ -280,8 +280,8 @@ export const en: Content = {
     "Contract renewals for US and Canadian clients",
     "A business system that a client uses today",
   ],
-  teamIntro: "The team covers three areas. Your task is handled by people who have done this work before.",
-  team: [
+  expertiseIntro: "Famifex provides services in three areas.",
+  expertise: [
     {
       slug: "marketing",
       name: "Marketing and social media",
@@ -325,7 +325,7 @@ export const en: Content = {
     { name: "Shops and online retail", body: "Ads with a clear offer, active social media and requests that do not get lost in chats. We have experience with a marketplace with chat and with banners for different countries.", services: ["social-media-marketing", "digital-marketing", "marketing-automation"] },
     { name: "Companies that sell to businesses", body: "Paid B2B advertising, personal emails to decision makers and a funnel where every contact is visible. We have run such campaigns for Moscow-based companies.", services: ["digital-marketing", "sales-operations", "marketing-automation"] },
     { name: "Small and mid-sized businesses", body: "We start with what takes the most time: requests, invoices or reports. Ads and social media can follow.", services: ["marketing-automation", "social-media-marketing", "web-app-software"] },
-    { name: "Schools, courses and universities", body: "Enrolment, answers to common questions, reminders and attendance records. The team has worked with schools.", services: ["social-media-marketing", "ai-machine-learning", "marketing-automation"] },
+    { name: "Schools, courses and universities", body: "Enrolment, answers to common questions, reminders and attendance records. We have worked with schools.", services: ["social-media-marketing", "ai-machine-learning", "marketing-automation"] },
     { name: "Companies entering a new country", body: "Ad versions for the new market, a website in several languages and first contacts with local partners.", services: ["digital-marketing", "sales-operations", "web-app-software"] },
     { name: "Startups and IT companies", body: "A first version of the product, an AI feature and a page to test demand.", services: ["web-app-software", "ai-machine-learning", "digital-marketing"] },
   ],

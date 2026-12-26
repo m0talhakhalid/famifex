@@ -1,7 +1,7 @@
 // Trust and buyer content: NDA, pricing, FAQ and the extra inquiry labels.
 // Every statement here is either an owner-approved commitment or a fact from Business_Capabilities.pdf.
 // Not approved, so never add: currency or payment route, legal entity details, GOST/ESKD compliance,
-// working hours, time zones or a team location (the team is available at any time), "main markets" wording, client testimonials, guaranteed turnaround times for estimates.
+// working hours, time zones or a location (the company is available at any time), "team" or "agency" wording for Famifex, "main markets" wording, client testimonials, guaranteed turnaround times for estimates.
 
 import type { Locale } from "@/i18n/config";
 
@@ -113,7 +113,7 @@ const en: Trust = {
   faq: {
     eyebrow: "Questions",
     title: "Frequently asked questions",
-    lead: "Short answers on confidentiality, pricing, ways to hire us and how we work with you.",
+    lead: "Short answers on confidentiality, pricing, ways to order our services and how the work runs.",
     items: [
       {
         q: "Do you work with companies in Central Asia?",
@@ -152,8 +152,8 @@ const en: Trust = {
         a: "At any time. We reply within one working day and confirm decisions in writing after each call.",
       },
       {
-        q: "Can we hire you through Upwork or Fiverr?",
-        a: "Yes. You can hire us directly or through platforms such as Upwork and Fiverr. When you hire us through a platform, the contract and payment follow that platform's terms.",
+        q: "Can we order your services through Upwork or Fiverr?",
+        a: "Yes. You can order our services directly or through platforms such as Upwork and Fiverr. When you order through a platform, the contract and payment follow that platform's terms.",
       },
     ],
   },
@@ -271,7 +271,7 @@ const ru: Trust = {
       },
       {
         q: "Можно ли заказать работу через Upwork или Fiverr?",
-        a: "Да. Нанять нас можно напрямую или через платформы, такие как Upwork и Fiverr. Если вы нанимаете нас через платформу, договор и оплата регулируются её условиями.",
+        a: "Да. Заказать наши услуги можно напрямую или через платформы, такие как Upwork и Fiverr. Если вы заказываете через платформу, договор и оплата регулируются её условиями.",
       },
     ],
   },

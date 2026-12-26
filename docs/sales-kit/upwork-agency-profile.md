@@ -10,7 +10,7 @@ Copy each block into the matching field of the Upwork agency profile editor. Lim
 | Skills | 15 (reported as 20 since spring 2026) | Upwork agency profile guide; Snipework |
 | Portfolio item | title 70, role 100, description 600 characters, up to 5 skills | Upwork Help Center, portfolio article |
 
-Specialised profiles: Upwork retired them on 28 May 2026 and their content did not carry over. The four "specialised profile" variants at the end of this file are therefore written for use as (1) the main profile title and overview of the team member who bids for that type of work, (2) an alternative agency overview when one service line becomes the focus, and (3) a source of lines for proposals and Project Catalog offers.
+Specialised profiles: Upwork retired them on 28 May 2026 and their content did not carry over. The four "specialised profile" variants at the end of this file are therefore written for use as (1) the main profile title and overview of the account that bids for that type of work, (2) an alternative agency overview when one service line becomes the focus, and (3) a source of lines for proposals and Project Catalog offers.
 
 ---
 
@@ -33,7 +33,7 @@ Recommended: option 2. It names four things buyers search for and fits the visib
 Character count: about 2,900 (within the 5,000 limit). The first two lines are written to stand alone in the preview.
 
 ```
-Famifex builds web apps, SaaS products, RAG chatbots, AI agents and workflow automations, and sets up the marketing and sales operations around them for startups, SaaS companies and B2B firms.
+Famifex is a company that builds web apps, SaaS products, RAG chatbots, AI agents and workflow automations, and sets up the marketing and sales operations around them for startups, SaaS companies and B2B firms.
 
 WHAT WE BUILD
 - Web apps and SaaS: Next.js, React, TypeScript, Node.js, FastAPI, PostgreSQL, Supabase. Our client work includes a live ERP covering quotations, procurement, inventory, accounting and import-export.
@@ -50,11 +50,6 @@ SELECTED WORK
 - Online Boutique on AWS EKS: 11 microservices deployed with Terraform, ArgoCD and monitoring.
 - Business automations: overdue-invoice emails from an AR aging report (Apps Script), licence-key fulfilment with Excel export (Python), customer segmentation into journey stages (n8n).
 - Commercial work: paid B2B campaigns for Moscow-based companies and renewals management for US and Canadian accounts.
-
-WHO YOU WORK WITH
-- Operations partner: automation, product operations, customer success and marketing operations. B.E. Mechanical Engineering.
-- Marketing partner: B2B marketing, paid social advertising, web design, sales and training. Former university lecturer.
-- Software, AI and cloud specialist. BSc Computer Science; Machine Learning Specialization, Stanford University (Coursera).
 
 HOW WE WORK
 - We sign an NDA before you share any data.
@@ -124,7 +119,7 @@ Add a screenshot, architecture diagram or short screen recording as the cover im
 ### 5.1 Anoosh International QMS
 
 - Title: Client ERP: Quotations, Inventory, Accounting
-- Role: Full-stack development, delivered by our team
+- Role: Full-stack development
 - Description:
 
 ```
@@ -137,7 +132,7 @@ A client ERP that brings quotations, procurement, inventory, accounting and impo
 ### 5.2 Agentic OSINT Platform
 
 - Title: Multi-Agent OSINT Platform: 1000+ Articles an Hour
-- Role: AI engineering, by our team
+- Role: AI engineering
 - Description:
 
 ```
@@ -150,7 +145,7 @@ A multi-agent system that collects and analyses open-source articles at a rate o
 ### 5.3 Code-Morph
 
 - Title: Code-Morph: 5-Agent TensorFlow to PyTorch Migration
-- Role: AI engineering, by our team
+- Role: AI engineering
 - Description:
 
 ```
@@ -163,7 +158,7 @@ A five-agent engine that migrates whole codebases from TensorFlow to PyTorch and
 ### 5.4 Agentic Wikipedia Generator
 
 - Title: GraphRAG Article Writer with 83.3% Fact Verification
-- Role: AI engineering, by our team
+- Role: AI engineering
 - Description:
 
 ```
@@ -176,7 +171,7 @@ A GraphRAG and multi-agent system that writes Wikipedia-style articles from sour
 ### 5.5 Financial RAG System
 
 - Title: Financial Document RAG with Five LLM Providers
-- Role: AI engineering, by our team
+- Role: AI engineering
 - Description:
 
 ```
@@ -189,7 +184,7 @@ A retrieval-augmented generation system for analysing several financial document
 ### 5.6 Multimodal RAG System
 
 - Title: Chat with PDFs: Text and Image RAG on Local LLaMA
-- Role: AI engineering, by our team
+- Role: AI engineering
 - Description:
 
 ```
@@ -202,7 +197,7 @@ A chat-with-your-PDFs system that indexes both the text and the images in each d
 ### 5.7 Online Boutique on AWS EKS
 
 - Title: 11 Microservices on AWS EKS with Terraform and ArgoCD
-- Role: Cloud and DevOps, by our team
+- Role: Cloud and DevOps
 - Description:
 
 ```
@@ -215,7 +210,7 @@ Eleven microservices deployed to Amazon EKS. The infrastructure is defined in Te
 ### 5.8 Order-to-cash automations
 
 - Title: Finance Ops Automation: Dunning Emails, Licence Keys
-- Role: Automation design and build, by our team
+- Role: Automation design and build
 - Description:
 
 ```
@@ -227,7 +222,7 @@ Two automations for an order-to-cash process. A Google Apps Script reads an AR a
 
 ### Reserve items
 
-Use these to replace an item above or for a member's own profile:
+Use these to replace an item above or for another profile:
 
 - Nexium Resume Tailor: AI resume optimisation for ATS, built with n8n and Gemini. Live https://resume-tailor-nine.vercel.app
 - DevForge-AI: DevOps platform with AI code review, log analysis and GitOps on Kubernetes. No public link.
@@ -239,18 +234,18 @@ Use these to replace an item above or for a member's own profile:
 
 ## 6. Specialised profile variants
 
-Each variant has a title (under 70 characters), an overview and skills. See the note at the top: use them as member profiles, an alternative agency overview, or proposal source text.
+Each variant has a title (under 70 characters), an overview and skills. See the note at the top: use them as account profiles, an alternative agency overview, or proposal source text.
 
 ### 6.1 Custom software and SaaS
 
-Title: Full-Stack Developer: Next.js, React, FastAPI for SaaS and ERP
+Title: Full-Stack Web Development: Next.js, React, FastAPI for SaaS
 
 Overview:
 
 ```
 We build web applications and SaaS products from the specification to a deployed first version: Next.js, React, TypeScript and Node.js on the front and back end, FastAPI where Python is needed, and PostgreSQL or Supabase for data.
 
-Work delivered by our team:
+Work delivered by Famifex:
 - Anoosh International QMS: a client ERP covering quotations, procurement, inventory, accounting and import-export, running live.
 - XSM Market: a marketplace for trading social media channels, with real-time chat.
 - Event Booking Platform: MERN microservices on Docker and Kubernetes.
@@ -262,7 +257,7 @@ What you get:
 - Type checks, linting and preview deployments on every pull request.
 - Source code that belongs to you after full payment.
 
-Famifex is a software and business services partnership, so marketing, sales operations and automation support is available when the product launches.
+Famifex is a software and business services company, so marketing, sales operations and automation support is available when the product launches.
 
 Send us the job details. We reply within one working day.
 ```
@@ -271,7 +266,7 @@ Skills: Next.js, React, TypeScript, Node.js, FastAPI, PostgreSQL, Supabase, SaaS
 
 ### 6.2 AI and LLM (RAG, agents)
 
-Title: AI Engineer: RAG Chatbots, LangGraph Agents and LLM Integration
+Title: AI Development: RAG Chatbots, LangGraph Agents, LLM Integration
 
 Overview:
 
@@ -284,14 +279,12 @@ How the work is done:
 - Evaluation: test sets, failure-mode testing and deployment pipelines, so you can see how well the system works before it goes live.
 - Models: OpenAI, Anthropic, Google Gemini, Groq, Cohere, or local LLaMA through Ollama when data must stay on your servers.
 
-Projects delivered by our team:
+Projects delivered by Famifex:
 - Agentic OSINT Platform: 1000+ articles an hour through Kafka, Neo4j knowledge graph, contradiction detection.
 - Code-Morph: five agents that migrate codebases from TensorFlow to PyTorch and verify behaviour.
 - Agentic Wikipedia Generator: GraphRAG and multi-agent writing with 83.3% fact verification.
 - Financial RAG System: multi-document analysis on FastAPI with five LLM providers.
 - Multimodal RAG System: chat with PDFs using text and image embeddings and local LLaMA 3.2.
-
-Background: BSc Computer Science, FAST-NUCES; Machine Learning Specialization, Stanford University (Coursera); ML research preprints on Zenodo.
 
 We sign an NDA before you share any data. Send us the job details and the kind of documents or systems involved.
 ```
@@ -307,7 +300,7 @@ Overview:
 ```
 We automate the routine work that operations, finance and customer success teams do by hand: copying data between sheets, sending reminder emails, sorting accounts, extracting data from documents and legacy systems.
 
-Automations our team has built:
+Automations Famifex has built:
 - Overdue-invoice (dunning) emails sent from an AR aging report with Google Apps Script.
 - Licence-key fulfilment: a Python script that assigns 1-year or 5-year keys, exports to Excel and emails logistics.
 - Customer-success segmentation: an n8n workflow that sorts accounts into journey stages.
@@ -341,14 +334,14 @@ Experience:
 - A Customer Success Journey for three segments with Activate, Adopt and Advocate stages.
 - Brand-aligned sales decks and collateral.
 
-Team: two partners covering B2B marketing, paid social, web design and sales strategy, and marketing operations, outreach and customer success. Workflow automation is available from the same team when a process should run on its own.
+Workflow automation is available from the same company when a process should run on its own.
 
 Send us your target market, your offer and the tools you use today.
 ```
 
 Skills: B2B Marketing, Lead Generation, Email Marketing, Cold Email, LinkedIn Marketing, Social Media Advertising, Facebook Ads Manager, Sales Operations, CRM Management, Customer Success, Marketing Automation, Sales Presentation
 
-Note: replace "Facebook Ads Manager" with the ad platforms the team actually used. The PDF says "paid social ads platforms" without naming them.
+Note: replace "Facebook Ads Manager" with the ad platforms the company actually used. The PDF says "paid social ads platforms" without naming them.
 
 ---
 

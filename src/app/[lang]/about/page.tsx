@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   return pageMetadata(lang, "/about", { title: getDict(lang).nav.about, description: getContent(lang).about.body[0] });
 }
 
-/** One area of the team: what it does and the work it covers. No names, by design. */
+/** One area of the company's services: what it does and the work it covers. No names, by design. */
 function Area({ d }: { d: Discipline }) {
   return (
     <article id={d.slug} className="card scroll-mt-24 p-7 md:p-10" aria-labelledby={`${d.slug}-name`}>
@@ -80,11 +80,11 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
       </section>
 
-      <section id="team" className="section scroll-mt-16 bg-bg-alt" aria-labelledby="team-title">
+      <section id="what-we-do" className="section scroll-mt-16 bg-bg-alt" aria-labelledby="what-we-do-title">
         <div className="container-x">
-          <SectionHead id="team-title" title={t.about.team} body={c.teamIntro} />
+          <SectionHead id="what-we-do-title" title={t.about.expertise} body={c.expertiseIntro} />
           <div className="mt-10 grid gap-6">
-            {c.team.map((d) => (
+            {c.expertise.map((d) => (
               <Area key={d.slug} d={d} />
             ))}
           </div>

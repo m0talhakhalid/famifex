@@ -19,7 +19,7 @@ export type Service = {
 export type Area = "marketing" | "automation" | "ai" | "web";
 
 /** How the work came about. Shown on the page so that nothing reads as more than it is. */
-export type CaseKind = "client" | "team" | "own" | "internal";
+export type CaseKind = "client" | "company" | "own" | "internal";
 
 export type CaseStudy = {
   slug: string;
@@ -43,7 +43,7 @@ export type Content = {
   projects: Project[];
   areas: Record<Area, string>;
   starters: { service: string; title: string; body: string; includes: string[] }[];
-  team: Discipline[];
+  expertise: Discipline[];
   tools: { area: string; tools: string[] }[];
   hero: { headline: string; sub: string; primaryCta: string; secondaryCta: string };
   about: { heading: string; body: string[] };
@@ -53,7 +53,7 @@ export type Content = {
   process: { name: string; body: string }[];
   facts: string[];
   workIntro: string;
-  teamIntro: string;
+  expertiseIntro: string;
   contact: { heading: string; body: string };
   footerBlurb: string;
 };

@@ -9,7 +9,7 @@ export const serviceGroups: { id: GroupId; slugs: string[] }[] = [
   { id: "technology", slugs: ["marketing-automation", "ai-machine-learning", "web-app-software"] },
 ];
 
-/** The four services the agency leads with, in the order the home page shows them. */
+/** The four services the company leads with, in the order the home page shows them. */
 export const leadServices = ["social-media-marketing", "marketing-automation", "ai-machine-learning", "digital-marketing"];
 
 export const mainNav = (t: Pick<Dict, "nav">) =>
