@@ -60,7 +60,7 @@ export default async function LegalPage({ params }: PageProps<"/[lang]/legal">) 
       <JsonLd data={breadcrumbJsonLd(crumbs, lp(lang, "/legal"))} />
       <PageHero crumbLabel={t.nav.breadcrumb} crumbs={crumbs} title={l.title} lead={l.lead} />
 
-      <section className="section bg-white" aria-labelledby="facts-title">
+      <section className="section deco-boll bg-white" aria-labelledby="facts-title">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <h2 id="facts-title" className="h2 text-brand">

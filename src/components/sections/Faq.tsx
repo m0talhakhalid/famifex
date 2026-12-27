@@ -30,7 +30,7 @@ export function Faq({
 }) {
   const titleId = `${id}-title`;
   return (
-    <section id={id} className={`section scroll-mt-24 ${tone === "alt" ? "bg-bg-alt" : "bg-white"}`} aria-labelledby={titleId}>
+    <section id={id} className={`section deco-bowl deco-low scroll-mt-24 ${tone === "alt" ? "bg-bg-alt" : "bg-white"}`} aria-labelledby={titleId}>
       <div className="container-x">
         <SectionHead id={titleId} title={title} body={lead} />
         <div className="mt-10 max-w-[56rem] border-t border-border-strong">

@@ -102,13 +102,27 @@ export const pictures = {
         <div style="position:absolute;left:130px;right:24px;top:24px"><span style="font-size:16px;font-weight:600;color:${C.crimson}">${d}</span><b style="display:block;font-size:25px;letter-spacing:-.02em;line-height:1.2;margin-top:2px">${s}</b><span style="display:block;font-size:17.5px;color:${C.grey};margin-top:8px">${b}</span></div>
         ${i === 2 ? `<span style="position:absolute;right:20px;top:20px;background:${C.saffron};border-radius:99px;padding:5px 14px 6px 10px;font-weight:650;font-size:15px;display:flex;gap:6px;align-items:center">${icon("check", "i18")}${t.replied}</span>` : ""}`)}`).join("")}` },
 
+  /* One message from a customer: the assistant reads it, answers a question from the documents, or passes an order on. */
   automation: { w: 800, h: 600, bg: C.deep, draw: (t) => {
-    const n = (x, y, ic, s, hot) => box(x, y, 172, 158, "text-align:center", `<span class="node" style="${hot ? `background:${C.coral};color:${C.ink}` : ""}">${icon(ic, "i40")}</span><b style="display:block;margin-top:14px;font-size:18px;line-height:1.2;font-weight:600;color:#fff">${s}</b>`);
+    const n = (x, y, ic, s, hot) => box(x, y, 184, 158, "text-align:center", `<span class="node" style="${hot ? `background:${hot};color:${C.ink}` : ""}">${icon(ic, "i40")}</span><b style="display:block;margin-top:14px;font-size:18px;line-height:1.2;font-weight:600;color:#fff">${s}</b>`);
     const tag = (x, y, s) => box(x + 13, y, 104, 32, `background:${C.deep};color:${C.saffron};font-weight:600;font-size:17px;display:grid;place-items:center`, s);
     return `<svg style="position:absolute;inset:0" width="800" height="600" fill="none" stroke="#5f8f88" stroke-width="3.5"><path d="M162 288H262M348 288H436M506 262C560 250 540 142 634 142M506 314C560 326 540 430 634 430"/><g fill="#5f8f88" stroke="none">${[[162, 288], [262, 288], [348, 288], [436, 288], [506, 262], [506, 314], [634, 142], [634, 430]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7"/>`).join("")}</g></svg>
-    ${n(30, 240, "form", t.flow[0], true)}${n(219, 240, "table", t.flow[1])}${n(386, 240, "split", t.flow[2])}${n(594, 94, "mail", t.flow[5])}${n(594, 382, "chat", t.flow[6])}
+    ${n(26, 240, "chat", t.flow[0], C.coral)}${n(213, 240, "spark", t.flow[1], C.saffron)}${n(380, 240, "split", t.flow[2])}${n(588, 94, "doc", t.flow[5])}${n(588, 382, "table", t.flow[6])}
     ${tag(488, 176, t.flow[3])}${tag(488, 370, t.flow[4])}`;
   } },
+
+  /* A short film being put together: the shot, and the strip of scenes under it. */
+  video: { w: 800, h: 600, bg: C.cobalt, draw: (t) => { const v = t.video, row = (y, name, clips) => box(26, y, 92, 38, "display:flex;align-items:center;font-size:16px;font-weight:600;color:#c9d4f2", name) + clips.map(([x, w, bg, s = "", ink = C.ink]) => box(x, y, w, 38, `background:${bg};border-radius:8px;overflow:hidden;padding:0 12px;display:flex;align-items:center;font-size:15px;font-weight:600;color:${ink};white-space:nowrap`, s)).join(""); return `
+    ${box(150, 36, 500, 330, `background:${C.saffron};border-radius:18px;overflow:hidden`, `
+      ${box(155, 58, 250, 250, "border-radius:50%;background:#ffd67c")}
+      ${box(0, 218, 500, 112, "overflow:hidden", ikat(500, 112, shop.colors, shop.ground, 62.5, 112))}
+      ${box(120, 74, 250, 185, "", teapot())}${box(26, 190, 112, 70, "", bowl(C.turq, "#0e6a64"))}${box(366, 190, 112, 70, "", bowl())}`)}
+    ${box(360, 161, 80, 80, `background:#fff;border-radius:50%;display:grid;place-items:center`, `<svg viewBox="0 0 24 24" width="38" height="38"><path d="M8 5.200v13.600L19 12Z" fill="${C.pine}" stroke="${C.pine}" stroke-width="2" stroke-linejoin="round"/></svg>`)}
+    ${box(44, 396, 712, 168, `background:${C.night};border-radius:16px`, `
+      ${row(18, v.rows[0], [[124, 176, C.saffron, v.scenes[0]], [308, 176, C.coral, v.scenes[1]], [492, 198, C.saffron, v.scenes[2]]])}
+      ${row(65, v.rows[1], [[186, 214, C.turq, v.words[0], "#fff"], [460, 180, C.turq, v.words[1], "#fff"]])}
+      ${row(112, v.rows[2], [])}${box(124, 112, 566, 38, "border-radius:8px;overflow:hidden", ikat(566, 38, shop.colors, shop.ground, 37.7, 60))}
+      ${box(396, 6, 3, 156, "background:#fff;border-radius:2px")}${box(388, 2, 19, 15, "background:#fff;border-radius:4px 4px 9px 9px")}`)}`; } },
 
   journey: { w: 800, h: 600, bg: "#dfeae7", draw: (t) => {
     const col = [C.crimson, C.cobalt, C.turq], X = [330, 506, 682], Y = [196, 326, 456], j = t.journey;

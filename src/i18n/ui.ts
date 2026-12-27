@@ -1,7 +1,7 @@
 import type { Locale } from "./config";
 
 const ru = {
-  meta: { titleSuffix: "Маркетинг, SMM, автоматизация и ИИ" },
+  meta: { titleSuffix: "Маркетинг, видео, ИИ и автоматизация" },
   nav: {
     services: "Услуги",
     industries: "Кому помогаем",
@@ -22,8 +22,8 @@ const ru = {
     megaPromoLink: "Опишите задачу",
     breadcrumb: "Навигационная цепочка",
   },
-  groups: { marketing: "Маркетинг и продажи", technology: "Автоматизация, ИИ и сайты" },
-  utility: { line: "Маркетинг, SMM, автоматизация и ИИ" },
+  groups: { marketing: "Маркетинг и видео", technology: "ИИ, продажи и сайты" },
+  utility: { line: "Маркетинг, видео, ИИ и автоматизация" },
   channels: {
     whatsapp: "WhatsApp",
     telegram: "Telegram",
@@ -50,6 +50,9 @@ const ru = {
   },
   common: {
     viewLive: "Открыть работающую версию",
+    film: "Ролик: чайник разливает чай в две пиалы, пар складывается в сердце, на носик садится птица",
+    filmPlay: "Включить ролик",
+    filmPause: "Остановить ролик",
     pictureNote: "Реклама, письма и схемы на картинках нарисованы для примера: чайная лавка вымышленная. Снимки Nexium и Anoosh настоящие.",
     pictureReal: "Снимок экрана настоящий.",
     pictureLogin: "Экран входа настоящий, список разделов нарисован для наглядности.",
@@ -138,7 +141,7 @@ export type ClientDict = Pick<Dict, "nav" | "groups" | "channels" | "utility">;
 export const clientDict = (t: Dict): ClientDict => ({ nav: t.nav, groups: t.groups, channels: t.channels, utility: t.utility });
 
 const en: Dict = {
-  meta: { titleSuffix: "Marketing, social media, automation and AI" },
+  meta: { titleSuffix: "Marketing, video, AI and automation" },
   nav: {
     services: "Services",
     industries: "Who we help",
@@ -159,8 +162,8 @@ const en: Dict = {
     megaPromoLink: "Describe your task",
     breadcrumb: "Breadcrumb",
   },
-  groups: { marketing: "Marketing and sales", technology: "Automation, AI and websites" },
-  utility: { line: "Marketing, social media, automation and AI" },
+  groups: { marketing: "Marketing and video", technology: "AI, sales and websites" },
+  utility: { line: "Marketing, video, AI and automation" },
   channels: {
     whatsapp: "WhatsApp",
     telegram: "Telegram",
@@ -187,6 +190,9 @@ const en: Dict = {
   },
   common: {
     viewLive: "Open the live version",
+    film: "Film: a teapot fills two bowls, the steam turns into a heart and a bird lands on the spout",
+    filmPlay: "Play the film",
+    filmPause: "Pause the film",
     pictureNote: "The ads, emails and diagrams in the pictures are drawn as examples, and the tea shop is made up. The Nexium and Anoosh screenshots are real.",
     pictureReal: "This screenshot is real.",
     pictureLogin: "The sign-in screen is real. The list of sections is drawn to explain the system.",

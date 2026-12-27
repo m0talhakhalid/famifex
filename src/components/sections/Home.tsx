@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { art, leadServices } from "@/content/nav";
-import { serviceMeta, type ServiceSlug } from "@/content/site";
+import { art, film, leadServices } from "@/content/nav";
+import { hasFilm, serviceMeta, type ServiceSlug } from "@/content/site";
 import type { Content } from "@/content/types";
 import { lp, type Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/ui";
 import { soft } from "@/lib/soft";
 import { AssembleMark } from "@/components/motion/AssembleMark";
+import { Film } from "@/components/motion/Film";
 import { Button, TextLink } from "@/components/ui/Button";
 import { CaseRow } from "@/components/ui/CaseCard";
 import { Profiles } from "@/components/ui/Profiles";
@@ -18,7 +19,7 @@ type P = { lang: Locale; t: Dict; c: Content };
 
 export function HomeHero({ lang, t, c }: P) {
   return (
-    <section className="on-dark bg-brand text-band-text">
+    <section className="on-dark weave trim bg-brand text-band-text">
       <div className="container-x grid gap-12 pt-12 pb-14 md:pt-16 md:pb-20 lg:grid-cols-12 lg:items-center lg:gap-14">
         <div className="lg:col-span-6">
           <h1 className="h1 text-pretty">{soft(c.hero.headline)}</h1>
@@ -61,21 +62,37 @@ export function ServicesOverview({ lang, t, c }: P) {
   const lead = leadServices.map((slug) => c.services.find((s) => s.slug === slug)!);
   const rest = c.services.filter((s) => !leadServices.includes(s.slug));
   return (
-    <section className="section bg-white" aria-labelledby="services-title">
+    <section className="section deco-boll bg-white" aria-labelledby="services-title">
       <div className="container-x">
         <Head id="services-title" title={t.home.servicesTitle} lead={c.servicesIntro} href={lp(lang, "/services")} link={t.nav.allServices} />
         <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2">
-          {lead.map((s) => (
-            <li key={s.slug}>
-              <Link href={lp(lang, `/services/${s.slug}`)} className="group block">
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-bg-alt">
-                  <Image src={art(lang, serviceMeta[s.slug as ServiceSlug].art)} alt="" fill sizes="(min-width:640px) 600px, 100vw" className="object-cover" />
-                </span>
+          {lead.map((s) => {
+            const words = (
+              <>
                 <span className="h3 mt-5 block text-brand group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{s.title}</span>
                 <span className="mt-2 block max-w-[54ch] text-text-2">{s.summary}</span>
-              </Link>
-            </li>
-          ))}
+              </>
+            );
+            const href = lp(lang, `/services/${s.slug}`);
+            // The film has its own button, so its link is stretched over the tile instead of wrapping it.
+            return hasFilm(s.slug) ? (
+              <li key={s.slug} className="group relative">
+                <Film {...film} label={t.common.film} play={t.common.filmPlay} pause={t.common.filmPause} sizes="(min-width:640px) 600px, 100vw" />
+                <Link href={href} className="block after:absolute after:inset-0">
+                  {words}
+                </Link>
+              </li>
+            ) : (
+              <li key={s.slug}>
+                <Link href={href} className="group block">
+                  <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-bg-alt">
+                    <Image src={art(lang, serviceMeta[s.slug as ServiceSlug].art)} alt="" fill sizes="(min-width:640px) 600px, 100vw" className="object-cover" />
+                  </span>
+                  {words}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
         <ServiceLinks lang={lang} items={rest} className="mt-14" />
       </div>
@@ -87,7 +104,7 @@ export function ServicesOverview({ lang, t, c }: P) {
 
 export function WorkTeaser({ lang, t, c }: P) {
   return (
-    <section className="section bg-bg-alt" aria-labelledby="work-title">
+    <section className="section deco-bowl bg-bg-alt" aria-labelledby="work-title">
       <div className="container-x">
         <Head id="work-title" title={t.home.workTitle} href={lp(lang, "/work")} link={t.home.workLink} />
         <CaseRow lang={lang} items={c.cases.slice(0, 6)} areas={c.areas} className="mt-10 md:grid-cols-2 lg:grid-cols-3" />
@@ -101,7 +118,7 @@ export function WorkTeaser({ lang, t, c }: P) {
 
 export function HowTeaser({ lang, t, c }: P) {
   return (
-    <section className="section bg-white" aria-labelledby="how-title">
+    <section className="section deco-pot deco-left bg-white" aria-labelledby="how-title">
       <div className="container-x grid gap-x-14 gap-y-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <AssembleMark className="h-20 w-20 md:h-28 md:w-28" />
@@ -140,7 +157,7 @@ export function Steps({ items, className = "" }: { items: { name: string; body: 
 export function IndustriesTeaser({ lang, t, c }: P) {
   const bySlug = Object.fromEntries(c.services.map((s) => [s.slug, s]));
   return (
-    <section className="section bg-bg-alt" aria-labelledby="ind-title">
+    <section className="section deco-bread bg-bg-alt" aria-labelledby="ind-title">
       <div className="container-x">
         <Head id="ind-title" title={t.home.industriesTitle} href={lp(lang, "/industries")} link={t.home.industriesLink} />
         <ul className="mt-10 grid gap-x-10 border-t border-border-strong md:grid-cols-2">
@@ -160,7 +177,7 @@ export function IndustriesTeaser({ lang, t, c }: P) {
 
 export function Experience({ lang, t, c }: P) {
   return (
-    <section className="section bg-white" aria-labelledby="facts-title">
+    <section className="section deco-boll deco-low bg-white" aria-labelledby="facts-title">
       <div className="container-x grid gap-x-14 gap-y-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 id="facts-title" className="h2 text-brand">

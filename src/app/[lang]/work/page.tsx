@@ -26,7 +26,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
     <>
       <PageHero crumbLabel={t.nav.breadcrumb} crumbs={[{ href: lp(lang, "/"), label: t.nav.home }, { label: t.nav.work }]} title={t.work.title} lead={c.workIntro} />
 
-      <section className="section bg-white" aria-label={t.work.title}>
+      <section className="section deco-bowl bg-white" aria-label={t.work.title}>
         <div className="container-x">
           <WorkIndex
             areas={c.areas}

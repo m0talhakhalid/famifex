@@ -11,7 +11,7 @@ export default async function NotFound() {
   const l = hasLocale(value) ? value : "en";
   const x = getDict(l).notFound;
   return (
-    <section className="section bg-white">
+    <section className="section deco-bread bg-white">
       <div className="container-x max-w-[48rem]">
         <p className="eyebrow">{x.eyebrow}</p>
         <h1 className="h1 mt-2 text-brand">{x.title}</h1>

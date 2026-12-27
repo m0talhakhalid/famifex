@@ -158,6 +158,23 @@ body {
   .field { border-radius: 0.5rem; border: 1px solid var(--color-border-strong); background: #fff; transition: border-color 160ms, box-shadow 160ms; }
   .field:focus { border-color: var(--color-brand); box-shadow: 0 0 0 3px rgb(11 74 69 / 0.16); }
 
+  /* ---------- Quiet graphics: the teapot, bowl, flatbread, cotton and ikat of the pictures, behind the text ---------- */
+
+  .deco-pot, .deco-bowl, .deco-bread, .deco-boll { background-repeat: no-repeat; background-size: clamp(9rem, 24vw, 21rem) auto; background-position: right clamp(-4.5rem, -5vw, -1.5rem) top 1.5rem; }
+  .deco-pot { background-image: url("/images/pattern/pot.svg"); }
+  .deco-bowl { background-image: url("/images/pattern/bowl.svg"); }
+  .deco-bread { background-image: url("/images/pattern/bread.svg"); }
+  .deco-boll { background-image: url("/images/pattern/boll.svg"); }
+  .deco-low { background-position: right clamp(-4.5rem, -5vw, -1.5rem) bottom 1.5rem; }
+  .deco-left { background-position: left clamp(-4.5rem, -5vw, -1.5rem) bottom 1.5rem; }
+
+  /* Pine on pine cloth that fades in towards the right edge. */
+  .weave { position: relative; isolation: isolate; }
+  .weave::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/images/pattern/weave.svg") right top / 11rem auto; -webkit-mask-image: linear-gradient(to left, #000, transparent 62%); mask-image: linear-gradient(to left, #000, transparent 62%); }
+
+  /* A woven edge in full colour, one row high. */
+  .trim::after { content: ""; display: block; height: 0.875rem; background: url("/images/pattern/trim.svg") center / auto 0.875rem repeat-x; }
+
   /* ---------- Folding panels ---------- */
 
   .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms var(--ease-out-quart); }

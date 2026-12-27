@@ -12,7 +12,7 @@ import { getContent } from "@/i18n/content";
 /** Absolute URL for a site path such as "/ru/services". */
 export const absUrl = (path: string): string => (path.startsWith("http") ? path : `${site.url}${path.startsWith("/") ? path : `/${path}`}`);
 
-/** Absolute URL of a locale-less path ("/services/ai-machine-learning") in the given locale. */
+/** Absolute URL of a locale-less path ("/services/ai-automation") in the given locale. */
 export const localeUrl = (lang: Locale, path: string): string => absUrl(lp(lang, path));
 
 const ORG_ID = `${site.url}/#organization`;
@@ -39,7 +39,7 @@ type PageMetaInput = {
 
 /**
  * Metadata for one page in one locale.
- * `path` is locale-less, e.g. "/" or "/services/ai-machine-learning".
+ * `path` is locale-less, e.g. "/" or "/services/ai-automation".
  */
 export function pageMetadata(lang: Locale, path: string, { title, description, image, absoluteTitle }: PageMetaInput): Metadata {
   const url = localeUrl(lang, path);

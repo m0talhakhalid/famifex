@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata, serviceJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { art } from "@/content/nav";
-import { serviceMeta, serviceSlugs, type ServiceSlug } from "@/content/site";
+import { art, film } from "@/content/nav";
+import { hasFilm, serviceMeta, serviceSlugs, type ServiceSlug } from "@/content/site";
 import { hasLocale, locales, lp } from "@/i18n/config";
 import { getContent } from "@/i18n/content";
 import { getDict } from "@/i18n/ui";
 import { PageHero } from "@/components/ui/PageHero";
+import { Film } from "@/components/motion/Film";
 import { Facts, Steps } from "@/components/sections/Home";
 import { Button, TextLink } from "@/components/ui/Button";
 import { CaseRow } from "@/components/ui/CaseCard";
@@ -42,7 +43,10 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
   return (
     <>
       <JsonLd data={[serviceJsonLd(lang, s), breadcrumbJsonLd(crumbs, lp(lang, `/services/${s.slug}`))]} />
-      <PageHero image={art(lang, meta.art)} crumbLabel={t.nav.breadcrumb} crumbs={crumbs} title={s.title} lead={s.summary}>
+      <PageHero
+        image={art(lang, meta.art)}
+        media={hasFilm(s.slug) ? <Film {...film} label={t.common.film} play={t.common.filmPlay} pause={t.common.filmPause} sizes="(min-width:1024px) 500px, 100vw" priority /> : undefined}
+        crumbLabel={t.nav.breadcrumb} crumbs={crumbs} title={s.title} lead={s.summary}>
         <div className="mt-9">
           <Button href={lp(lang, "/inquiry")} variant="light" size="lg">
             {t.service.discuss}
@@ -50,7 +54,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         </div>
       </PageHero>
 
-      <section className="section bg-white" aria-labelledby="overview-title">
+      <section className="section deco-boll deco-low bg-white" aria-labelledby="overview-title">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 id="overview-title" className="h2 text-brand">
@@ -92,7 +96,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         </div>
       </section>
 
-      <section className="section bg-bg-alt" aria-labelledby="steps-title">
+      <section className="section deco-pot deco-low bg-bg-alt" aria-labelledby="steps-title">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 id="steps-title" className="h2 text-brand">
@@ -107,7 +111,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         </div>
       </section>
 
-      <section className="section bg-white" aria-labelledby="work-title">
+      <section className="section deco-bread bg-white" aria-labelledby="work-title">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 id="work-title" className="h2 text-brand">
@@ -121,7 +125,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
 
       <Faq id="service-faq" title={t.service.faq} items={s.faq} lang={lang} tone="alt" />
 
-      <section className="section bg-white" aria-labelledby="other-title">
+      <section className="section deco-boll bg-white" aria-labelledby="other-title">
         <div className="container-x">
           <h2 id="other-title" className="h2 text-brand">
             {t.service.otherIn}

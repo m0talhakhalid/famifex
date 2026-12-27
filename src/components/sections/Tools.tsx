@@ -4,7 +4,7 @@ import { SectionHead } from "@/components/ui/PageHero";
 
 export function ToolsTable({ c, t }: { c: Content; t: Dict }) {
   return (
-    <section className="section bg-white" aria-labelledby="tools-title">
+    <section className="section deco-bread bg-white" aria-labelledby="tools-title">
       <div className="container-x">
         <SectionHead id="tools-title" title={t.about.toolsTitle} />
         <dl className="mt-10 border-t border-border-strong">

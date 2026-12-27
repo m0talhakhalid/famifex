@@ -37,7 +37,7 @@ export default async function InquiryPage({ params }: PageProps<"/[lang]/inquiry
         title={i.title}
         lead={i.lead}
       />
-      <section className="section bg-white">
+      <section className="section deco-boll deco-left bg-white">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <InquiryForm

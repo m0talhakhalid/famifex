@@ -9,7 +9,9 @@ const retiredLocales = /^\/(uk|de|pl|fr|es)(?=\/|$)/;
 
 // Services and case studies that were renamed or folded into others. Anything not listed goes to the overview page.
 const moved: Record<string, string> = {
-  "services/workflow-automation": "services/marketing-automation",
+  "services/workflow-automation": "services/ai-automation",
+  "services/marketing-automation": "services/ai-automation",
+  "services/ai-machine-learning": "services/ai-automation",
   "services/cloud-devops": "services/web-app-software",
   "services/research-data-writing": "services",
   "services/training-education": "services",

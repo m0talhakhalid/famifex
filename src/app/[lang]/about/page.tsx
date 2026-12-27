@@ -65,7 +65,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </a>
       </PageHero>
 
-      <section className="section bg-white" aria-labelledby="facts-title">
+      <section className="section deco-boll deco-left bg-white" aria-labelledby="facts-title">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <p className="lead text-text-2">{c.about.body[1]}</p>
@@ -80,7 +80,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
       </section>
 
-      <section id="what-we-do" className="section scroll-mt-16 bg-bg-alt" aria-labelledby="what-we-do-title">
+      <section id="what-we-do" className="section deco-pot scroll-mt-16 bg-bg-alt" aria-labelledby="what-we-do-title">
         <div className="container-x">
           <SectionHead id="what-we-do-title" title={t.about.expertise} body={c.expertiseIntro} />
           <div className="mt-10 grid gap-6">

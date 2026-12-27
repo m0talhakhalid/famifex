@@ -34,7 +34,7 @@ export default async function HowWeWorkPage({ params }: PageProps<"/[lang]/how-w
         lead={c.engagement.body}
       />
 
-      <section className="section bg-white" aria-labelledby="process-title">
+      <section className="section deco-pot deco-left bg-white" aria-labelledby="process-title">
         <div className="container-x grid gap-x-14 gap-y-10 lg:grid-cols-12">
           <h2 id="process-title" className="h2 text-brand lg:col-span-4">
             {t.how.processTitle}
@@ -43,7 +43,7 @@ export default async function HowWeWorkPage({ params }: PageProps<"/[lang]/how-w
         </div>
       </section>
 
-      <section className="section bg-bg-alt">
+      <section className="section deco-boll bg-bg-alt">
         <div className="container-x">
           <h2 className="h2 text-brand">{t.how.modelsTitle}</h2>
           <div className="mt-9 grid gap-6 lg:grid-cols-3">

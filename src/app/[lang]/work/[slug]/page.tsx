@@ -56,7 +56,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
         </div>
       </PageHero>
 
-      <section className="section bg-white">
+      <section className="section deco-boll bg-white">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="space-y-12 lg:col-span-7">
             <div>
@@ -85,7 +85,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
         </div>
       </section>
 
-      <section className="section bg-bg-alt" aria-labelledby="related-title">
+      <section className="section deco-pot bg-bg-alt" aria-labelledby="related-title">
         <div className="container-x">
           <h2 id="related-title" className="h2 text-brand">
             {t.work.services}
@@ -94,7 +94,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
         </div>
       </section>
 
-      <section className="section bg-white" aria-labelledby="more-title">
+      <section className="section deco-bread bg-white" aria-labelledby="more-title">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 id="more-title" className="h2 text-brand">

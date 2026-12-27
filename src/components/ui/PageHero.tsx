@@ -4,6 +4,7 @@ import { soft } from "@/lib/soft";
 
 export function PageHero({
   image,
+  media,
   alt = "",
   crumbs,
   title,
@@ -16,6 +17,8 @@ export function PageHero({
 }: {
   crumbLabel?: string;
   image?: string;
+  /** Shown in place of the picture, for example a film. */
+  media?: React.ReactNode;
   alt?: string;
   crumbs: { href?: string; label: string }[];
   title: string;
@@ -28,7 +31,7 @@ export function PageHero({
   slim?: boolean;
 }) {
   return (
-    <section className="on-dark bg-brand text-band-text">
+    <section className="on-dark weave trim bg-brand text-band-text">
       <div className="container-x pt-6 pb-14 md:pb-20">
         <nav aria-label={crumbLabel} className="text-[0.9375rem] text-band-text-2">
           <ol className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
@@ -52,13 +55,15 @@ export function PageHero({
             ))}
           </ol>
         </nav>
-        <div className={`mt-10 grid gap-10 md:mt-12 ${image ? "lg:grid-cols-12 lg:items-center lg:gap-14" : ""}`}>
-          <div className={image ? "lg:col-span-7" : "max-w-[54rem]"}>
+        <div className={`mt-10 grid gap-10 md:mt-12 ${image || media ? "lg:grid-cols-12 lg:items-center lg:gap-14" : ""}`}>
+          <div className={image || media ? "lg:col-span-7" : "max-w-[54rem]"}>
             <h1 className="h1">{soft(title)}</h1>
             {lead ? <div className="lead mt-6 max-w-[56ch] text-band-text-2">{lead}</div> : null}
             {children}
           </div>
-          {image ? (
+          {media ? (
+            <div className="lg:col-span-5">{media}</div>
+          ) : image ? (
             <div className="lg:col-span-5">
               <div className={`relative overflow-hidden rounded-xl bg-brand-deep ${slim ? "aspect-[5/2] lg:aspect-[16/9]" : "aspect-[4/3]"}`}>
               <Image src={image} alt={alt} fill preload loading="eager" sizes="(min-width:1024px) 500px, 100vw" className="object-cover" style={{ objectPosition: position }} />

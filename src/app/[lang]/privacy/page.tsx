@@ -33,7 +33,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
       <JsonLd data={breadcrumbJsonLd(crumbs, lp(lang, "/privacy"))} />
       <PageHero crumbLabel={t.nav.breadcrumb} crumbs={crumbs} title={l.title} lead={l.lead} />
 
-      <section className="section bg-white">
+      <section className="section deco-boll bg-white">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <p className="text-[0.9375rem] font-medium text-muted">{l.updated}</p>

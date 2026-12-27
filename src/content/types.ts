@@ -16,7 +16,7 @@ export type Service = {
   faq: { q: string; a: string }[];
 };
 
-export type Area = "marketing" | "automation" | "ai" | "web";
+export type Area = "marketing" | "automation" | "web";
 
 /** How the work came about. Shown on the page so that nothing reads as more than it is. */
 export type CaseKind = "client" | "company" | "own" | "internal";

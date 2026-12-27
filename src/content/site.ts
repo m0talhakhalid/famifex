@@ -13,16 +13,17 @@ export const site = {
   url: "https://famifex.com",
 };
 
-/** Picture and related case studies of each service, in menu order. Pictures are made by scripts/build-artwork.mjs. */
+/** Picture and related case studies of each service, in menu order. `film` shows the short film instead of the picture where there is room for it. Pictures are made by scripts/build-artwork.mjs. */
 export const serviceMeta = {
   "social-media-marketing": { art: "smm", cases: ["creatives-by-country", "b2b-campaigns", "outreach-funnel"] },
   "digital-marketing": { art: "ads", cases: ["b2b-campaigns", "creatives-by-country", "website-design"] },
   "sales-operations": { art: "email", cases: ["outreach-funnel", "customer-segmentation", "payment-reminders"] },
-  "marketing-automation": { art: "automation", cases: ["customer-segmentation", "payment-reminders", "nexium-resume-tailor"] },
-  "ai-machine-learning": { art: "ai", cases: ["document-assistant", "nexium-resume-tailor", "customer-segmentation"] },
+  "motion-video": { art: "video", film: true, cases: ["creatives-by-country", "website-design", "b2b-campaigns"] },
+  "ai-automation": { art: "automation", cases: ["document-assistant", "customer-segmentation", "nexium-resume-tailor"] },
   "web-app-software": { art: "web", cases: ["anoosh-qms", "website-design", "nexium-resume-tailor"] },
-} as const satisfies Record<string, { art: string; cases: string[] }>;
+} as const satisfies Record<string, { art: string; film?: boolean; cases: string[] }>;
 export type ServiceSlug = keyof typeof serviceMeta;
+export const hasFilm = (slug: string) => "film" in serviceMeta[slug as ServiceSlug];
 
 type CaseMeta = {
   area: Area;
@@ -40,13 +41,13 @@ type CaseMeta = {
 /** Case studies in the order they are shown. The home page takes the first six. */
 export const caseMeta: Record<string, CaseMeta> = {
   "b2b-campaigns": { area: "marketing", kind: "company", art: "b2b", services: ["digital-marketing", "social-media-marketing"] },
-  "customer-segmentation": { area: "automation", kind: "internal", art: "journey", services: ["marketing-automation", "sales-operations"] },
-  "nexium-resume-tailor": { area: "ai", kind: "own", art: "nexium", note: "real", live: "https://resume-tailor-nine.vercel.app", services: ["ai-machine-learning", "marketing-automation", "web-app-software"] },
+  "customer-segmentation": { area: "automation", kind: "internal", art: "journey", services: ["ai-automation", "sales-operations"] },
+  "nexium-resume-tailor": { area: "automation", kind: "own", art: "nexium", note: "real", live: "https://resume-tailor-nine.vercel.app", services: ["ai-automation", "web-app-software"] },
   "creatives-by-country": { area: "marketing", kind: "company", art: "countries", services: ["social-media-marketing", "digital-marketing"] },
-  "outreach-funnel": { area: "marketing", kind: "internal", art: "funnel", services: ["sales-operations", "marketing-automation"] },
+  "outreach-funnel": { area: "marketing", kind: "internal", art: "funnel", services: ["sales-operations", "ai-automation"] },
   "anoosh-qms": { area: "web", kind: "client", art: "anoosh", note: "login", live: "https://anoosh.vercel.app/", services: ["web-app-software"] },
-  "document-assistant": { area: "ai", kind: "own", art: "ai", services: ["ai-machine-learning"] },
-  "payment-reminders": { area: "automation", kind: "internal", art: "reminders", services: ["marketing-automation", "sales-operations"] },
+  "document-assistant": { area: "automation", kind: "own", art: "ai", services: ["ai-automation"] },
+  "payment-reminders": { area: "automation", kind: "internal", art: "reminders", services: ["ai-automation", "sales-operations"] },
   "website-design": { area: "web", kind: "company", art: "web", services: ["web-app-software", "digital-marketing"] },
 };
 export const caseSlugs = Object.keys(caseMeta);

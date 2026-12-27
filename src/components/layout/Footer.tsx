@@ -15,7 +15,7 @@ import { Icon } from "@/components/ui/Icons";
 
 export function ContactBand({ lang, t, c }: { lang: Locale; t: Dict; c: Content }) {
   return (
-    <section className="on-dark bg-brand text-white" aria-labelledby="contact-band-title">
+    <section className="on-dark weave bg-brand text-white" aria-labelledby="contact-band-title">
       <div className="container-x grid gap-10 py-16 md:py-24 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <h2 id="contact-band-title" className="h1">
@@ -47,6 +47,7 @@ export function Footer({ lang, t, c }: { lang: Locale; t: Dict; c: Content }) {
   const linkClass = "sweep text-band-text-2 hover:text-white";
   return (
     <footer className="on-dark bg-brand-deep text-band-text">
+      <div aria-hidden="true" className="trim" />
       <div className="container-x py-14 text-[1rem] md:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">

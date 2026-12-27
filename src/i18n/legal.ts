@@ -59,7 +59,7 @@ const en: LegalDict = {
         id: "who",
         title: "About the company",
         body: [
-          "This website is operated by Famifex, a company that provides marketing, automation and AI services. This policy explains what information the website handles, why, and what choices you have.",
+          "This website is operated by Famifex, a company that provides marketing, video, AI and automation services. This policy explains what information the website handles, why, and what choices you have.",
         ],
       },
       {
@@ -169,7 +169,7 @@ const en: LegalDict = {
       address: "Address",
       contact: "Contact",
     },
-    type: "Marketing, automation and AI services",
+    type: "Marketing, video, AI and automation services",
     contactLink: "Contact channels",
     sections: [
       {
@@ -211,7 +211,7 @@ const ru: LegalDict = {
         id: "who",
         title: "О компании",
         body: [
-          "Этот сайт принадлежит компании Famifex, которая оказывает услуги в области маркетинга, автоматизации и ИИ. Настоящая политика объясняет, какую информацию обрабатывает сайт, с какой целью и какие у вас есть возможности выбора.",
+          "Этот сайт принадлежит компании Famifex, которая оказывает услуги в области маркетинга, видео, ИИ и автоматизации. Настоящая политика объясняет, какую информацию обрабатывает сайт, с какой целью и какие у вас есть возможности выбора.",
         ],
       },
       {
@@ -321,7 +321,7 @@ const ru: LegalDict = {
       address: "Адрес",
       contact: "Связь",
     },
-    type: "Услуги в области маркетинга, автоматизации и ИИ",
+    type: "Услуги в области маркетинга, видео, ИИ и автоматизации",
     contactLink: "Каналы связи",
     sections: [
       {

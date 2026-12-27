@@ -31,7 +31,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
       <PageHero crumbLabel={t.nav.breadcrumb} crumbs={[{ href: lp(lang, "/"), label: t.nav.home }, { label: t.nav.services }]} title={t.services.title} lead={c.servicesIntro} />
 
       {serviceGroups.map((g, gi) => (
-        <section key={g.id} id={g.id} className={`section scroll-mt-20 ${gi % 2 ? "bg-bg-alt" : "bg-white"}`} aria-labelledby={`${g.id}-title`}>
+        <section key={g.id} id={g.id} className={`section scroll-mt-20 ${gi % 2 ? "deco-pot bg-bg-alt" : "deco-boll bg-white"}`} aria-labelledby={`${g.id}-title`}>
           <div className="container-x">
             <h2 id={`${g.id}-title`} className="h2 text-brand">
               {t.groups[g.id]}
@@ -55,7 +55,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
         </section>
       ))}
 
-      <section id="start" className="section scroll-mt-20 bg-white" aria-labelledby="start-title">
+      <section id="start" className="section deco-bread scroll-mt-20 bg-white" aria-labelledby="start-title">
         <div className="container-x">
           <SectionHead id="start-title" title={t.services.startersTitle} body={t.services.startersLead} />
           <ul className="mt-10 grid gap-6 sm:grid-cols-2">

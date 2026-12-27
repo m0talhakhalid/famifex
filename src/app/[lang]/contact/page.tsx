@@ -42,7 +42,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         </div>
       </PageHero>
 
-      <section className="section bg-white" aria-label={t.contactPage.getInTouch}>
+      <section className="section deco-bowl deco-low bg-white" aria-label={t.contactPage.getInTouch}>
         <div className="container-x grid gap-x-14 gap-y-12 lg:grid-cols-12">
           <div className="card self-start p-7 md:p-8 lg:col-span-5">
             <h2 className="h3 text-brand">{t.contactPage.channelsTitle}</h2>

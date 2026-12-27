@@ -1,6 +1,6 @@
 # Business-Capabilities
 
-Website of Famifex, a company that provides marketing, automation and AI services to businesses in Central Asia. It presents six services and the work. Russian is the main language, English is one click away.
+Website of Famifex, a company that provides marketing, video, AI and automation services to businesses in Central Asia. It presents six services and the work. Russian is the main language, English is one click away.
 
 ## Stack
 
@@ -29,6 +29,8 @@ Russian (`/ru`) and English (`/en`). The RU and EN switch stays in the header on
 ## Changing the pictures
 
 - To change a drawing or its words: `scripts/artwork/`, then `node scripts/build-artwork.mjs`.
+- To change the short film: `scripts/artwork/film.mjs`, then `node scripts/build-film.mjs`.
+- The pale shapes and ikat behind the pages are in `public/images/pattern` (`node scripts/build-artwork.mjs pattern`) and are placed with the `deco-*`, `weave` and `trim` classes in `src/app/globals.css`.
 - To use a real banner or screenshot in a case study: put it in `public/images/work` and set `shot` instead of `art` for that case in `src/content/site.ts`. The caption saying the screenshot is real appears by itself.
 
 ## Settings to fill in before launch

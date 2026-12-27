@@ -6,7 +6,7 @@ import { Button, TextLink } from "@/components/ui/Button";
 export function PricingBlock({ trust, inquiryHref, id = "pricing" }: { trust: Trust; inquiryHref: string; id?: string }) {
   const p = trust.pricing;
   return (
-    <section id={id} className="section scroll-mt-24 bg-white" aria-labelledby={`${id}-title`}>
+    <section id={id} className="section deco-boll scroll-mt-24 bg-white" aria-labelledby={`${id}-title`}>
       <div className="container-x">
         <SectionHead
           id={`${id}-title`}
@@ -80,7 +80,7 @@ export function NdaBlock({ trust, className = "" }: { trust: Trust; className?: 
 /** NDA commitments on a tinted band. */
 export function TrustBand({ trust, id = "trust" }: { trust: Trust; id?: string }) {
   return (
-    <section id={id} className="section scroll-mt-24 bg-bg-alt" aria-label={trust.nda.title}>
+    <section id={id} className="section deco-bread scroll-mt-24 bg-bg-alt" aria-label={trust.nda.title}>
       <div className="container-x">
         <NdaBlock trust={trust} />
       </div>

@@ -5,7 +5,8 @@
  *     node scripts/build-artwork.mjs            (all pictures)
  *     node scripts/build-artwork.mjs hero smm   (only these)
  *
- * Output: public/images/art/<name>-<lang>.webp, and og-<lang>.png for link previews.
+ * Output: public/images/art/<name>-<lang>.webp, og-<lang>.png for link previews,
+ * and the background shapes in public/images/pattern (name them with: pattern).
  * Words live in scripts/artwork/text.mjs, drawings in scripts/artwork/pictures.mjs.
  *
  * Needs Playwright with Chromium (npm i --no-save playwright), Python with Pillow for WebP,
@@ -17,6 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { css, og, pictures } from "./artwork/pictures.mjs";
+import { motifs, weaves } from "./artwork/parts.mjs";
 import { text } from "./artwork/text.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -28,6 +30,12 @@ fs.mkdirSync(OUT, { recursive: true });
 const face = process.env.ONEST_TTF ? `@font-face{font-family:Onest;src:url(${pathToFileURL(process.env.ONEST_TTF)});font-weight:100 900}` : "";
 const only = process.argv.slice(2);
 const want = (n) => !only.length || only.includes(n);
+
+if (want("pattern")) {
+  const dir = path.join(ROOT, "public/images/pattern");
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [name, draw] of Object.entries({ ...motifs, ...weaves })) fs.writeFileSync(path.join(dir, `${name}.svg`), draw());
+}
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ deviceScaleFactor: 2 });

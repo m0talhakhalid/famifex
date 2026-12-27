@@ -31,7 +31,7 @@ export default async function IndustriesPage({ params }: PageProps<"/[lang]/indu
         title={t.industries.title}
         lead={t.industries.lead}
       />
-      <section className="section bg-white">
+      <section className="section deco-pot bg-white">
         <div className="container-x">
           <div className="border-t border-border-strong">
             {c.industries.map((ind, i) => (

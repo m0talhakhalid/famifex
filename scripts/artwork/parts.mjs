@@ -59,6 +59,22 @@ export function ikat(w, h, colors = [C.crimson, C.white, C.saffron, C.cobalt], g
   return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" class="ikat">${s}</svg>`;
 }
 
+/** Pale shapes that sit behind the text of a page. One colour, so they work on white and on the tinted ground. */
+const pale = (svg) => svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/ class="[^"]*"/, "").replace(/(<svg[^>]*>)([\s\S]*)(<\/svg>)/, (_, open, inside, close) =>
+  `${open}<g opacity=".055">${inside.replaceAll(C.saffron, "#fff").replaceAll(C.tea, "#7fa39e").replace(/#(?:dc8f3b|c4772a|b9681f)/g, C.pine).replace(/#(?:eeb668|fff1cf)/g, "#fff")}</g>${close}`);
+export const motifs = {
+  pot: () => pale(teapot(C.pine, C.deep)).replaceAll(C.cobalt, C.pine),
+  bowl: () => pale(bowl(C.pine, C.deep)).replaceAll(C.cobalt, C.pine),
+  bread: () => pale(bread()),
+  boll: () => pale(`<svg viewBox="-44 -44 88 88">${boll(0, 0, 1.3)}</svg>`).replace(/fill="#fff"/g, `fill="${C.pine}"`).replaceAll(C.cobalt, "#fff"),
+};
+/** One repeat of the ikat. `weave` is pine on pine for dark areas, `trim` is the coloured edge between them. */
+export const weaves = {
+  weave: () => tile(120, 210, ["#11584f", C.pine, "#11584f", C.pine], "none"),
+  trim: () => tile(100, 160, [C.white, C.crimson, C.saffron, C.white], C.crimson),
+};
+const tile = (cw, ch, colors, ground) => ikat(cw * 2, ch, colors, ground, cw, ch).replace("<svg ", `<svg xmlns="http://www.w3.org/2000/svg" width="${cw * 2}" height="${ch}" `).replace(' preserveAspectRatio="xMidYMid slice" class="ikat"', "");
+
 const I = {
   form: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.7h18M9.5 9.5V20"/>',
@@ -72,6 +88,7 @@ const I = {
   cart: '<path d="M3 4h2.500l2.300 11h10L20 7.500H6.300"/><circle cx="9" cy="19" r="1.500"/><circle cx="16.500" cy="19" r="1.500"/>',
   box: '<path d="M4 8l8-4.500L20 8v8.500L12 21l-8-4.500ZM4 8l8 4.500L20 8M12 12.500V21"/>',
   swap: '<path d="M4 8.500h15M15.500 5 19 8.500 15.500 12M20 15.500H5M8.500 12 5 15.500 8.500 19"/>',
+  spark: '<path d="M11 4l1.900 5.100L18 11l-5.100 1.900L11 18l-1.900-5.100L4 11l5.100-1.900ZM18.500 15v5M16 17.500h5"/>',
   doc: '<path d="M6 3h8l4 4v14H6ZM14 3v4h4"/>',
 };
 export const icon = (n, c = "") => `<svg viewBox="0 0 24 24" class="ic ${c}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
