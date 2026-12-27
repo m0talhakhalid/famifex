@@ -1,6 +1,6 @@
 # Upwork Project Catalog offers
 
-Six fixed-scope offers to publish from the agency account (Find Work, then Your services, then Create Project. Only an Agency Manager can create agency projects). Each offer has three tiers, which Upwork names Starter, Standard and Advanced.
+Seven fixed-scope offers to publish from the agency account (Find Work, then Your services, then Create Project. Only an Agency Manager can create agency projects). Each offer has three tiers, which Upwork names Starter, Standard and Advanced.
 
 Fill in before publishing:
 
@@ -428,3 +428,74 @@ You receive the report and the code (Jupyter notebook), so the analysis can be r
 - **Our data is messy. Is that a problem?** Cleaning is part of every tier. We list any quality issues in the report.
 - **Can you build a dashboard instead of a report?** Send a message before ordering and we will scope it.
 - **Is our data kept private?** We sign an NDA before you share any data.
+
+---
+
+## 7. AI motion graphics video
+
+**Title:** You will get a short AI motion graphics video in the style of your brand
+
+**Category:** Video and Audio: Motion Graphics or Animated Explainers (or nearest)
+
+**Search tags:** motion graphics, AI video, animated ad, explainer video, logo animation
+
+**Description:**
+
+```
+A short animated video for your ad, website or social media, made in your colours and style: a product story, an animated ad, an explainer or a moving logo.
+
+How we make it: we agree what the viewer should understand and do, write the script, show you the key frames, then animate and send a draft for comments. We use AI image and video models together with vector animation and editing, and check every scene before it goes into the film.
+
+You do not have to film anything. We can work from drawings, your photos and AI scenes, or use footage you already have.
+
+Sample: the 15-second animated film in the gallery, which Famifex made for its own website.
+
+The finished files belong to you after full payment. We sign an NDA before you share anything confidential.
+```
+
+**Project steps:**
+
+1. Agree the purpose, the audience and the length.
+2. Write the script and draw the storyboard.
+3. Animate and send a draft.
+4. Make the changes from your comments.
+5. Export the final versions and hand over the files.
+
+### Tiers
+
+**Starter: [PRICE], [DAYS] days, [REVISIONS] revisions**
+
+- One video up to [NUMBER] seconds.
+- Script and key frames for approval.
+- One format: vertical, square or wide.
+- Deliverables: MP4 file and a cover picture.
+
+**Standard: [PRICE], [DAYS] days, [REVISIONS] revisions**
+
+- One video up to [NUMBER] seconds.
+- Full storyboard for approval.
+- Three formats: vertical, square and wide.
+- Subtitles in one language, Russian or English.
+- Deliverables: MP4 files for each format and a cover picture.
+
+**Advanced: [PRICE], [DAYS] days, [REVISIONS] revisions**
+
+- [NUMBER] videos in one style, up to [NUMBER] seconds each.
+- Animated logo for the ending.
+- Subtitles in Russian and English.
+- Deliverables: everything in Standard for each video, plus the animated logo as a separate file.
+
+### Requirements from the buyer
+
+- Mandatory: what the video is for and where it will be shown.
+- Mandatory: your logo, colours and fonts.
+- Mandatory: what the viewer should do after watching.
+- Optional: photos or pictures of the product, or footage you already have.
+- Optional: links to videos you like.
+
+### FAQ
+
+- **Do we need to film anything?** No. The video can be made entirely from drawings, your photos and AI scenes.
+- **Will it look like every other AI video?** We start from your colours, your product and an agreed storyboard, and check every scene.
+- **Is music or a voice included?** Send a message before ordering and we will agree it with you, including who holds the licence.
+- **Who owns the video?** You do, after full payment.

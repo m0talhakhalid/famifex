@@ -1,25 +1,25 @@
 # Famifex sales kit
 
-> These texts were written for the earlier version of the site and list the older services. The current services are in `src/content/data.en.ts` and `data.ru.ts`; check a text against them before sending it.
+> These texts were written for the earlier version of the site and list the older services. The current services are in `src/content/data.en.ts` and `data.ru.ts`; check a text against them before sending it. The AI motion graphics and video texts were added in December 2026 and match the current site.
 
-Copy-ready text for winning work on Upwork, on Fiverr and through direct outreach. Every fact about the company and its work comes from Business_Capabilities.pdf and src/content/data.ts. Nothing here claims clients, reviews, ratings, earnings, job counts or years in business.
+Copy-ready text for winning work on Upwork, on Fiverr and through direct outreach. Every fact about the company and its work comes from Business_Capabilities.pdf and src/content/data.ts, except the short film, which is in this repository (public/video/tea-table.mp4). Nothing here claims clients, reviews, ratings, earnings, job counts or years in business.
 
 ## Files
 
 | File | Use it for |
 | --- | --- |
-| upwork-agency-profile.md | Agency title, overview, services, skills, 8 portfolio items, and four service-line profile variants |
-| upwork-project-catalog.md | Six Project Catalog offers, each with Starter, Standard and Advanced tiers |
-| fiverr-gigs.md | Six Fiverr gigs with packages, FAQ, buyer requirements and tags |
-| proposal-templates.md | Proposal framework, Connects guidance, 8 proposal templates, follow-ups and the after-call summary |
+| upwork-agency-profile.md | Agency title, overview, services, skills, 9 portfolio items, and five service-line profile variants |
+| upwork-project-catalog.md | Seven Project Catalog offers, each with Starter, Standard and Advanced tiers |
+| fiverr-gigs.md | Seven Fiverr gigs with packages, FAQ, buyer requirements and tags |
+| proposal-templates.md | Proposal framework, Connects guidance, 9 proposal templates, follow-ups and the after-call summary |
 | outreach-templates.md | LinkedIn messages and a three-step cold email sequence |
 
 ## How to use the kit
 
-1. **Set up the Upwork agency profile first.** Paste the title, overview, services and skills, then add the 8 portfolio items with a cover image each.
+1. **Set up the Upwork agency profile first.** Paste the title, overview, services and skills, then add the 9 portfolio items with a cover image each.
 2. **Publish two or three Project Catalog offers**, starting with the RAG chatbot, n8n automation and Next.js MVP, once prices are set.
 3. **Start bidding with the proposal templates.** Pick the closest template, replace every [BRACKET] with details from the job post, and cut anything that does not apply. Read the opening two sentences on their own: they are all the client sees in the list.
-4. **Publish one Fiverr gig, then add more.** Fiverr advises adding gigs after the first one earns sales. Suggested order: RAG chatbot, workflow automation, Next.js web app.
+4. **Publish one Fiverr gig, then add more.** Fiverr advises adding gigs after the first one earns sales. Suggested order: RAG chatbot, workflow automation, Next.js web app, AI motion graphics and video.
 5. **Run direct outreach in small batches.** Research each prospect, write the personal line by hand, and use only the proof points listed in outreach-templates.md.
 
 ## What to fill in
@@ -29,7 +29,7 @@ Copy-ready text for winning work on Upwork, on Fiverr and through direct outreac
 | [PRICE] | Catalog tiers, Fiverr packages, after-call summary | Price per tier or milestone, set by the company |
 | [DAYS] | Catalog tiers, Fiverr packages, after-call summary | Delivery time in days |
 | [REVISIONS] | Catalog tiers, Fiverr packages | Number of revision rounds |
-| [NUMBER] | Catalog tiers, Fiverr packages | Quantities: pages, documents, services, leads, workflows |
+| [NUMBER] | Catalog tiers, Fiverr packages | Quantities: pages, documents, video seconds, services, leads, workflows |
 | [RATE], [HOURS] | Proposal templates (hourly option) | Hourly rate and weekly hour limit |
 | [IMAGE] | Portfolio items, catalog and gig galleries | Your own screenshots or diagrams, with no contact details or client data |
 | [LINK: add after checking] | Portfolio items 5.2, 5.5, 5.7 | Agentic OSINT Platform, Financial RAG System and Online Boutique on AWS EKS have no verified link in data.ts. Add one only after checking it works and shows no contact details |
@@ -42,7 +42,8 @@ Copy-ready text for winning work on Upwork, on Fiverr and through direct outreac
 Also check before publishing:
 
 - In upwork-agency-profile.md section 6.4, replace the "Facebook Ads Manager" skill with the ad platforms the company actually used (the PDF says only "paid social ads platforms").
-- The four profile variants in section 6 of upwork-agency-profile.md: Upwork retired specialised profiles on 28 May 2026. Use the variants as the main profile of the account that bids for that kind of work, as an alternative agency overview, or as source text for proposals.
+- Video samples: upload the file public/video/tea-table.mp4 itself as the sample. It shows only the drawing and the Famifex logo, no contact details. Do not link the website page it plays on, because that page shows contact details. It is the only sample so far, made for our own website, so never present it as client work. Add client videos when you have permission to show them.
+- The five profile variants in section 6 of upwork-agency-profile.md: Upwork retired specialised profiles on 28 May 2026. Use the variants as the main profile of the account that bids for that kind of work, as an alternative agency overview, or as source text for proposals.
 
 ## Owner-approved commitments
 

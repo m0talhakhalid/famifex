@@ -5,12 +5,12 @@ Copy each block into the matching field of the Upwork agency profile editor. Lim
 | Field | Limit used in this kit | Source |
 | --- | --- | --- |
 | Agency tagline or title | 70 characters | Upwork profile title limit, reported by Snipework (2026) |
-| Agency overview | 5,000 characters, first 200 to 250 visible before "more" | Snipework (2026); not confirmed for agencies, so the overview below is kept near 2,900 |
+| Agency overview | 5,000 characters, first 200 to 250 visible before "more" | Snipework (2026); not confirmed for agencies, so the overview below is kept near 2,750 |
 | Services | up to 10 | Upwork agency profile guide |
 | Skills | 15 (reported as 20 since spring 2026) | Upwork agency profile guide; Snipework |
 | Portfolio item | title 70, role 100, description 600 characters, up to 5 skills | Upwork Help Center, portfolio article |
 
-Specialised profiles: Upwork retired them on 28 May 2026 and their content did not carry over. The four "specialised profile" variants at the end of this file are therefore written for use as (1) the main profile title and overview of the account that bids for that type of work, (2) an alternative agency overview when one service line becomes the focus, and (3) a source of lines for proposals and Project Catalog offers.
+Specialised profiles: Upwork retired them on 28 May 2026 and their content did not carry over. The five "specialised profile" variants at the end of this file are therefore written for use as (1) the main profile title and overview of the account that bids for that type of work, (2) an alternative agency overview when one service line becomes the focus, and (3) a source of lines for proposals and Project Catalog offers.
 
 ---
 
@@ -21,7 +21,7 @@ Pick one. Each is under 70 characters.
 1. Custom Software, AI Agents and Automation for B2B Companies
 2. Web Apps, RAG Chatbots, AI Agents and Workflow Automation
 3. Next.js and SaaS Builds, LLM and RAG Systems, n8n Automation
-4. Software, AI and Automation, plus Marketing and Sales Operations
+4. Software, AI and Automation, plus Marketing and Motion Video
 5. Custom Software and AI Systems for Startups and SaaS Companies
 
 Recommended: option 2. It names four things buyers search for and fits the visible width.
@@ -30,10 +30,10 @@ Recommended: option 2. It names four things buyers search for and fits the visib
 
 ## 2. Agency overview
 
-Character count: about 2,900 (within the 5,000 limit). The first two lines are written to stand alone in the preview.
+Character count: about 2,750 (within the 5,000 limit). The first two lines are written to stand alone in the preview.
 
 ```
-Famifex is a company that builds web apps, SaaS products, RAG chatbots, AI agents and workflow automations, and sets up the marketing and sales operations around them for startups, SaaS companies and B2B firms.
+Famifex is a company that builds web apps, SaaS products, RAG chatbots, AI agents and workflow automations, and provides marketing, motion video and sales operations for startups, SaaS companies and B2B firms.
 
 WHAT WE BUILD
 - Web apps and SaaS: Next.js, React, TypeScript, Node.js, FastAPI, PostgreSQL, Supabase. Our client work includes a live ERP covering quotations, procurement, inventory, accounting and import-export.
@@ -41,6 +41,7 @@ WHAT WE BUILD
 - Cloud and DevOps: Docker, Kubernetes, AWS EKS, Terraform, ArgoCD, GitHub Actions, Prometheus, Grafana.
 - Workflow automation: n8n, Google Apps Script, Python, Playwright, Selenium, desktop RPA, document OCR.
 - Marketing and sales operations: paid social and B2B campaigns, creatives for different countries, lifecycle email sequences, lead research, cold email and LinkedIn outreach, pipeline tracking, customer success journeys.
+- AI motion graphics and video: short films, animated ads, product explainers, animated logos and vertical videos for social media, with subtitles in Russian and English.
 - Research and data: data analysis in pandas, statistical testing, time-series forecasting, technical reports.
 
 SELECTED WORK
@@ -49,6 +50,7 @@ SELECTED WORK
 - Agentic Wikipedia Generator: GraphRAG and multi-agent writing with 83.3% fact verification.
 - Online Boutique on AWS EKS: 11 microservices deployed with Terraform, ArgoCD and monitoring.
 - Business automations: overdue-invoice emails from an AR aging report (Apps Script), licence-key fulfilment with Excel export (Python), customer segmentation into journey stages (n8n).
+- Tea table film: a 15-second animated loop, drawn and animated by Famifex for its own website.
 - Commercial work: paid B2B campaigns for Moscow-based companies and renewals management for US and Canadian accounts.
 
 HOW WE WORK
@@ -69,8 +71,8 @@ Invite us to your job with a short description of the task, the deadline and any
 Choose the nearest names in Upwork's service dropdown. Listed in priority order.
 
 1. Web Development (full-stack web apps and SaaS)
-2. AI Apps and Integration (LLM, RAG chatbots, AI agents)
-3. Machine Learning (model training, fine-tuning, evaluation)
+2. AI Apps and Integration (LLM, RAG chatbots, AI agents, model training)
+3. Motion Graphics / Video Production (AI motion graphics, animated ads, explainers)
 4. DevOps and Solution Architecture (Docker, Kubernetes, AWS, CI/CD)
 5. Scripts and Utilities / Automation (n8n, Apps Script, Python, RPA)
 6. Mobile Development (Flutter)
@@ -98,19 +100,19 @@ Use the first 15. If the editor allows 20, add the last 5.
 11. Google Apps Script
 12. Docker
 13. Kubernetes
-14. Amazon Web Services
-15. B2B Marketing
-16. PostgreSQL
-17. Terraform
+14. B2B Marketing
+15. Motion Graphics
+16. Amazon Web Services
+17. PostgreSQL
 18. PyTorch
 19. Lead Generation
 20. Email Marketing
 
 ---
 
-## 5. Portfolio items (8 strongest projects)
+## 5. Portfolio items (9 strongest projects)
 
-All facts come from Business_Capabilities.pdf and src/content/data.ts. Link fields use only the links verified in data.ts. Where data.ts has no verified link, the field says so: add a link only after checking it.
+All facts come from Business_Capabilities.pdf and src/content/data.ts, except item 5.9, which describes the film in public/video. Link fields use only the links verified in data.ts. Where data.ts has no verified link, the field says so: add a link only after checking it.
 
 Before linking any GitHub, Hugging Face or website page on Upwork, check that the page shows no email address, phone number or messenger handle. Upwork treats contact details shared before a contract as a Terms of Service violation.
 
@@ -219,6 +221,19 @@ Two automations for an order-to-cash process. A Google Apps Script reads an AR a
 
 - Skills: Google Apps Script, Python, Automation, Google Sheets, Workflow Automation
 - Links: no public link. [IMAGE: screenshot of the sheet or script with client data removed]
+
+### 5.9 Tea table film
+
+- Title: Animated Brand Film: 15-Second Loop for a Website
+- Role: Script, illustration and animation
+- Description:
+
+```
+A 15-second animated film made by Famifex for its own website. A teapot fills two bowls, a heart appears above them, a small bird lands on the spout, and the scene ends on the company logo. The film has no words or sound, so one file serves both language versions of the site, and it loops. It uses the same drawings and colours as the pictures around it. Relevant if you want a short film that matches your brand and works in several countries.
+```
+
+- Skills: Motion Graphics, Animation, Video Editing, Illustration, Storyboarding
+- Links: none. Upload the film file public/video/tea-table.mp4 and use public/video/tea-table.webp as the cover image.
 
 ### Reserve items
 
@@ -342,6 +357,34 @@ Send us your target market, your offer and the tools you use today.
 Skills: B2B Marketing, Lead Generation, Email Marketing, Cold Email, LinkedIn Marketing, Social Media Advertising, Facebook Ads Manager, Sales Operations, CRM Management, Customer Success, Marketing Automation, Sales Presentation
 
 Note: replace "Facebook Ads Manager" with the ad platforms the company actually used. The PDF says "paid social ads platforms" without naming them.
+
+### 6.5 AI motion graphics and video
+
+Title: AI Motion Graphics and Video: Animated Ads and Explainers
+
+Overview:
+
+```
+We make short videos that explain or sell in a few seconds: animated ads, product and service explainers, animated logos, motion graphics and vertical videos for Reels, Shorts and Stories.
+
+We use AI image and video models together with vector animation and editing. AI lets us try more ideas and scenes in less time. We agree the script, the style and the storyboard with you, and check every scene before it goes into the film.
+
+How the work runs:
+- Idea and script: what the viewer should understand and do, written to fit the length.
+- Style and storyboard: key frames in your colours before anything moves.
+- Animation: a draft for your comments.
+- Final versions: text, subtitles in Russian and English, and files in every format you need.
+
+You do not have to film anything. We can work from drawings, your photos and AI scenes, or use footage you already have.
+
+Sample: a 15-second animated film Famifex made for its own website, attached to this profile.
+
+Famifex also runs paid campaigns and social media, so the same company can prepare the video and place it.
+
+Send us the purpose of the video, where it will be shown and the length you have in mind. We reply within one working day.
+```
+
+Skills: Motion Graphics, Animation, Video Editing, Explainer Video, Video Advertising, Storyboarding, Illustration, Logo Animation, Social Media Video, Subtitles
 
 ---
 

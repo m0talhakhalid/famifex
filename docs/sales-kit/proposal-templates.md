@@ -8,7 +8,7 @@ Upwork shows the client the opening lines of each proposal in the list before th
 
 1. **Opening (first two sentences):** restate the client's problem in their own terms, with one or two specifics from the job post. No greeting paragraph, no "I read your post carefully", no claims of being the best fit.
 2. **Approach (2 to 3 sentences):** how you would solve it, in concrete steps.
-3. **Proof (1 sentence):** one relevant project with its real figure from Business_Capabilities.pdf. Say it was delivered by Famifex, the company.
+3. **Proof (1 sentence):** one relevant project with its real figure from Business_Capabilities.pdf, or the film in public/video for video jobs. Say it was delivered by Famifex, the company.
 4. **Questions (2 to 3):** questions that change the scope, price or approach. They show you understood the job and give the client a reason to reply.
 5. **Next step (1 to 2 sentences):** a short call on Upwork, or a fixed-price milestone plan once they answer.
 
@@ -159,6 +159,23 @@ Questions:
 3. Do you need a forecast, or an explanation of what has happened?
 
 Next step: share a sample or the column list here, after an NDA if needed, and we will send a fixed price.
+```
+
+## 9. AI motion graphics or video
+
+```
+You need a [LENGTH] video for [PRODUCT] that will run on [PLATFORM] and get [AUDIENCE] to [ACTION], in the style of your brand.
+
+We would write the script first, show you the key frames in your colours, then animate and send a draft for comments. We use AI image and video models together with vector animation and editing, and check every scene before it goes into the film. You receive the files in each format you need, with subtitles in Russian or English.
+
+Relevant work: Famifex made a 15-second animated film for its own website, attached here. It has no words, so it works in both languages of the site.
+
+Questions:
+1. Where will the video be shown, and in which formats?
+2. Do you have product photos or footage, or should everything be drawn?
+3. Do you need music or a voice, and in which language?
+
+Next step: answer these here and we will reply with an idea in a few lines and a fixed price.
 ```
 
 ---

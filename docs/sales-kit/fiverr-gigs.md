@@ -1,6 +1,6 @@
 # Fiverr gigs
 
-Six gigs, each with title, description, three packages, FAQ, buyer requirements and tags.
+Seven gigs, each with title, description, three packages, FAQ, buyer requirements and tags.
 
 Fill in before publishing:
 
@@ -355,3 +355,63 @@ Message us with what you sell and who buys it before ordering.
 3. List companies or domains to exclude (customers, competitors). (Required)
 4. Share case studies or results you are allowed to mention. (Optional)
 5. Which sending tool or CRM do you use? (Optional)
+
+---
+
+## Gig 7. AI motion graphics and video
+
+**Title:** I will create a short AI motion graphics video or animated ad for your brand
+
+**Category:** Video and Animation: Motion Graphics or Animated Explainers (or nearest)
+
+**Tags:** motion graphics, ai video, animated ad, explainer video, logo animation
+
+**Description:**
+
+```
+Need a short video that explains or sells in a few seconds, in the style of your brand?
+
+What we make:
+- Animated ads for social media
+- Product and service explainers
+- Animated logos and titles
+- Vertical videos for Reels, Shorts and Stories
+- A second language for a video you already have
+
+How it works:
+- We agree the idea and write the script
+- You see the key frames in your colours before anything moves
+- We animate and send a draft for your comments
+- You receive the final files, with subtitles if your package includes them
+
+We use AI image and video models together with vector animation and editing, and check every scene before it goes into the film. You do not have to film anything: drawings, your photos and AI scenes are enough.
+
+Sample: the film in the gallery is a 15-second loop Famifex made for its own website.
+
+Message us before ordering with the purpose of the video and the length you have in mind.
+```
+
+**Packages:**
+
+| | Basic | Standard | Premium |
+| --- | --- | --- | --- |
+| Name | One short video | Video for every format | Video series |
+| Description | One video up to [NUMBER] seconds, script and key frames, one format, cover picture | Basic plus full storyboard, 3 formats and subtitles in Russian or English | [NUMBER] videos in one style, animated logo, subtitles in Russian and English |
+| Delivery | [DAYS] days | [DAYS] days | [DAYS] days |
+| Revisions | [REVISIONS] | [REVISIONS] | [REVISIONS] |
+| Price | [PRICE] | [PRICE] | [PRICE] |
+
+**FAQ:**
+
+- **Do I need to film anything?** No. The video can be made from drawings, your photos and AI scenes. If you have footage, we can use it.
+- **Do you use AI?** Yes, for pictures and scenes, together with vector animation and editing. We agree the storyboard with you and check every scene.
+- **Is music or a voice included?** Message us before ordering and we will agree it with you, including who holds the licence.
+- **Which formats do I receive?** MP4 in vertical, square or wide. Standard and Premium include all three.
+
+**Buyer requirements:**
+
+1. What is the video for, and where will it be shown? (Required)
+2. Upload your logo, brand colours and fonts. (Required)
+3. What should the viewer do after watching? (Required)
+4. Upload photos of the product or footage you already have. (Optional)
+5. Describe or upload videos you like. (Optional)
