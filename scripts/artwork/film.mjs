@@ -1,4 +1,6 @@
-// The tea table film: a wordless loop drawn with the same teapot, bowls and ikat as the pictures.
+// The tea table film: a wordless loop drawn with the same teapot, bowls, bread and ikat as the pictures.
+// The sun rises, a host and a guest set the table, the host pours, the guest brings bread, they raise their bowls.
+// Then the shot becomes three formats (tall, wide, square), and those three frames are the three parts of the logo.
 // stage() returns the drawing. seek(t) runs in the page and puts every part where it belongs at second t.
 import { C, bowl, bread, ikat, teapot } from "./parts.mjs";
 
@@ -6,39 +8,47 @@ export const DURATION = 15;
 export const W = 800, H = 600;
 
 /** A drawn part placed inside the scene. */
-const put = (svg, x, y, w, h) => svg.replace(/^<svg /, `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
-/** A bowl whose tea can rise: the empty bowl shows its inside first. */
-const cup = (id, body, dark) =>
-  put(bowl(body, dark), 0, 0, 178, 112).replace(/<ellipse cx="80" cy="20"[^>]*\/>/, `<ellipse cx="80" cy="20" rx="63" ry="9.5" fill="#dfe6e8"/><ellipse id="${id}-tea" cx="80" cy="20" rx="63" ry="9.5" fill="${C.tea}"/>`);
-const steam = (id) => `<g id="${id}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M0 0C-16-18 16-34 0-54S14-88 2-104"/><path d="M30 6C14-10 44-24 30-42S42-70 32-84"/></g>`;
-const mark = `<g id="mark"><path fill="#fff" d="M0 48V16A16 16 0 0 1 16 0V48Z"/><path fill="#fff" d="M20 0H48A16 16 0 0 1 32 16H20Z"/><path fill="${C.coral}" d="M20 20H40A14 14 0 0 1 26 34H20Z"/></g>`;
-const bird = `<g id="bird"><path d="M-24 6L-50-2L-46 12Z" fill="${C.night}"/><ellipse rx="27" ry="20" fill="${C.turq}"/><path d="M-20 8C-10 20 12 20 20 8C8 12-8 12-20 8Z" fill="${C.cream}"/>
-  <circle cx="20" cy="-15" r="14" fill="${C.turq}"/><path d="M32-18L45-13L32-9Z" fill="${C.coral}"/><circle cx="24" cy="-18" r="2.8" fill="${C.night}"/>
-  <path id="wing" d="M8-6C-8-16-26-8-30 8C-14 12 4 8 8-6Z" fill="#0e6a64"/><path id="legs" d="M-4 18V29M6 18V29" stroke="${C.night}" stroke-width="3" stroke-linecap="round"/></g>`;
+const put = (svg, x, y, w, h) => svg.replace(/^<svg /, `<svg x="${x}" y="${y}" width="${w}" height="${h}" overflow="visible" `);
+/** A bowl whose tea can rise: the empty bowl shows its inside first. The origin is the middle of its foot. */
+const cup = (id, body, dark) => `<g id="${id}">${put(bowl(body, dark), -80, -95, 160, 100).replace(/<ellipse cx="80" cy="20"[^>]*\/>/, `<ellipse cx="80" cy="20" rx="63" ry="9.5" fill="#dfe6e8"/><ellipse id="${id}-tea" cx="80" cy="20" rx="63" ry="9.5" fill="${C.tea}"/><ellipse id="${id}-ring" cx="80" cy="20" fill="none" stroke="#f0c07a" stroke-width="2.5"/>`)}</g>`;
 
-const clip = (x, y, w, fill, inner = "") => `<g class="clip" data-x="${x}"><rect x="${x}" y="${y}" width="${w}" height="26" rx="6" fill="${fill}"/>${inner}</g>`;
+/** An arm that reaches along +x. Its origin is the wrist. */
+const arm = (id, skin, shade, cloth, fold, cuff, stitch) => `<g id="${id}-arm"><rect x="-90" y="-20" width="106" height="40" rx="18" fill="${skin}"/>
+  <path d="M-46-33L-1100-88V88L-46 33Z" fill="${cloth}"/><path d="M-46 12L-1100 30V88L-46 33Z" fill="${fold}"/>
+  <rect x="-68" y="-37" width="30" height="74" rx="8" fill="${cuff}"/>${[-22, 0, 22].map((y) => `<path d="M-53 ${y - 9}L-45 ${y}L-53 ${y + 9}L-61 ${y}Z" fill="${stitch}"/>`).join("")}</g>`;
+/** A hand closed around something, seen from outside. Its origin is the middle of the fingers. */
+const hand = (id, skin, shade) => `<g id="${id}-hand"><g id="${id}-thumb"><path d="M-32-20L2-42" stroke="${skin}" stroke-width="18" stroke-linecap="round"/></g>
+  <path d="M-58-16C-52-34-34-38-20-36H-4V34H-22C-40 34-54 28-58 16Z" fill="${skin}"/>
+  <g id="${id}-fingers">${[[-26, 24], [-9, 29], [8, 26], [24, 17]].map(([y, x]) => `<path d="M-16 ${y}H${x}" stroke="${skin}" stroke-width="17" stroke-linecap="round"/>`).join("")}${[-17.5, -0.5, 16].map((y) => `<path d="M-10 ${y}H22" stroke="${shade}" stroke-width="2.5" stroke-linecap="round"/>`).join("")}</g></g>`;
+
+const HOST = ["#b5764a", "#8f5732", C.pine, C.deep, C.turq, "#fff"], GUEST = ["#d79f70", "#b27a4c", "#fff", "#dbe4ea", C.cobalt, C.saffron];
+const wisps = (id) => `<g id="${id}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path/><path/><path/></g>`;
+const shadow = (id) => `<ellipse id="${id}" fill="#6d1029" opacity=".45"/>`;
 
 export const stage = () => `<svg id="film" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-  <defs><clipPath id="frame"><rect id="frame-rect" width="${W}" height="${H}"/></clipPath>
-    <clipPath id="strip"><rect x="250" y="522" width="340" height="26" rx="6"/></clipPath></defs>
-  <rect width="${W}" height="${H}" fill="${C.cobalt}"/>
-  <g id="timeline"><rect x="60" y="452" width="680" height="116" rx="14" fill="${C.night}"/>
-    ${clip(78, 466, 190, C.saffron)}${clip(276, 466, 150, C.coral)}${clip(434, 466, 286, C.saffron)}
-    ${clip(120, 494, 230, C.turq)}${clip(400, 494, 210, C.turq)}
-    <g class="clip" data-x="250"><g clip-path="url(#strip)">${put(ikat(340, 26, [C.white, C.crimson, C.saffron, C.white], C.crimson, 34, 52), 250, 522, 340, 26)}</g></g>
-    <g id="head"><path d="M0 462V558" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M-9 452H9V462L0 471L-9 462Z" fill="#fff"/></g></g>
-  <g id="shot"><g clip-path="url(#frame)">
-    <rect width="${W}" height="${H}" fill="${C.saffron}"/><circle id="sun" cx="400" cy="0" r="196" fill="#ffd67c"/>
-    <g id="cloth">${put(ikat(W, 260, [C.white, C.crimson, C.saffron, C.white], C.crimson, 100, 190), 0, 372, W, 260)}</g>
-    <g id="s1">${steam("steam1")}</g><g id="s2">${steam("steam2")}</g>
-    <g id="heart" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path id="h1" pathLength="1" d="M400 128C352 96 340 72 348 50C358 24 390 28 400 54"/><path id="h2" pathLength="1" d="M400 128C448 96 460 72 452 50C442 24 410 28 400 54"/></g>
-    <g id="bread">${put(bread(), -65, -65, 130, 130)}</g>
-    <path id="pour" fill="none" stroke="${C.tea}" stroke-width="9" stroke-linecap="round"/>
-    <g id="pot">${put(teapot(), 0, 0, 392, 290)}</g>
-    <g id="cup1">${cup("cup1", C.cobalt, C.night)}</g><g id="cup2">${cup("cup2", C.turq, "#0e6a64")}</g>
-    ${bird}
-  </g></g>
-  <path id="wipe" fill="${C.pine}"/>${mark}<rect id="reset" width="${W}" height="0" fill="${C.saffron}"/></svg>`;
+  <defs><clipPath id="laid"><rect id="laid-rect" x="-60" y="380" height="340"/></clipPath>
+    ${["a", "b", "c"].map((k) => `<clipPath id="cut-${k}"><path id="cut-${k}-path"/></clipPath>`).join("")}
+    <g id="scene"><rect width="${W}" height="${H}" fill="${C.pine}"/>
+      <circle id="glow1" fill="${C.coral}"/><circle id="glow2" fill="${C.saffron}"/><circle id="sun" cx="500" r="205" fill="#ffd67c"/>
+      <g id="cam">
+        <g clip-path="url(#laid)">${put(ikat(920, 340, [C.white, C.crimson, C.saffron, C.white], C.crimson, 100, 190), -60, 384, 920, 340)}<rect x="-60" y="380" width="920" height="11" fill="#fff"/><path d="M-60 393H860" stroke="${C.night}" stroke-width="4"/></g>
+        <g id="roll"><rect x="-27" y="376" width="54" height="340" rx="10" fill="#9c1c3a"/><rect x="-27" y="376" width="20" height="340" rx="10" fill="${C.crimson}"/><ellipse cy="380" rx="27" ry="9" fill="#f6dfe3"/><path d="M-14 380A14 4.500 0 1 1 6 382.500A7 2.500 0 1 1 0 379" fill="none" stroke="${C.crimson}" stroke-width="3"/></g>
+        ${shadow("pot-s")}${shadow("b1-s")}${shadow("b2-s")}${shadow("bread-s")}
+        <g id="host1">${arm("h1", ...HOST)}</g>
+        <g id="pot">${put(teapot(), -150, -150, 320, 236)}</g>
+        ${hand("h1", ...HOST)}
+        ${wisps("w1")}${wisps("w2")}
+        ${arm("h2", ...HOST)}${arm("g", ...GUEST)}
+        ${cup("b1", C.turq, "#0e6a64")}${cup("b2", C.cobalt, C.night)}
+        <path id="pour" fill="none" stroke="${C.tea}" stroke-linecap="round"/><g id="drops" fill="${C.tea}">${"<circle/>".repeat(5)}</g>
+        ${hand("h2", ...HOST)}<g id="g-low">${hand("g", ...GUEST)}</g>
+        <g id="loaf">${put(bread(), -60, -60, 120, 120)}</g>
+        ${arm("k", ...GUEST)}${hand("k", ...GUEST)}
+        <g id="ticks" stroke="#fff" stroke-width="7" stroke-linecap="round">${"<path/>".repeat(5)}</g>
+      </g></g></defs>
+  <rect width="${W}" height="${H}" fill="${C.pine}"/>
+  <use id="whole" href="#scene"/>
+  <g id="mark">${[["a", "#fff"], ["b", "#fff"], ["c", C.coral]].map(([k, f]) => `<g id="part-${k}"><g clip-path="url(#cut-${k})"><use id="view-${k}" href="#scene"/><rect id="fill-${k}" fill="${f}"/></g></g>`).join("")}</g></svg>`;
 
 /** Runs in the browser. Everything is a function of the time only, so any frame can be drawn alone. */
 export function seek(t) {
@@ -46,8 +56,8 @@ export function seek(t) {
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const p = (a, b) => clamp((t - a) / (b - a));
   const io = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
-  const out = (x) => 1 - (1 - x) ** 4;
-  const back = (x) => 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2;
+  const soft = (x) => x * x * (3 - 2 * x);
+  const out = (x) => 1 - (1 - x) ** 3;
   const mix = (a, b, k) => a + (b - a) * k;
   /** A value that moves between keys: [[time, value], ...]. */
   const keys = (list, ease = io) => {
@@ -56,74 +66,128 @@ export function seek(t) {
     return v;
   };
   const set = (id, a) => Object.entries(a).forEach(([k, v]) => $(id).setAttribute(k, v));
+  const show = (id, on) => set(id, { display: on ? "inline" : "none" });
+  const turn = (x, y, deg) => { const r = (deg * Math.PI) / 180; return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
 
-  set("cloth", { transform: `translate(0 ${mix(240, 0, back(p(0.15, 1.05)))})` });
-  set("sun", { cy: mix(620, 330, out(p(0.35, 1.9))) });
+  /** Puts a hand at a point and joins it to an elbow outside the picture. `side` is 1 from the left, -1 from the right. */
+  const reach = (id, x, y, ex, ey, tilt, side, open) => {
+    set(`${id}-hand`, { transform: `translate(${x} ${y}) rotate(${tilt}) scale(${side} 1)` });
+    set(`${id}-fingers`, { transform: `translate(-14 0) scale(${1 + 0.3 * open} 1) translate(14 0)` });
+    set(`${id}-thumb`, { transform: `rotate(${-26 * open} -32 -20)` });
+    const [wx, wy] = turn(-46 * side, 0, tilt), a = (Math.atan2(y + wy - ey, x + wx - ex) * 180) / Math.PI;
+    set(`${id}-arm`, { transform: `translate(${x + wx} ${y + wy}) rotate(${a})${side < 0 ? " scale(1 -1)" : ""}` });
+  };
 
-  // The teapot drops in, pours twice and settles in the middle. It squashes a little on both landings.
-  const drop = 0.95, land = 1.5, X = keys([[7.0, 86], [7.8, 196]]);
-  let y = t < land ? mix(-330, 146, p(drop, land) ** 2) : 146;
-  y -= keys([[2.3, 0], [2.95, 104], [6.65, 104], [7.2, 86], [7.8, 0]]);
-  const tilt = keys([[2.45, 0], [3.0, 34], [3.95, 34], [4.35, 6], [4.95, 6], [5.4, 34], [6.3, 34], [6.8, 0]]);
-  const sq = (at) => (t > at ? Math.exp(-(t - at) * 7) * Math.cos((t - at) * 19) * 0.11 : 0);
-  const q = sq(land) + sq(7.8) * 0.7;
-  set("pot", { transform: `translate(${X} ${y}) translate(184 284) scale(${1 + q} ${1 - q}) translate(-184 -284) rotate(${tilt} 184 172)` });
+  // Morning: the light grows out of the sun until it fills the room.
+  const sunY = mix(840, 292, out(p(0.05, 1.5)));
+  set("glow1", { cx: 500, cy: sunY, r: 1000 * soft(p(0.1, 1.25)) });
+  set("glow2", { cx: 500, cy: sunY, r: 1000 * soft(p(0.3, 1.55)) });
+  set("sun", { cy: sunY });
 
-  // Bowls. The first is filled and goes right; the second passes under the teapot, is filled and goes back left.
-  const c1 = keys([[1.55, 840], [2.2, 392], [4.1, 392], [4.75, 590]], out), c2 = keys([[4.25, -200], [5.05, 392], [6.4, 392], [7.05, 38]]);
-  set("cup1", { transform: `translate(${c1} 322)` });
-  set("cup2", { transform: `translate(${c2} 322)` });
-  const fill = (id, a, b) => { const k = p(a, b); set(`${id}-tea`, { rx: 63 * (0.35 + 0.65 * k), ry: 9.5 * (0.35 + 0.65 * k), opacity: k > 0 ? 1 : 0 }); };
-  fill("cup1", 3.1, 4.0);
-  fill("cup2", 5.5, 6.35);
+  // The cloth is rolled out across the table.
+  const laid = mix(-60, 880, io(p(0.7, 1.9)));
+  set("laid-rect", { width: Math.max(0, laid + 60) });
+  set("roll", { transform: `translate(${laid} 0)`, opacity: laid > -59 && laid < 879 ? 1 : 0 });
 
-  // Tea: a line from the spout to the bowl that grows down, then lets go from the top.
-  const a = (tilt * Math.PI) / 180, sx = 299 * 1.225 - 184, sy = 79 * 1.225 - 172;
-  const tip = [X + 184 + sx * Math.cos(a) - sy * Math.sin(a), y + 172 + sx * Math.sin(a) + sy * Math.cos(a)];
-  const pour = (from, to) => (t > from && t < to + 0.18 ? [p(to, to + 0.18), p(from, from + 0.18)] : null);
-  const run = pour(3.0, 3.92) || pour(5.4, 6.27);
-  if (run) {
-    const end = [tip[0] + 14, 346], at = (k) => [mix(tip[0], end[0], Math.sqrt(k)), mix(tip[1], end[1], k)];
-    const [s, m, e] = [at(run[0]), at((run[0] + run[1]) / 2), at(run[1])];
-    set("pour", { d: `M${s}Q${m} ${e}`, opacity: 1 });
+  // The camera leans in for the tea and again when the bowls meet.
+  const zoom = keys([[3.6, 1], [4.7, 1.1], [5.4, 1.1], [6.9, 1], [8.1, 1], [9.2, 1.14]], soft), fx = keys([[3.6, 540], [5, 540], [5.6, 420], [8, 500]], soft);
+  set("cam", { transform: `translate(${fx} 330) scale(${zoom}) translate(${-fx} -330)` });
+
+  // Bowls: set down by their owners, raised again, and they meet in the middle.
+  const meet = 9.1, B1 = [412, 470], B2 = [606, 470];
+  const knock = t > meet ? Math.exp(-(t - meet) * 6) * Math.sin((t - meet) * 24) : 0;
+  const lift = (from, home, to, enter) => {
+    const a = out(p(enter, enter + 0.95)), b = io(p(8.0, meet));
+    return [mix(from[0], home[0], a) + (to[0] - home[0]) * b * b, mix(from[1], home[1], a) - Math.sin(a * Math.PI) * 26 + (to[1] - home[1]) * out(b), b];
+  };
+  const bob = Math.sin((t - meet) * 1.7) * 3 * p(meet, meet + 0.8);
+  const one = lift([150, 760], B1, [431, 318], 1.75), two = lift([900, 760], B2, [587, 318], 1.95);
+  const lean = 9 * io(p(8.5, meet));
+  one[0] -= knock * 9; two[0] += knock * 9; one[1] += bob; two[1] += bob;
+  const tilt1 = lean - knock * 5, tilt2 = -lean + knock * 5;
+  set("b1", { transform: `translate(${one[0]} ${one[1]}) rotate(${tilt1})` });
+  set("b2", { transform: `translate(${two[0]} ${two[1]}) rotate(${tilt2})` });
+  const under = (id, x, y, floor, w) => { const h = clamp((floor - y) / 170); set(id, { cx: x, cy: floor - 1, rx: Math.max(0, w * (1 - 0.45 * h)), ry: 9 * (1 - 0.4 * h), opacity: 0.45 * (1 - 0.6 * h) * (y > floor + 4 ? 0 : 1) }); };
+  under("b1-s", one[0], one[1], 470, 50);
+  under("b2-s", two[0], two[1], 470, 50);
+
+  // Hands on the bowls. After setting one down a hand opens, leaves, and comes back later for the tea.
+  const grip = (id, b, tilt, side, a, away) => {
+    const put = a + 0.95, go = keys([[put + 0.12, 0], [put + 0.75, 1], [7.35, 1], [7.92, 0]], soft), open = Math.max(p(put, put + 0.15) * (1 - p(7.8, 8.0)), 0);
+    const [hx, hy] = turn(-72 * side, -42, tilt), x = b[0] + hx + away[0] * go, y = b[1] + hy + away[1] * go;
+    reach(id, x, y, x - side * 210 + side * 20, y + 330, tilt + side * -14, side, open);
+  };
+  grip("h2", one, tilt1, 1, 1.75, [-330, 330]);
+  grip("g", two, tilt2, -1, 1.95, [330, 330]);
+
+  // The host pours for the guest first, then for themselves, and puts the teapot down.
+  const X = keys([[2.75, -330], [3.75, 424], [4.95, 424], [5.45, 230], [6.35, 230], [7.0, 165]]), Y = keys([[2.75, 300], [3.75, 268], [4.95, 268], [5.2, 250], [5.45, 268], [6.35, 268], [7.0, 372]]);
+  const tilt = keys([[3.55, -4], [4.1, 36], [4.85, 36], [5.15, 12], [5.3, 12], [5.6, 36], [6.2, 36], [6.65, 0]]), sit = t > 7 ? Math.exp(-(t - 7) * 9) * Math.cos((t - 7) * 20) * 0.035 : 0;
+  set("pot", { transform: `translate(${X} ${Y}) rotate(${tilt}) translate(0 80) scale(${1 + sit} ${1 - sit}) translate(0 -80)` });
+  under("pot-s", X, Y + 80, 452, 66);
+  $("pot-s").setAttribute("opacity", 0.45 * clamp((X + 200) / 300) * (0.3 + 0.7 * p(6.5, 7)));
+  const off = soft(p(7.08, 7.5)), [gx, gy] = turn(-122, -12, tilt), px = X + gx - 260 * off, py = Y + gy + 60 * off;
+  reach("h1", px, py, px - 330, py + 230, tilt * 0.75 - 6, 1, p(7.0, 7.15));
+
+  // Tea: a stream from the spout that thins as it falls, rings where it lands, a last few drops.
+  const [sx, sy] = turn(150, -72, tilt), tip = [X + sx - 2, Y + sy + 3];
+  const fill = (id, a, b) => { const k = out(p(a, b)); set(`${id}-tea`, { rx: 63 * (0.4 + 0.6 * k), ry: 9.5 * (0.4 + 0.6 * k), cy: mix(23, 20, k), opacity: k > 0 ? 1 : 0 }); const on = t > a && t < b + 0.35, r = ((t - a) * 2.6) % 1; set(`${id}-ring`, { rx: 10 + 44 * r, ry: 1.5 + 6.6 * r, opacity: on ? 0.9 * (1 - r) : 0 }); };
+  fill("b1", 5.72, 6.42);
+  fill("b2", 4.22, 5.05);
+  const run = t < 5.3 ? [4.05, 4.88, 600] : [5.55, 6.24, 406], land = 396;
+  if (t > run[0] && t < run[1] + 0.2) {
+    const s = p(run[1], run[1] + 0.2) ** 1.5, e = p(run[0], run[0] + 0.18) ** 1.5, pts = [];
+    for (let i = 0; i <= 14; i++) { const k = mix(s, e, i / 14); pts.push(`${mix(tip[0], run[2], Math.sqrt(k)) + Math.sin(t * 30 + k * 9) * 0.8 * k} ${mix(tip[1], land, k)}`); }
+    set("pour", { d: `M${pts.join("L")}`, "stroke-width": 9 - 2 * p(run[1] - 0.15, run[1] + 0.2), opacity: e > s ? 1 : 0 });
   } else set("pour", { opacity: 0 });
 
-  // Steam, and then the two trails meet as a heart.
-  const steam = (g, id, x, from) => {
-    const k = p(from, from + 0.8) * (1 - p(7.95, 8.5));
-    set(g, { transform: `translate(${x + 74} ${312 - ((t - from) % 40) * 1.5})`, opacity: 0.85 * k });
-    $(id).childNodes.forEach((n, i) => n.setAttribute("transform", `scale(${1 + 0.35 * Math.sin(t * 2.6 + i * 1.7)} 1)`));
+  // Steam rises from a bowl from the moment it is filled, and follows it.
+  const steam = (id, b, from) => {
+    const on = p(from, from + 0.9);
+    $(id).childNodes.forEach((n, i) => {
+      const x0 = b[0] + (i - 1) * 27, y0 = b[1] - 104, len = (i === 1 ? 74 : 54) * on, d = [];
+      for (let j = 0; j <= 12; j++) { const k = j / 12; d.push(`${(x0 + Math.sin(k * 5.2 - t * 3.4 + i * 1.3) * 8 * on * k ** 0.6).toFixed(1)} ${(y0 - k * len).toFixed(1)}`); }
+      n.setAttribute("d", `M${d.join("L")}`); n.setAttribute("opacity", (0.75 * on * (0.75 + 0.25 * Math.sin(t * 2.2 + i * 2))).toFixed(2));
+    });
+    show(id, on > 0);
   };
-  steam("s1", "steam1", c1, 4.0);
-  steam("s2", "steam2", c2, 6.4);
-  const h = io(p(8.0, 9.0)), beat = 1 + 0.07 * Math.max(0, Math.sin((t - 9.0) * 7)) * (t > 9 ? 1 : 0);
-  ["h1", "h2"].forEach((id) => set(id, { "stroke-dasharray": `${h} 2`, opacity: h > 0.01 ? 1 : 0 }));
-  set("heart", { transform: `translate(400 84) scale(${beat}) translate(-400 -84)` });
+  steam("w2", two, 5.0);
+  steam("w1", one, 6.4);
 
-  // Flatbread rolls in along the front of the cloth.
-  const b = out(p(7.0, 8.3));
-  set("bread", { transform: `translate(${mix(900, 486, b)} 512) rotate(${mix(520, 0, b)})` });
+  // The guest answers with bread and lays it between the bowls.
+  const br = out(p(5.95, 6.85)), bx = mix(900, 509, br), by = mix(640, 524, br) - Math.sin(br * Math.PI) * 14, back = soft(p(6.95, 7.4));
+  set("loaf", { transform: `translate(${bx} ${by}) rotate(${mix(40, 0, br)})` });
+  set("bread-s", { cx: bx + 3, cy: by + 7, rx: 61, ry: 60, opacity: 0.35 });
+  reach("k", bx + 62 + 330 * back, by + 8 + 150 * back, bx + 420 + 330 * back, by + 250 + 150 * back, 14, -1, p(6.85, 7.0));
 
-  // A small bird comes to sit on the spout and looks around.
-  const f = p(7.9, 8.9), fly = io(f), hop = t > 9.4 && t < 9.7 ? Math.sin(((t - 9.4) / 0.3) * Math.PI) * 14 : 0;
-  set("bird", { transform: `translate(${mix(900, 566, fly)} ${mix(40, 202, fly) - Math.sin(f * Math.PI) * 60 - hop}) scale(-1.25 1.25) rotate(${t > 9 ? 5 * Math.sin((t - 9) * 5) : 0})`, opacity: f > 0 ? 1 : 0 });
-  set("wing", { transform: f < 1 || hop ? `rotate(${40 * Math.sin(t * 42)} 6 -4)` : "" });
-  set("legs", { opacity: f > 0.9 ? 1 : 0 });
+  // The bowls touch: a short flash, and a few drops jump out of the tea.
+  const k = p(meet, meet + 0.42);
+  $("ticks").childNodes.forEach((n, i) => { const a = ((-90 + (i - 2) * 27) * Math.PI) / 180, r1 = 26 + 46 * out(k), r0 = 26 + 46 * out(k) ** 2; n.setAttribute("d", `M${509 + r0 * Math.cos(a)} ${222 + r0 * Math.sin(a)}L${509 + r1 * Math.cos(a)} ${222 + r1 * Math.sin(a)}`); });
+  set("ticks", { "stroke-width": 8 * (1 - k ** 3) });
+  show("ticks", k > 0 && k < 1);
+  const d = t - meet;
+  $("drops").childNodes.forEach((n, i) => { n.setAttribute("cx", 509 + (i - 2) * (16 + 62 * d)); n.setAttribute("cy", 232 - (250 + ((i * 53) % 90)) * d + 620 * d * d); n.setAttribute("r", 4.5 + (i % 3)); });
+  show("drops", d > 0 && d < 0.62);
 
-  // Step back: the scene is a shot in an editor.
-  const z = io(p(10.0, 10.9)), k = mix(1, 0.655, z);
-  set("shot", { transform: `translate(${mix(0, (800 - 800 * k) / 2, z)} ${mix(0, 32, z)}) scale(${k})` });
-  set("frame-rect", { rx: 26 * z });
-  set("timeline", { transform: `translate(0 ${mix(190, 0, back(p(10.35, 11.05)))})` });
-  document.querySelectorAll(".clip").forEach((n, i) => { const e = back(p(10.7 + i * 0.07, 11.15 + i * 0.07)); n.setAttribute("transform", `translate(${+n.dataset.x} 0) scale(${Math.max(0.001, e)} 1) translate(${-n.dataset.x} 0)`); });
-  set("head", { transform: `translate(${mix(84, 700, p(11.1, 12.9))} 0)` });
-
-  // Pine sweeps in with the round corner of the logo, the mark is put together, saffron rises and it begins again.
-  const w = io(p(12.5, 13.1)), r = 260 * (1 - w);
-  set("wipe", { d: `M${800 - 800 * w} 600V${r}A${r} ${r} 0 0 1 ${800 - 800 * w + r} 0H1100V600Z`, opacity: w > 0 ? 1 : 0 });
-  const parts = $("mark").children, from = [[0, 16], [18, 0], [14, 12]];
-  set("mark", { transform: "translate(316 216) scale(3.5)", opacity: t > 12.9 ? 1 : 0 });
-  from.forEach(([dx, dy], i) => { const e = out(p(12.95 + i * 0.16, 13.55 + i * 0.16)); parts[i].setAttribute("transform", `translate(${dx * (1 - e)} ${dy * (1 - e)})`); parts[i].setAttribute("opacity", e); });
-  const up = io(p(14.45, 14.98)) * 600;
-  set("reset", { y: 600 - up, height: up });
+  // One shot becomes three formats. They stand exactly where the three parts of the logo stand.
+  const z = io(p(10.3, 11.4)), split = z > 0;
+  show("whole", !split); show("mark", split);
+  if (!split) return;
+  const small = 1 - 0.56 * io(p(12.65, 13.35)), exit = p(14.45, 14.95) ** 2;
+  set("mark", { transform: `translate(400 300) scale(${small}) translate(-400 -300)` });
+  const parts = {
+    a: { from: [0, 0, 262, 600], to: [184, 84, 144, 432], focus: [509, 330], zoom: 0.76, tl: 144, br: 0, fill: 12.05, go: [0, 1500] },
+    b: { from: [262, 0, 538, 330], to: [364, 84, 252, 144], focus: [505, 345], zoom: 0.42, tl: 0, br: 144, fill: 12.2, go: [1500, 0] },
+    c: { from: [262, 330, 538, 270], to: [364, 264, 180, 126], focus: [170, 372], zoom: 0.58, tl: 0, br: 126, fill: 12.35, go: [0, 1500] },
+  };
+  Object.entries(parts).forEach(([id, q]) => {
+    const [x, y, w, h] = q.from.map((v, i) => mix(v, q.to[i], z)), tl = q.tl * z, r = q.br * z;
+    set(`cut-${id}-path`, { d: `M${x} ${y + tl}A${tl} ${tl} 0 0 1 ${x + tl} ${y}H${x + w}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x}Z` });
+    const cx = q.from[0] + q.from[2] / 2, cy = q.from[1] + q.from[3] / 2, s = mix(1, q.zoom * (1 + 0.05 * p(11.2, 12.8)), z);
+    set(`view-${id}`, { transform: `translate(${x + w / 2} ${y + h / 2}) scale(${s}) translate(${-mix(cx, q.focus[0], z)} ${-mix(cy, q.focus[1], z)})` });
+    const f = io(p(q.fill, q.fill + 0.6)) * (h + 4);
+    set(`fill-${id}`, { x: x - 2, y: y + h + 2 - f, width: w + 4, height: f });
+    show(`view-${id}`, t < q.fill + 0.6); // no picture left behind the edges of the logo
+    set(`part-${id}`, { transform: `translate(${q.go[0] * exit} ${q.go[1] * exit})` });
+  });
 }

@@ -21,8 +21,8 @@ export const mainNav = (t: Pick<Dict, "nav">) =>
     { href: "/about", label: t.nav.about },
   ] as { href: string; label: string; mega?: boolean }[];
 
-/** The short film about a tea table. It has no words, so one file serves both languages. Made by scripts/build-film.mjs. */
-export const film = { src: "/video/tea-table.mp4", still: "/video/tea-table.webp", stillAt: 9.2 };
+/** The short film about tea for two. It has no words, so one file serves both languages. Made by scripts/build-film.mjs. */
+export const film = { src: "/video/tea-for-two.mp4", still: "/video/tea-for-two.webp" };
 
 /** Artwork is drawn once per language because the pictures contain text. Made by scripts/artwork. */
 export const art = (lang: Locale, name: string) => `/images/art/${name}-${lang}.webp`;

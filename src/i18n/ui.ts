@@ -50,7 +50,7 @@ const ru = {
   },
   common: {
     viewLive: "Открыть работающую версию",
-    film: "Ролик: чайник разливает чай в две пиалы, пар складывается в сердце, на носик садится птица",
+    film: "Ролик: хозяин наливает чай гостю, гость кладёт на стол лепёшку, они поднимают пиалы, и кадр превращается в логотип Famifex",
     filmPlay: "Включить ролик",
     filmPause: "Остановить ролик",
     pictureNote: "Реклама, письма и схемы на картинках нарисованы для примера: чайная лавка вымышленная. Снимки Nexium и Anoosh настоящие.",
@@ -190,7 +190,7 @@ const en: Dict = {
   },
   common: {
     viewLive: "Open the live version",
-    film: "Film: a teapot fills two bowls, the steam turns into a heart and a bird lands on the spout",
+    film: "Film: a host pours tea for a guest, the guest brings bread, they raise their bowls and the picture turns into the Famifex logo",
     filmPlay: "Play the film",
     filmPause: "Pause the film",
     pictureNote: "The ads, emails and diagrams in the pictures are drawn as examples, and the tea shop is made up. The Nexium and Anoosh screenshots are real.",

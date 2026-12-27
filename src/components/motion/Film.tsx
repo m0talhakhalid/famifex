@@ -5,13 +5,12 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * A short silent film that loops while it is on screen.
- * The still picture is what the server renders. The file is fetched only when the film comes into view, and
+ * The still picture is what the server renders, and the film fades in over it from its first second. The file is fetched only when the film comes into view, and
  * it does not start by itself with reduced motion or data saving on. The button always starts and stops it.
  */
 export function Film({
   src,
   still,
-  stillAt,
   label,
   play,
   pause,
@@ -21,8 +20,6 @@ export function Film({
 }: {
   src: string;
   still: string;
-  /** Second of the film the still was taken from. It starts there, so the picture simply begins to move. */
-  stillAt: number;
   label: string;
   play: string;
   pause: string;
@@ -38,7 +35,6 @@ export function Film({
   const start = () => {
     const v = ref.current!;
     v.muted = true;
-    if (!v.currentTime) v.currentTime = stillAt;
     v.play().catch(() => {});
   };
 
@@ -73,7 +69,7 @@ export function Film({
         onPlay={() => setPlaying(true)}
         onPlaying={() => setStarted(true)}
         onPause={() => setPlaying(false)}
-        className={`absolute inset-0 h-full w-full object-cover ${started ? "" : "opacity-0"}`}
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${started ? "" : "opacity-0"}`}
       />
       <button
         type="button"

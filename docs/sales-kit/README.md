@@ -2,7 +2,7 @@
 
 > These texts were written for the earlier version of the site and list the older services. The current services are in `src/content/data.en.ts` and `data.ru.ts`; check a text against them before sending it. The AI motion graphics and video texts were added in December 2026 and match the current site.
 
-Copy-ready text for winning work on Upwork, on Fiverr and through direct outreach. Every fact about the company and its work comes from Business_Capabilities.pdf and src/content/data.ts, except the short film, which is in this repository (public/video/tea-table.mp4). Nothing here claims clients, reviews, ratings, earnings, job counts or years in business.
+Copy-ready text for winning work on Upwork, on Fiverr and through direct outreach. Every fact about the company and its work comes from Business_Capabilities.pdf and src/content/data.ts, except the short film, which is in this repository (public/video/tea-for-two.mp4). Nothing here claims clients, reviews, ratings, earnings, job counts or years in business.
 
 ## Files
 
@@ -42,7 +42,7 @@ Copy-ready text for winning work on Upwork, on Fiverr and through direct outreac
 Also check before publishing:
 
 - In upwork-agency-profile.md section 6.4, replace the "Facebook Ads Manager" skill with the ad platforms the company actually used (the PDF says only "paid social ads platforms").
-- Video samples: upload the file public/video/tea-table.mp4 itself as the sample. It shows only the drawing and the Famifex logo, no contact details. Do not link the website page it plays on, because that page shows contact details. It is the only sample so far, made for our own website, so never present it as client work. Add client videos when you have permission to show them.
+- Video samples: upload the file public/video/tea-for-two.mp4 itself as the sample. It shows only the drawing and the Famifex logo, no contact details. Do not link the website page it plays on, because that page shows contact details. It is the only sample so far, made for our own website, so never present it as client work. Add client videos when you have permission to show them.
 - The five profile variants in section 6 of upwork-agency-profile.md: Upwork retired specialised profiles on 28 May 2026. Use the variants as the main profile of the account that bids for that kind of work, as an alternative agency overview, or as source text for proposals.
 
 ## Owner-approved commitments

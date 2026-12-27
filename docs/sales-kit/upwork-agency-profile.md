@@ -50,7 +50,7 @@ SELECTED WORK
 - Agentic Wikipedia Generator: GraphRAG and multi-agent writing with 83.3% fact verification.
 - Online Boutique on AWS EKS: 11 microservices deployed with Terraform, ArgoCD and monitoring.
 - Business automations: overdue-invoice emails from an AR aging report (Apps Script), licence-key fulfilment with Excel export (Python), customer segmentation into journey stages (n8n).
-- Tea table film: a 15-second animated loop, drawn and animated by Famifex for its own website.
+- Tea for two film: a 15-second animated loop, drawn and animated by Famifex for its own website.
 - Commercial work: paid B2B campaigns for Moscow-based companies and renewals management for US and Canadian accounts.
 
 HOW WE WORK
@@ -222,18 +222,18 @@ Two automations for an order-to-cash process. A Google Apps Script reads an AR a
 - Skills: Google Apps Script, Python, Automation, Google Sheets, Workflow Automation
 - Links: no public link. [IMAGE: screenshot of the sheet or script with client data removed]
 
-### 5.9 Tea table film
+### 5.9 Tea for two film
 
 - Title: Animated Brand Film: 15-Second Loop for a Website
 - Role: Script, illustration and animation
 - Description:
 
 ```
-A 15-second animated film made by Famifex for its own website. A teapot fills two bowls, a heart appears above them, a small bird lands on the spout, and the scene ends on the company logo. The film has no words or sound, so one file serves both language versions of the site, and it loops. It uses the same drawings and colours as the pictures around it. Relevant if you want a short film that matches your brand and works in several countries.
+A 15-second animated film made by Famifex for its own website. A host pours tea for a guest, the guest brings bread, and they raise their bowls. The shot then splits into three formats that become the company logo. The film has no words or sound, so one file serves both language versions of the site, and it loops. It uses the same drawings and colours as the pictures around it. Relevant if you want a short film that matches your brand and works in several countries.
 ```
 
 - Skills: Motion Graphics, Animation, Video Editing, Illustration, Storyboarding
-- Links: none. Upload the film file public/video/tea-table.mp4 and use public/video/tea-table.webp as the cover image.
+- Links: none. Upload the film file public/video/tea-for-two.mp4 and use public/video/tea-for-two.webp as the cover image.
 
 ### Reserve items
 

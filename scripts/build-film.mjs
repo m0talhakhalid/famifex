@@ -5,7 +5,7 @@
  *     node scripts/build-film.mjs                      (the film and its still picture)
  *     node scripts/build-film.mjs --sheet sheet.png    (a contact sheet only, to check the drawing)
  *
- * Output: public/video/tea-table.mp4 (no sound, loops) and public/video/tea-table.webp.
+ * Output: public/video/tea-for-two.mp4 (no sound, loops) and public/video/tea-for-two.webp.
  * The drawing is in scripts/artwork/film.mjs. Needs Playwright with Chromium, ffmpeg and Python with Pillow.
  */
 import { createRequire } from "node:module";
@@ -18,7 +18,7 @@ import { DURATION, H, W, seek, stage } from "./artwork/film.mjs";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public/video");
-const FPS = 30, STILL = 9.2, PAGES = 4;
+const FPS = 30, STILL = 9.9, PAGES = 4;
 const sheet = process.argv[2] === "--sheet" ? process.argv[3] : "";
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -41,8 +41,8 @@ if (sheet) {
   await wall.screenshot({ path: sheet, fullPage: true });
 } else {
   const pages = await Promise.all(Array.from({ length: PAGES }, () => open(1.5)));
-  const mp4 = path.join(OUT, "tea-table.mp4");
-  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", FPS, "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", "25", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", "-an", mp4], { stdio: ["pipe", "inherit", "inherit"] });
+  const mp4 = path.join(OUT, "tea-for-two.mp4");
+  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", FPS, "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", "24", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", "-an", mp4], { stdio: ["pipe", "inherit", "inherit"] });
   const total = DURATION * FPS;
   for (let i = 0; i < total; i += PAGES) {
     const batch = await Promise.all(pages.map((p, j) => (i + j < total ? shot(p, (i + j) / FPS, "jpeg") : null)));
@@ -53,8 +53,8 @@ if (sheet) {
   if (code) throw new Error("ffmpeg failed");
   const png = path.join(OUT, "still.png");
   fs.writeFileSync(png, await shot(pages[0], STILL));
-  execFileSync("python3", ["-I", "-c", "import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert('RGB').save(sys.argv[2],'WEBP',quality=88,method=6)", png, path.join(OUT, "tea-table.webp")]);
+  execFileSync("python3", ["-I", "-c", "import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert('RGB').save(sys.argv[2],'WEBP',quality=88,method=6)", png, path.join(OUT, "tea-for-two.webp")]);
   fs.rmSync(png);
-  console.log(`tea-table.mp4 ${Math.round(fs.statSync(mp4).size / 1024)} KB`);
+  console.log(`tea-for-two.mp4 ${Math.round(fs.statSync(mp4).size / 1024)} KB`);
 }
 await browser.close();
