@@ -19,7 +19,7 @@ export const serviceMeta = {
   "digital-marketing": { art: "ads", cases: ["b2b-campaigns", "creatives-by-country", "website-design"] },
   "sales-operations": { art: "email", cases: ["outreach-funnel", "customer-segmentation", "payment-reminders"] },
   "motion-video": { art: "video", film: true, cases: ["creatives-by-country", "website-design", "b2b-campaigns"] },
-  "ai-automation": { art: "automation", cases: ["document-assistant", "customer-segmentation", "nexium-resume-tailor"] },
+  "ai-automation": { art: "ai-automation", cases: ["document-assistant", "customer-segmentation", "nexium-resume-tailor"] },
   "web-app-software": { art: "web", cases: ["anoosh-qms", "website-design", "nexium-resume-tailor"] },
 } as const satisfies Record<string, { art: string; film?: boolean; cases: string[] }>;
 export type ServiceSlug = keyof typeof serviceMeta;

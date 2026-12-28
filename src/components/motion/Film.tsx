@@ -51,7 +51,6 @@ export function Film({
     );
     io.observe(v);
     return () => io.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
