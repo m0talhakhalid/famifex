@@ -22,7 +22,7 @@ export const mainNav = (t: Pick<Dict, "nav">) =>
   ] as { href: string; label: string; mega?: boolean }[];
 
 /** The short film about tea for two. It has no words, so one file serves both languages. Made by scripts/build-film.mjs. */
-export const film = { src: "/video/tea-for-two.mp4", still: "/video/tea-for-two.webp" };
+export const film = { src: "/video/tea-for-two.mp4", still: "/video/tea-for-two.svg" };
 
-/** Artwork is drawn once per language because the pictures contain text. Made by scripts/artwork. */
-export const art = (lang: Locale, name: string) => `/images/art/${name}-${lang}.webp`;
+/** Artwork is drawn once per language because the pictures contain text. SVG, so it is sharp at any size. Made by scripts/build-artwork.mjs. */
+export const art = (lang: Locale, name: string) => `/images/art/${name}-${lang}.svg`;

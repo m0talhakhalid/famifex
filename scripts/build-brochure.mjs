@@ -84,13 +84,11 @@ async function ensureFonts() {
 
 /* ------------------------------------------------------------------ pictures */
 
-// Chrome stores WebP in a PDF without compression, so the pictures are turned into JPEG first.
+// Drawings are SVG and stay vectors in the PDF. Chrome stores WebP without compression, so screenshots are turned into JPEG first.
 function preparePictures(M) {
   const dir = path.join(CACHE, "pictures");
   fs.mkdirSync(dir, { recursive: true });
-  const names = new Set(["art/hero", "art/inquiry", ...Object.values(M.serviceMeta).map((s) => `art/${s.art}`)]);
-  for (const m of Object.values(M.caseMeta)) names.add(m.shot ? `work/${m.shot}` : `art/${m.art}`);
-  const files = [...names].flatMap((n) => (n.startsWith("art/") ? langs.map((l) => `${n}-${l}`) : [n]));
+  const files = [...new Set(Object.values(M.caseMeta).flatMap((m) => (m.shot ? [`work/${m.shot}`] : [])))];
   const key = (n) => n.replace("/", "-");
   const todo = files.filter((n) => {
     const out = path.join(dir, `${key(n)}.jpg`);
@@ -119,7 +117,7 @@ function preparePictures(M) {
     for (const m of dom.matchAll(/<pre data-name="([^"]+)">data:image\/jpeg;base64,([^<]+)<\/pre>/g)) fs.writeFileSync(path.join(dir, `${m[1]}.jpg`), Buffer.from(m[2], "base64"));
     for (const n of todo) if (!fs.existsSync(path.join(dir, `${key(n)}.jpg`))) throw new Error(`Picture conversion failed: ${n}`);
   }
-  return (n) => pathToFileURL(path.join(dir, `${key(n)}.jpg`)).href;
+  return (n) => (n.startsWith("art/") ? file(`images/${n}.svg`) : pathToFileURL(path.join(dir, `${key(n)}.jpg`)).href);
 }
 
 function runChrome(args, opts = {}) {

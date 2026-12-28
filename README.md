@@ -7,7 +7,7 @@ Website of Famifex, a company that provides marketing, video, AI and automation 
 - Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4
 - No animation library. The only scroll-triggered motion is the logo in "How we work", which assembles once (`src/components/motion/AssembleMark.tsx`)
 - Font: Onest, for both languages
-- Pictures: drawn for this site by `scripts/build-artwork.mjs`, once per language. The tea shop in them is made up. The two files in `public/images/work` are real screenshots, which the script places in a browser window
+- Pictures: drawn for this site by `scripts/build-artwork.mjs`, once per language, as SVG so they stay sharp at any size (`scripts/artwork/vector.mjs`). Only the link previews are PNG, because messengers do not show SVG. The tea shop in them is made up. The two files in `public/images/work` are real screenshots, which the script places in a browser window
 - Palette: pine green, white, a light green tint and coral, tokens in `src/app/globals.css`. Text on coral is always dark; coral itself is not used as text on light backgrounds
 
 ## Develop
