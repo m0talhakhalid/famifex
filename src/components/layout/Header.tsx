@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { Arrow } from "@/components/ui/Button";
 import { ChannelButtons } from "@/components/ui/Channels";
+import { useInquiryHref } from "@/components/layout/useInquiryHref";
 import { mainNav, serviceGroups } from "@/content/nav";
 import { localeNames, locales, lp, switchLocalePath, type Locale } from "@/i18n/config";
 import type { ClientDict as Dict } from "@/i18n/ui";
@@ -53,6 +54,7 @@ export function Header({
   phone: string;
 }) {
   const pathname = usePathname();
+  const inquiry = useInquiryHref(lang);
   const [mega, setMega] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
@@ -213,7 +215,7 @@ export function Header({
           <div className="flex items-center gap-2 sm:gap-3" onMouseEnter={closeMegaSoon}>
             <LangToggle lang={lang} pathname={pathname} t={t} />
             <Link
-              href={lp(lang, "/inquiry")}
+              href={inquiry}
               className="btn btn-accent hidden h-11 px-5 text-[0.9375rem] whitespace-nowrap md:inline-flex"
             >
               {t.nav.inquiry}
@@ -268,7 +270,7 @@ export function Header({
                 ))}
                 <div className="col-span-4 flex flex-col justify-between rounded-xl bg-bg-alt p-7">
                   <p className="h3 text-brand">{t.nav.megaPromoTitle}</p>
-                  <Link href={lp(lang, "/inquiry")} className="link-arrow mt-6">
+                  <Link href={inquiry} className="link-arrow mt-6">
                     <span>{t.nav.megaPromoLink}</span>
                     <Arrow />
                   </Link>
@@ -331,7 +333,7 @@ export function Header({
               </Link>
             ))}
           <Link
-            href={lp(lang, "/inquiry")}
+            href={inquiry}
             onClick={() => setDrawer(false)}
             className="btn btn-accent mt-8 flex h-14"
           >

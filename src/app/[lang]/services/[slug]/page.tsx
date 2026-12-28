@@ -4,7 +4,7 @@ import { pageMetadata, serviceJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { art, film } from "@/content/nav";
 import { hasFilm, serviceMeta, serviceSlugs, type ServiceSlug } from "@/content/site";
-import { hasLocale, locales, lp } from "@/i18n/config";
+import { hasLocale, inquiryHref, locales, lp } from "@/i18n/config";
 import { getContent } from "@/i18n/content";
 import { getDict } from "@/i18n/ui";
 import { PageHero } from "@/components/ui/PageHero";
@@ -48,7 +48,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         media={hasFilm(s.slug) ? <Film {...film} label={t.common.film} play={t.common.filmPlay} pause={t.common.filmPause} sizes="(min-width:1024px) 500px, 100vw" priority /> : undefined}
         crumbLabel={t.nav.breadcrumb} crumbs={crumbs} title={s.title} lead={s.summary}>
         <div className="mt-9">
-          <Button href={lp(lang, "/inquiry")} variant="light" size="lg">
+          <Button href={inquiryHref(lang, s.slug)} variant="light" size="lg">
             {t.service.discuss}
           </Button>
         </div>
@@ -134,7 +134,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         </div>
       </section>
 
-      <ContactBand lang={lang} t={t} c={c} />
+      <ContactBand lang={lang} t={t} c={c} service={s.slug} />
     </>
   );
 }

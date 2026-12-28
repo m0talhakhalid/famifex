@@ -11,7 +11,8 @@ import { ScrollManager } from "@/components/layout/ScrollManager";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ExceptOn } from "@/components/layout/ExceptOn";
-import { MobileActionBar, WhatsAppButton } from "@/components/ui/Channels";
+import { WhatsAppButton } from "@/components/ui/Channels";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationJsonLd } from "@/lib/seo";
 

@@ -90,26 +90,6 @@ export function ChannelButtons({
   );
 }
 
-/** Fixed bottom bar on phones: the three channels plus the inquiry button, always one tap away. */
-export function MobileActionBar({ lang, t }: { lang: Locale; t: Dict }) {
-  return (
-    <aside
-      aria-label={t.channels.rail}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-brand-deep pb-[env(safe-area-inset-bottom)] md:hidden"
-    >
-      <div className="container-x flex h-16 items-center justify-between gap-3">
-        <ChannelButtons lang={lang} t={t} variant="icon" className="flex items-center gap-1 [&_a]:h-11 [&_a]:w-11" />
-        <Link
-          href={lp(lang, "/inquiry")}
-          className="btn btn-accent h-11 px-5 text-[0.9375rem]"
-        >
-          {t.nav.inquiry}
-        </Link>
-      </div>
-    </aside>
-  );
-}
-
 /** One small WhatsApp button in the corner, tablet and desktop. The mobile bar covers phones. */
 export function WhatsAppButton({ t }: { t: Dict }) {
   const href = channelHref("whatsapp");

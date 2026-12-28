@@ -4,7 +4,7 @@ import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { caseMeta, caseSlugs } from "@/content/site";
 import { casePicture } from "@/content/pictures";
-import { hasLocale, locales, lp } from "@/i18n/config";
+import { hasLocale, inquiryHref, locales, lp } from "@/i18n/config";
 import { getContent } from "@/i18n/content";
 import { getDict } from "@/i18n/ui";
 import { PageHero } from "@/components/ui/PageHero";
@@ -45,7 +45,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
       <JsonLd data={[breadcrumbJsonLd(crumbs, lp(lang, `/work/${cs.slug}`))]} />
       <PageHero image={pic.src} position={pic.position} note={pic.note ? t.common[pic.note] : undefined} crumbLabel={t.nav.breadcrumb} crumbs={crumbs} title={cs.title} lead={cs.summary}>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Button href={lp(lang, "/inquiry")} variant="light" size="lg">
+          <Button href={inquiryHref(lang, meta.services[0])} variant="light" size="lg">
             {t.service.discuss}
           </Button>
           {meta.live ? (
@@ -106,7 +106,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
         </div>
       </section>
 
-      <ContactBand lang={lang} t={t} c={c} />
+      <ContactBand lang={lang} t={t} c={c} service={meta.services[0]} />
     </>
   );
 }

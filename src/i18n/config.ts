@@ -18,6 +18,9 @@ export function lp(lang: Locale, path: string): string {
   return `/${lang}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/** Link to the inquiry form, with a service already chosen when one is given. */
+export const inquiryHref = (lang: Locale, service?: string): string => `${lp(lang, "/inquiry")}${service ? `?service=${service}` : ""}`;
+
 /** Swap the locale segment of a pathname. */
 export function switchLocalePath(pathname: string, to: Locale): string {
   const parts = pathname.split("/");

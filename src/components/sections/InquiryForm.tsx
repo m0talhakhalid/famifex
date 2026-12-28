@@ -59,7 +59,7 @@ export type RequestType = "inquiry" | "proposal" | "demo";
 const requestTypes: RequestType[] = ["inquiry", "proposal", "demo"];
 const isRequestType = (v: string | null): v is RequestType => v !== null && (requestTypes as string[]).includes(v);
 
-// Reads ?type= from the URL without an effect. The server snapshot is empty, so hydration matches.
+// Reads ?type= and ?service= from the URL without an effect. The server snapshot is empty, so hydration matches.
 const noopSubscribe = () => () => {};
 const readSearch = () => window.location.search;
 const serverSearch = () => "";
@@ -76,9 +76,12 @@ export function InquiryForm({
   defaultType?: RequestType;
 }) {
   const search = useSyncExternalStore(noopSubscribe, readSearch, serverSearch);
-  const fromUrl = new URLSearchParams(search).get("type");
+  const query = new URLSearchParams(search);
+  const fromUrl = query.get("type");
   const [picked, setPicked] = useState<RequestType | null>(null);
   const type: RequestType = picked ?? (isRequestType(fromUrl) ? fromUrl : (defaultType ?? "inquiry"));
+  const [pickedService, setPickedService] = useState<string | null>(null);
+  const service = pickedService ?? services.find((s) => s.slug === query.get("service"))?.slug ?? defaultService ?? "";
   const [fallback, setFallback] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -195,7 +198,7 @@ export function InquiryForm({
         </label>
         <label className="block sm:col-span-2">
           <span className={label}>{l.service}</span>
-          <select name="service" defaultValue={defaultService ?? ""} className={field}>
+          <select name="service" value={service} onChange={(e) => setPickedService(e.target.value)} className={field}>
             <option value="">{l.servicePick}</option>
             {services.map((s) => (
               <option key={s.slug} value={s.slug}>

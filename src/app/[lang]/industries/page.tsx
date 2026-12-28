@@ -42,10 +42,10 @@ export default async function IndustriesPage({ params }: PageProps<"/[lang]/indu
                 <div className="lg:col-span-8">
                   <p className="lead text-text">{ind.body}</p>
                   <p className="mt-6 font-semibold text-text">{t.industries.servicesUsed}</p>
-                  <ul className="mt-2 flex flex-wrap gap-x-7 gap-y-2">
+                  <ul className="mt-2 flex flex-wrap gap-x-7">
                     {ind.services.map((slug) => (
                       <li key={slug}>
-                        <Link href={lp(lang, `/services/${slug}`)} className="text-link underline decoration-border-strong decoration-1 underline-offset-4 hover:decoration-current">
+                        <Link href={lp(lang, `/services/${slug}`)} className="inline-block py-2 text-link underline decoration-border-strong decoration-1 underline-offset-4 hover:decoration-current">
                           {bySlug[slug]?.title}
                         </Link>
                       </li>

@@ -5,11 +5,11 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { art, serviceGroups } from "@/content/nav";
 import { serviceMeta, type ServiceSlug } from "@/content/site";
-import { hasLocale, lp } from "@/i18n/config";
+import { hasLocale, inquiryHref, lp } from "@/i18n/config";
 import { getContent } from "@/i18n/content";
 import { getDict } from "@/i18n/ui";
 import { PageHero, SectionHead } from "@/components/ui/PageHero";
-import { TextLink } from "@/components/ui/Button";
+import { Button, TextLink } from "@/components/ui/Button";
 import { Facts } from "@/components/sections/Home";
 import { ContactBand } from "@/components/layout/Footer";
 
@@ -64,9 +64,10 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
                 <h3 className="h3 text-brand">{s.title}</h3>
                 <p className="mt-2 text-text-2">{s.body}</p>
                 <Facts items={s.includes} className="mt-5 mb-6 space-y-2.5 text-[1rem] text-text" />
-                <TextLink href={lp(lang, `/services/${s.service}`)} className="mt-auto self-start">
-                  {t.services.starterLink}
-                </TextLink>
+                <div className="mt-auto flex flex-wrap items-center gap-x-7 gap-y-4">
+                  <Button href={inquiryHref(lang, s.service)}>{t.services.starterCta}</Button>
+                  <TextLink href={lp(lang, `/services/${s.service}`)}>{t.services.starterLink}</TextLink>
+                </div>
               </li>
             ))}
           </ul>
